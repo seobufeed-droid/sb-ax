@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>서부AX</title>
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#12358f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Inter:ital,wght@0,700;0,800;1,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Inter:ital,wght@0,700;0,800;1,600&family=Montserrat:wght@800&display=swap">
 <style>
 /* VOICE work — 사내 포털, 차분하고 촘촘하게
    IDEA 사료공장 공정 라인: 현장의 문제가 아이디어→PoC→시범→정착 라인을 따라 흐른다
@@ -294,6 +297,13 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
 .rmi{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
 .rmi div{flex:1}
 .rmi small{display:block;color:var(--mut)}
+/* 로고 */
+.lgi{width:34px;height:34px;flex:none;display:block}
+.wm{font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+.wm b{font-family:Montserrat,"Noto Sans KR",sans-serif;font-weight:800;letter-spacing:0;margin-left:.18em;background:linear-gradient(90deg,#8ab6ff,#3fe0e6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ll .lgi{width:52px;height:52px}
+.side .lgi,.ll .lgi,.ld-head img{border-radius:23%;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+.wm.lt b{background-image:linear-gradient(90deg,#4a83ff,#18c6cf)}
 /* 첫 페이지 (로그인 전) */
 .landing{position:fixed;inset:0;z-index:18;overflow-y:auto;overflow-x:hidden;background:#020617;color:#e8eefc;font-family:"Noto Sans KR",system-ui,sans-serif}
 .landing[hidden]{display:none}
@@ -517,7 +527,7 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
 <body>
 <div class="app">
 <aside class="side">
- <div class="logo"><i>AX</i>서부AX</div>
+ <div class="logo"><img src="icons/logo.png" alt="" class="lgi"><span class="wm">서부<b>AX</b></span></div>
  <button class="newc" id="newChat" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="nct">새 대화</span></button>
  <button class="mav" id="mav" type="button" aria-label="전체 메뉴">이</button>
  <nav class="nav" id="nav"></nav>
@@ -816,7 +826,7 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
 
 
 <header class="ld-head" style="position: relative; z-index: 3; max-width: 1280px; margin: 0 auto; padding: 22px 40px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap">
-<div style="display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 900; letter-spacing: -0.02em; color: #ffffff"><span style="width: 34px; height: 34px; border-radius: 9px; background: #8fc4ff; color: #12358f; display: grid; place-items: center; font-size: 15px">AX</span>서부AX</div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 900; letter-spacing: -0.02em; color: #ffffff"><img src="icons/logo.png" alt="" style="width: 38px; height: 38px"><span class="wm">서부<b>AX</b></span></div>
 <nav class="ld-nav" style="display: flex; gap: 36px; margin: 0 auto; font-size: 17px; font-weight: 500; flex-wrap: wrap"><a href="#" data-ld="why">서부AX란?</a><a href="#" data-ld="feat">주요 기능</a><a href="#" data-ld="flow">도입 흐름</a><a href="#" data-ld="case">사례</a><a href="#" data-ld="faq">FAQ</a></nav>
 <a href="#" data-enter="1" style="min-height: 44px; padding: 0 22px; border-radius: 22px; background: #8fc4ff; color: #031027; font-weight: 700; font-size: 16px; display: inline-flex; align-items: center">로그인</a>
 </header>
@@ -941,7 +951,7 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
 
 <footer style="background: #ffffff; color: #0e1630; padding: 56px 40px">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; gap: 48px; flex-wrap: wrap; align-items: flex-start">
-<div style="display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 900"><span style="width: 32px; height: 32px; border-radius: 8px; background: #12358f; color: #8fc4ff; display: grid; place-items: center; font-size: 14px">AX</span>서부AX</div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 900"><img src="icons/logo.png" alt="" style="width: 36px; height: 36px"><span class="wm lt" style="color: #0f2a87">서부<b>AX</b></span></div>
 <div style="flex: 1 1 420px; font-size: 15px; line-height: 1.8; color: #3a4560"><b style="color: #0e1630">서부사료(주) 마케팅팀 AX 사무국</b><br>인천광역시 부평구 부평북로 325(갈산동) · Since 1969</div>
 <div style="display: flex; gap: 28px; font-size: 15px"><a href="#" style="color: #0e1630">AX 원칙</a><a href="#" style="color: #0e1630">개인정보 처리 안내</a><a href="#" style="color: #0e1630">문의</a></div>
 </div>
@@ -951,7 +961,7 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
 <div class="login" id="login" hidden>
  <div class="beam" aria-hidden="true"></div>
  <div class="lc">
-  <div class="ll"><i>AX</i>서부AX</div>
+  <div class="ll"><img src="icons/logo.png" alt="" class="lgi"><span class="wm">서부<b>AX</b></span></div>
   <p class="lt">서부사료 사내 AX 플랫폼</p>
   <div class="lbox">
    <b>사내 계정 로그인</b>
