@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>서부AX</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Inter:ital,wght@0,700;0,800;1,600&display=swap">
 <style>
 /* VOICE work — 사내 포털, 차분하고 촘촘하게
    IDEA 사료공장 공정 라인: 현장의 문제가 아이디어→PoC→시범→정착 라인을 따라 흐른다
@@ -294,6 +294,42 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
 .rmi{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
 .rmi div{flex:1}
 .rmi small{display:block;color:var(--mut)}
+/* 첫 페이지 (로그인 전) */
+.landing{position:fixed;inset:0;z-index:18;overflow-y:auto;overflow-x:hidden;background:#020617;color:#e8eefc;font-family:"Noto Sans KR",system-ui,sans-serif}
+.landing[hidden]{display:none}
+.landing a{color:#e8eefc;text-decoration:none}.landing a:hover{color:#8fc4ff}
+.landing .lbl{font-family:Inter,"Noto Sans KR",sans-serif;font-style:italic;font-weight:600;font-size:15px;letter-spacing:.02em;color:#9cc3ff}
+.landing .fq{border-top:1px solid rgba(255,255,255,.14);padding:22px 4px;display:flex;justify-content:space-between;gap:24px;font-size:18px;font-weight:500}
+.landing footer a{color:#0e1630}
+@media(max-width:900px){
+ .landing [style*="grid-template-columns: repeat(4"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:28px!important}
+ .landing [style*="grid-template-columns: repeat(3"]{grid-template-columns:minmax(0,1fr)!important}
+ .landing [style*="font-size: 76px"]{font-size:48px!important}
+}
+@media(max-width:600px){
+ .landing .ld-nav{display:none!important}
+ .landing .ld-head{padding:14px 16px!important}
+ .landing section{padding-left:20px!important;padding-right:20px!important}
+ .landing section[style*="padding: 120px"],.landing section[style*="padding: 110px"]{padding-top:56px!important;padding-bottom:56px!important}
+ .landing section[style*="margin-top: -88px"]{padding-top:120px!important;min-height:760px!important}
+ .landing [style*="font-size: 76px"]{font-size:28px!important;line-height:1.25!important}
+ .landing .ld-head a[data-enter]{margin-left:auto}
+ .landing [style*="gap: 40px; flex-wrap: wrap; font-size: 16px"]{flex-wrap:nowrap!important;overflow-x:auto;gap:22px!important;padding:16px 20px!important;white-space:nowrap;scrollbar-width:none}
+ .landing [style*="gap: 40px; flex-wrap: wrap; font-size: 16px"]>a{flex:none}
+ .landing [style*="top: 11px; height: 2px"]{display:none}
+ .landing [style*="font-size: 26px; font-weight: 900"]{font-size:22px!important}
+ .landing [style*="font-size: 56px"]{font-size:30px!important}
+ .landing [style*="font-size: 44px"],.landing [style*="font-size: 40px"]{font-size:26px!important}
+ .landing [style*="font-size: 21px"]{font-size:16px!important}
+ .landing [style*="max-width: 640px"]{max-width:74%!important}
+ .landing [style*="left: 60%; width: 640px"]{left:74%!important;width:260px!important}
+ .landing [style*="grid-template-columns: repeat(2"],.landing [style*="grid-template-columns: repeat(4"]{grid-template-columns:minmax(0,1fr)!important}
+ .landing [style*="border-right: 1px solid rgba(255,255,255,0.12)"]{border-right:0!important}
+ .landing [style*="gap: 80px"]{gap:28px!important}
+ .landing [style*="min-height: 60px"]{min-height:52px!important;padding:0 22px!important;font-size:16px!important}
+ .landing [style*="padding: 36px"]{padding:24px!important}
+}
+@media(max-width:600px){.landing [style*="max-width: 640px"] [style*="margin-top: 48px"]{display:none!important}}
 /* 로그인 */
 .login{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;overflow:hidden;background-color:#000;background-image:radial-gradient(1px 1px at 30px 40px,rgba(255,255,255,.8),transparent),radial-gradient(1px 1px at 140px 120px,rgba(255,255,255,.5),transparent),radial-gradient(1.5px 1.5px at 220px 60px,rgba(255,255,255,.7),transparent);background-size:260px 240px}
 .login .beam{position:absolute;top:-10%;bottom:-10%;left:62%;width:min(640px,70vw);transform:skewX(-9deg);background:linear-gradient(90deg,rgba(255,255,255,0) 0%,#fff 1.5%,#d6e8ff 4%,rgba(96,160,255,.85) 12%,rgba(37,99,235,.55) 30%,rgba(18,53,143,.3) 55%,rgba(3,11,31,0) 100%);box-shadow:-18px 0 70px rgba(143,196,255,.7);pointer-events:none}
@@ -775,6 +811,143 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
 </div>
 <dialog class="dlg" id="dlg"><form method="dialog" id="dlgF"></form></dialog>
 <input type="file" id="fileI" hidden multiple accept=".txt,.csv,.md,.json,.tsv,.pdf,.docx,.xlsx,.png,.jpg">
+<div class="landing" id="firstPage" hidden>
+<div style="font-family: 'Noto Sans KR', system-ui, sans-serif; color: #e8eefc; background: #020617; overflow: hidden">
+
+
+<header class="ld-head" style="position: relative; z-index: 3; max-width: 1280px; margin: 0 auto; padding: 22px 40px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 900; letter-spacing: -0.02em; color: #ffffff"><span style="width: 34px; height: 34px; border-radius: 9px; background: #8fc4ff; color: #12358f; display: grid; place-items: center; font-size: 15px">AX</span>서부AX</div>
+<nav class="ld-nav" style="display: flex; gap: 36px; margin: 0 auto; font-size: 17px; font-weight: 500; flex-wrap: wrap"><a href="#" data-ld="why">서부AX란?</a><a href="#" data-ld="feat">주요 기능</a><a href="#" data-ld="flow">도입 흐름</a><a href="#" data-ld="case">사례</a><a href="#" data-ld="faq">FAQ</a></nav>
+<a href="#" data-enter="1" style="min-height: 44px; padding: 0 22px; border-radius: 22px; background: #8fc4ff; color: #031027; font-weight: 700; font-size: 16px; display: inline-flex; align-items: center">로그인</a>
+</header>
+
+
+<section style="position: relative; margin-top: -88px; padding: 210px 40px 0; min-height: 940px; box-sizing: border-box; overflow: hidden; background-color: #000000; background-image: radial-gradient(1px 1px at 30px 40px, rgba(255,255,255,0.8), transparent), radial-gradient(1px 1px at 140px 120px, rgba(255,255,255,0.5), transparent), radial-gradient(1.5px 1.5px at 220px 60px, rgba(255,255,255,0.75), transparent), radial-gradient(1px 1px at 90px 190px, rgba(170,200,255,0.5), transparent); background-size: 260px 240px">
+
+<div style="position: absolute; top: -8%; bottom: 120px; left: 60%; width: 640px; transform: skewX(-9deg); transform-origin: bottom left; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, #ffffff 1.5%, #d6e8ff 4%, rgba(96,160,255,0.85) 12%, rgba(37,99,235,0.55) 30%, rgba(18,53,143,0.32) 55%, rgba(3,11,31,0) 100%); box-shadow: -18px 0 70px rgba(143,196,255,0.7)"></div>
+<div style="position: absolute; top: -8%; bottom: 120px; left: 60%; width: 640px; transform: skewX(-9deg); transform-origin: bottom left; background-image: radial-gradient(1px 1px at 40px 60px, rgba(255,255,255,0.9), transparent), radial-gradient(1px 1px at 150px 140px, rgba(255,255,255,0.6), transparent), radial-gradient(1px 1px at 260px 30px, rgba(255,255,255,0.7), transparent); background-size: 300px 180px; opacity: 0.8"></div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(180deg, #0a1430 0%, #030b1f 60%, #020617 100%); border-top: 1px solid rgba(143,196,255,0.25)"></div>
+<div style="position: absolute; left: 52%; bottom: 112px; width: 420px; height: 40px; background: radial-gradient(ellipse at left center, rgba(214,232,255,0.55), transparent 70%); filter: blur(4px)"></div>
+<svg style="position: absolute; left: 79%; bottom: 112px" width="26" height="78" viewBox="0 0 26 78" aria-hidden="true"><circle cx="13" cy="7" r="5.5" fill="#05070d"/><path d="M6 15h14l2 28h-4l-1 33h-4.5l-.5-26-.5 26H7l-1-33H2z" fill="#05070d"/></svg>
+<div style="position: absolute; left: calc(79% + 24px); bottom: 106px; width: 190px; height: 7px; background: rgba(0,0,0,0.7); transform: skewX(-60deg); filter: blur(2px)"></div>
+
+<div style="position: relative; z-index: 2; max-width: 1200px; margin: 0 auto">
+<div style="max-width: 640px">
+<div class="lbl" style="font-size: 18px; color: #c9d8f5">SEOBU AX</div>
+<h1 style="margin: 18px 0 0; font-size: 76px; line-height: 1.12; letter-spacing: -0.035em; font-weight: 900; color: #ffffff">서부사료 사내<br>AI &amp; 업무 플랫폼,<br><span style="color: #8fc4ff">서부AX</span></h1>
+<p style="margin: 26px 0 0; font-size: 21px; line-height: 1.6; color: #c9d8f5; font-weight: 300">현장의 문제를 직원이 직접 정의하고, AI로 풀고, 정착한 툴을 전사가 함께 씁니다.</p>
+<div style="display: flex; gap: 12px; margin-top: 40px; flex-wrap: wrap"><a href="#" data-enter="1" style="min-height: 60px; padding: 0 34px; border-radius: 10px; background: #ffffff; color: #031027; font-size: 18px; font-weight: 700; display: inline-flex; align-items: center">서부AX 시작하기</a><a href="#" data-ld="feat" style="min-height: 60px; padding: 0 34px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.5); color: #ffffff; font-size: 18px; font-weight: 500; display: inline-flex; align-items: center">둘러보기</a></div>
+<div style="margin-top: 48px; border-radius: 16px; padding: 14px 14px 14px 22px; background: rgba(143,196,255,0.08); border: 1px solid rgba(143,196,255,0.3); display: flex; align-items: center; gap: 12px"><span style="flex: 1; font-size: 17px; color: #b3c6ea">이번 달 회사 주요 일정을 알려주세요.</span><span style="font-size: 13px; color: #c9d8f5; border: 1px solid rgba(255,255,255,0.3); border-radius: 12px; padding: 3px 10px">Gemini</span><span style="width: 44px; height: 44px; border-radius: 12px; background: #8fc4ff; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="#031027" aria-hidden="true"><path d="M3 11.5L21 3l-6.5 18-3.2-7.3z"/></svg></span></div>
+</div>
+</div>
+</section>
+
+
+<div style="background: #01040d; border-bottom: 1px solid rgba(255,255,255,0.08)"><div style="max-width: 1200px; margin: 0 auto; padding: 26px 40px; display: flex; gap: 40px; flex-wrap: wrap; font-size: 16px; color: #9aa9c7"><a href="#" data-ld="why">서부AX란?</a><a href="#" data-ld="feat">주요 기능</a><a href="#" data-ld="effect">플랫폼 구성</a><a href="#" data-ld="flow">도입 흐름</a><a href="#" data-ld="case">사내 사례</a><a href="#" data-ld="faq">자주 묻는 질문</a></div></div>
+
+
+<section id="ld-why" style="background: #01040d; padding: 120px 40px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; gap: 80px; flex-wrap: wrap">
+<div style="flex: 1 1 420px"><div class="lbl">WHY SEOBU AX</div><h2 style="margin: 16px 0 0; font-size: 44px; line-height: 1.3; letter-spacing: -0.03em; font-weight: 300; color: #ffffff">AI는 많아졌는데,<br><b style="font-weight: 900">일하는 방식은 그대로</b>입니다.</h2></div>
+<div style="flex: 1 1 520px; display: flex; flex-direction: column">
+<div style="display: flex; gap: 28px; padding: 26px 0; border-top: 1px solid rgba(255,255,255,0.14)"><span style="font-family: Inter, sans-serif; font-weight: 800; font-size: 22px; color: #8fc4ff">01</span><div><b style="font-size: 22px; color: #ffffff">흩어진 도구</b><p style="margin: 8px 0 0; font-size: 17px; line-height: 1.6; color: #9aa9c7">부서마다 다른 AI, 다른 엑셀, 다른 툴. 잘 만든 것도 옆 팀은 모릅니다.</p></div></div>
+<div style="display: flex; gap: 28px; padding: 26px 0; border-top: 1px solid rgba(255,255,255,0.14)"><span style="font-family: Inter, sans-serif; font-weight: 800; font-size: 22px; color: #8fc4ff">02</span><div><b style="font-size: 22px; color: #ffffff">보이지 않는 기준</b><p style="margin: 8px 0 0; font-size: 17px; line-height: 1.6; color: #9aa9c7">거래처 자료를 AI에 넣어도 되는지, 누구에게 물어야 하는지 모릅니다.</p></div></div>
+<div style="display: flex; gap: 28px; padding: 26px 0; border-top: 1px solid rgba(255,255,255,0.14); border-bottom: 1px solid rgba(255,255,255,0.14)"><span style="font-family: Inter, sans-serif; font-weight: 800; font-size: 22px; color: #8fc4ff">03</span><div><b style="font-size: 22px; color: #ffffff">측정되지 않는 효과</b><p style="margin: 8px 0 0; font-size: 17px; line-height: 1.6; color: #9aa9c7">만든 툴이 실제로 쓰이는지, 시간을 얼마나 아꼈는지 아무도 모릅니다.</p></div></div>
+</div>
+</div>
+</section>
+
+
+<section id="ld-effect" style="position: relative; padding: 110px 40px 160px; background: linear-gradient(180deg, #071635 0%, #040d24 100%)">
+<div style="max-width: 1200px; margin: 0 auto; position: relative; z-index: 2">
+<div class="lbl">SEOBU AX PLATFORM</div>
+<h2 style="margin: 16px 0 0; font-size: 40px; line-height: 1.35; letter-spacing: -0.03em; font-weight: 300; color: #ffffff">흩어진 AI를 한곳에 모아,<br><b style="font-weight: 900">서부AX의 원칙과 성과 기준 위에서 함께 씁니다</b></h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 64px">
+<div style="padding: 10px 28px; text-align: center; border-right: 1px solid rgba(255,255,255,0.12)"><span style="width: 68px; height: 68px; margin: 0 auto; border-radius: 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); display: grid; place-items: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg></span><b style="display: block; margin-top: 26px; font-size: 22px; color: #ffffff">물어보세요</b><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #b3c6ea">Gemini 기반 사내 AI. 규정·일정·업무를 사내 모드로 묻습니다.</p></div>
+<div style="padding: 10px 28px; text-align: center; border-right: 1px solid rgba(255,255,255,0.12)"><span style="width: 68px; height: 68px; margin: 0 auto; border-radius: 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); display: grid; place-items: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><b style="display: block; margin-top: 26px; font-size: 22px; color: #ffffff">AX 툴 허브</b><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #b3c6ea">마케팅팀과 현장 직원이 만든 툴을 한 목록에서 찾아 씁니다.</p></div>
+<div style="padding: 10px 28px; text-align: center; border-right: 1px solid rgba(255,255,255,0.12)"><span style="width: 68px; height: 68px; margin: 0 auto; border-radius: 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); display: grid; place-items: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b style="display: block; margin-top: 26px; font-size: 22px; color: #ffffff">AX 원칙·가드레일</b><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #b3c6ea">사업자번호·연락처는 보내기 전에 가리고, 넣지 말 정보를 정합니다.</p></div>
+<div style="padding: 10px 28px; text-align: center"><span style="width: 68px; height: 68px; margin: 0 auto; border-radius: 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); display: grid; place-items: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><b style="display: block; margin-top: 26px; font-size: 22px; color: #ffffff">정착·성과 분석</b><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #b3c6ea">정착률과 절감 시간으로 키울 툴과 접을 툴을 가립니다.</p></div>
+</div>
+</div>
+<svg style="position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 200px" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150 C 240 90, 420 190, 720 130 S 1200 60, 1440 120" fill="none" stroke="rgba(59,130,246,0.55)" stroke-width="1.2" stroke-dasharray="2 7"/><path d="M0 170 C 260 120, 480 200, 760 150 S 1220 90, 1440 140" fill="none" stroke="rgba(143,196,255,0.45)" stroke-width="1.2" stroke-dasharray="2 9"/><path d="M0 188 C 300 150, 520 210, 800 170 S 1240 120, 1440 165" fill="none" stroke="rgba(147,197,253,0.35)" stroke-width="1" stroke-dasharray="2 6"/></svg>
+</section>
+
+
+<section id="ld-feat" style="background: #f3f6fc; color: #0e1630; padding: 120px 40px">
+<div style="max-width: 1200px; margin: 0 auto">
+<div class="lbl" style="color: #12358f">KEY FEATURES</div>
+<h2 style="margin: 16px 0 56px; font-size: 40px; letter-spacing: -0.03em; font-weight: 900">일하는 순서 그대로, 네 가지 기능</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<div style="background: #ffffff; border-radius: 20px; padding: 36px; border: 1px solid #e1e7f2"><div class="lbl" style="color: #12358f">ASK</div><h3 style="margin: 8px 0 14px; font-size: 26px; font-weight: 900">사내·개인 모드로 물어보기</h3><ul style="margin: 0; padding-left: 20px; font-size: 17px; line-height: 1.9; color: #3a4560"><li>취업규칙·복지·일정은 사내 모드로</li><li>유튜브 요약, 예약 알림, 대화 내보내기</li><li>자주 쓰는 지시문은 나만의 프롬프트로</li></ul></div>
+<div style="background: #ffffff; border-radius: 20px; padding: 36px; border: 1px solid #e1e7f2"><div class="lbl" style="color: #12358f">CHALLENGE</div><h3 style="margin: 8px 0 14px; font-size: 26px; font-weight: 900">내 업무를 쪼개 문제 정의</h3><ul style="margin: 0; padding-left: 20px; font-size: 17px; line-height: 1.9; color: #3a4560"><li>단계별 시간 × 불편도로 가장 아픈 지점 찾기</li><li>문제 정의 문장과 예상 절감 시간 자동 계산</li><li>해커톤·PoC 과제로 바로 제출</li></ul></div>
+<div style="background: #ffffff; border-radius: 20px; padding: 36px; border: 1px solid #e1e7f2"><div class="lbl" style="color: #12358f">HUB</div><h3 style="margin: 8px 0 14px; font-size: 26px; font-weight: 900">현장이 만든 툴을 전사가 함께</h3><ul style="margin: 0; padding-left: 20px; font-size: 17px; line-height: 1.9; color: #3a4560"><li>아이디어 → PoC → 시범 → 정착 단계 표시</li><li>현장 제작 툴 등록과 주간 사용자 공개</li><li>확산 전 체크리스트 7개 항목</li></ul></div>
+<div style="background: #12358f; color: #ffffff; border-radius: 20px; padding: 36px"><div class="lbl" style="color: #8fc4ff">INSIGHT</div><h3 style="margin: 8px 0 14px; font-size: 26px; font-weight: 900">개수보다 정착을 봅니다</h3><ul style="margin: 0; padding-left: 20px; font-size: 17px; line-height: 1.9; color: #c9d8f5"><li>1팀 1툴, 분기마다 부서별 목표 관리</li><li>정착률 = 정착 ÷ 결론 난 과제</li><li>직원이 기록하는 이번 주 아낀 시간</li></ul></div>
+</div>
+</div>
+</section>
+
+
+<section id="ld-flow" style="background: #020617; padding: 120px 40px">
+<div style="max-width: 1200px; margin: 0 auto">
+<div class="lbl">ADOPTION FLOW</div>
+<h2 style="margin: 16px 0 64px; font-size: 40px; letter-spacing: -0.03em; font-weight: 900; color: #ffffff">2027 상반기, 이렇게 시작합니다</h2>
+<div style="position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+<div style="position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: linear-gradient(90deg, #3b82f6, #8fc4ff); box-shadow: 0 0 18px rgba(143,196,255,0.6)"></div>
+<div style="position: relative"><span style="display: block; width: 24px; height: 24px; border-radius: 50%; background: #020617; border: 3px solid #3b82f6"></span><div style="font-family: Inter, sans-serif; font-weight: 800; color: #3b82f6; margin-top: 22px">STEP 1 · 1월</div><b style="display: block; font-size: 22px; color: #ffffff; margin-top: 6px">문제 정의 워크숍</b><p style="margin: 8px 0 0; color: #9aa9c7; font-size: 16px; line-height: 1.6">부서별로 업무를 쪼개고 가장 아픈 지점을 고릅니다.</p></div>
+<div style="position: relative"><span style="display: block; width: 24px; height: 24px; border-radius: 50%; background: #020617; border: 3px solid #5b9bff"></span><div style="font-family: Inter, sans-serif; font-weight: 800; color: #5b9bff; margin-top: 22px">STEP 2 · 2월</div><b style="display: block; font-size: 22px; color: #ffffff; margin-top: 6px">AX 해커톤</b><p style="margin: 8px 0 0; color: #9aa9c7; font-size: 16px; line-height: 1.6">하루 동안 팀별로 시제품을 만듭니다.</p></div>
+<div style="position: relative"><span style="display: block; width: 24px; height: 24px; border-radius: 50%; background: #020617; border: 3px solid #7db4ff"></span><div style="font-family: Inter, sans-serif; font-weight: 800; color: #7db4ff; margin-top: 22px">STEP 3 · 3~5월</div><b style="display: block; font-size: 22px; color: #ffffff; margin-top: 6px">PoC와 시범 운영</b><p style="margin: 8px 0 0; color: #9aa9c7; font-size: 16px; line-height: 1.6">실제 업무에 붙여 쓰고 절감 시간을 잽니다.</p></div>
+<div style="position: relative"><span style="display: block; width: 24px; height: 24px; border-radius: 50%; background: #8fc4ff; border: 3px solid #8fc4ff; box-shadow: 0 0 20px rgba(143,196,255,0.8)"></span><div style="font-family: Inter, sans-serif; font-weight: 800; color: #8fc4ff; margin-top: 22px">STEP 4 · 6월</div><b style="display: block; font-size: 22px; color: #ffffff; margin-top: 6px">정착 심사와 확산</b><p style="margin: 8px 0 0; color: #9aa9c7; font-size: 16px; line-height: 1.6">AX 협의체가 정착을 결정하고 허브에 올립니다.</p></div>
+</div>
+</div>
+</section>
+
+
+<section id="ld-case" style="background: #01040d; padding: 40px 40px 120px">
+<div style="max-width: 1200px; margin: 0 auto">
+<div class="lbl">INSIDE SEOBU</div>
+<h2 style="margin: 16px 0 48px; font-size: 40px; letter-spacing: -0.03em; font-weight: 900; color: #ffffff">먼저 바뀐 업무들</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<div style="border-radius: 18px; overflow: hidden; background: #0a1430; border: 1px solid rgba(255,255,255,0.1)"><div style="height: 150px; background: radial-gradient(ellipse at 30% 120%, rgba(143,196,255,0.6), transparent 60%), linear-gradient(135deg, #12358f, #071635)"></div><div style="padding: 24px"><span style="font-size: 13px; font-weight: 700; color: #031027; background: #8fc4ff; border-radius: 6px; padding: 2px 8px">영업 · 정착</span><b style="display: block; font-size: 21px; color: #ffffff; margin-top: 12px">영업 인센티브 정산</b><p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #9aa9c7"><b style="color: #c9d8f5">현장 문제</b> 매달 손으로 만드는 정산표<br><b style="color: #c9d8f5">서부AX에 담은 것</b> 매출 back data 연동 자동 정산과 공지문</p></div></div>
+<div style="border-radius: 18px; overflow: hidden; background: #0a1430; border: 1px solid rgba(255,255,255,0.1)"><div style="height: 150px; background: radial-gradient(ellipse at 70% 120%, rgba(59,130,246,0.7), transparent 60%), linear-gradient(135deg, #0b2a66, #030b1f)"></div><div style="padding: 24px"><span style="font-size: 13px; font-weight: 700; color: #031027; background: #8fc4ff; border-radius: 6px; padding: 2px 8px">마케팅 · 정착</span><b style="display: block; font-size: 21px; color: #ffffff; margin-top: 12px">매출DB 주간 업데이트</b><p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #9aa9c7"><b style="color: #c9d8f5">현장 문제</b> 금요일마다 반복되는 파일 취합<br><b style="color: #c9d8f5">서부AX에 담은 것</b> 구글 시트 자동 정리</p></div></div>
+<div style="border-radius: 18px; overflow: hidden; background: #0a1430; border: 1px solid rgba(255,255,255,0.1)"><div style="height: 150px; background: radial-gradient(ellipse at 50% 130%, rgba(147,197,253,0.6), transparent 60%), linear-gradient(135deg, #10306f, #030b1f)"></div><div style="padding: 24px"><span style="font-size: 13px; font-weight: 700; color: #ffffff; background: rgba(255,255,255,0.16); border-radius: 6px; padding: 2px 8px">경영지원 · 시범 · 현장 제작</span><b style="display: block; font-size: 21px; color: #ffffff; margin-top: 12px">회의록 자동 요약</b><p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #9aa9c7"><b style="color: #c9d8f5">현장 문제</b> 회의 결정사항이 늦게 공유됨<br><b style="color: #c9d8f5">서부AX에 담은 것</b> 결정사항·담당자·기한 당일 공유</p></div></div>
+</div>
+</div>
+</section>
+
+
+<section id="ld-faq" style="background: #020617; padding: 40px 40px 120px">
+<div style="max-width: 960px; margin: 0 auto">
+<div class="lbl">FAQ</div>
+<h2 style="margin: 16px 0 40px; font-size: 40px; letter-spacing: -0.03em; font-weight: 900; color: #ffffff">자주 묻는 질문</h2>
+<div class="fq" style="flex-direction: column; gap: 12px"><div style="display: flex; justify-content: space-between"><span>거래처 자료를 AI에 넣어도 되나요?</span><span style="color: #8fc4ff">−</span></div><p style="margin: 0; font-size: 16px; line-height: 1.7; color: #9aa9c7; font-weight: 400">AX 원칙에서 넣지 말 정보(사업자번호, 배합비·원가, 인사 정보 등)를 정해 두었고, 사업자번호·휴대폰 번호는 보내기 전에 자동으로 가립니다.</p></div>
+<div class="fq"><span>누가 툴을 만들 수 있나요?</span><span style="color: #9aa9c7">+</span></div>
+<div class="fq"><span>꼭 써야 하나요?</span><span style="color: #9aa9c7">+</span></div>
+<div class="fq"><span>휴대폰에서도 쓸 수 있나요?</span><span style="color: #9aa9c7">+</span></div>
+<div class="fq" style="border-bottom: 1px solid rgba(255,255,255,0.14)"><span>답변이 틀리면 어떻게 하나요?</span><span style="color: #9aa9c7">+</span></div>
+</div>
+</section>
+
+
+<section style="position: relative; padding: 150px 40px; text-align: center; background: #000000; overflow: hidden">
+<div style="position: absolute; left: 50%; top: -20%; width: 260px; height: 140%; transform: translateX(-50%) skewX(-14deg); background: linear-gradient(90deg, transparent, rgba(37,99,235,0.35) 30%, rgba(214,232,255,0.95) 50%, rgba(37,99,235,0.35) 70%, transparent); filter: blur(18px)"></div>
+<div style="position: relative">
+<h2 style="margin: 0; font-size: 56px; line-height: 1.2; letter-spacing: -0.035em; font-weight: 900; color: #ffffff">오늘 아낀 10분이<br>서부의 내일을 바꿉니다</h2>
+<p style="margin: 20px 0 36px; font-size: 19px; color: #c9d8f5">사내 계정으로 로그인하고 첫 질문을 해 보세요.</p>
+<a href="#" data-enter="1" style="min-height: 60px; padding: 0 40px; border-radius: 10px; border: 1px solid #ffffff; color: #ffffff; font-size: 18px; font-weight: 700; display: inline-flex; align-items: center; background: rgba(0,0,0,0.4)">서부AX 시작하기</a>
+</div>
+</section>
+
+
+<footer style="background: #ffffff; color: #0e1630; padding: 56px 40px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; gap: 48px; flex-wrap: wrap; align-items: flex-start">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 900"><span style="width: 32px; height: 32px; border-radius: 8px; background: #12358f; color: #8fc4ff; display: grid; place-items: center; font-size: 14px">AX</span>서부AX</div>
+<div style="flex: 1 1 420px; font-size: 15px; line-height: 1.8; color: #3a4560"><b style="color: #0e1630">서부사료(주) 마케팅팀 AX 사무국</b><br>인천광역시 부평구 부평북로 325(갈산동) · Since 1969</div>
+<div style="display: flex; gap: 28px; font-size: 15px"><a href="#" style="color: #0e1630">AX 원칙</a><a href="#" style="color: #0e1630">개인정보 처리 안내</a><a href="#" style="color: #0e1630">문의</a></div>
+</div>
+</footer>
+</div>
+</div>
 <div class="login" id="login" hidden>
  <div class="beam" aria-hidden="true"></div>
  <div class="lc">
@@ -1152,7 +1325,7 @@ document.addEventListener('click',e=>{
  if(d.cpx)navigator.clipboard?.writeText($('#dlgF').dataset.txt).then(()=>toast('복사했습니다'),()=>toast('복사가 막혀 있어요. 직접 선택해 복사해 주세요'));
  if(d.remx){st.rem=st.rem.filter(r=>r.id!==+d.remx);save();$('#dlgF').innerHTML=remListHtml()}
  if(d.attx){const [i,j]=d.attx.split(':');atts[i].splice(+j,1);attV(i)}
- if(d.kb){km.hidden=true;if(d.kb==='theme'){const o=['','light','dark'];st.theme=o[(o.indexOf(st.theme)+1)%3];save();themeV();toast('테마: '+thName())}if(d.kb==='tune')location.hash='tune';if(d.kb==='out'){$('#login').hidden=false;$('#enter').focus()}}
+ if(d.kb){km.hidden=true;if(d.kb==='theme'){const o=['','light','dark'];st.theme=o[(o.indexOf(st.theme)+1)%3];save();themeV();toast('테마: '+thName())}if(d.kb==='tune')location.hash='tune';if(d.kb==='out'){st.in=false;save();showLanding()}}
 });
 $('#dlg').addEventListener('close',()=>{const v=$('#dlg').returnValue;
  if(v==='yt'){const u=$('#ytU').value.trim();if(/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(u))ask(`이 유튜브 영상을 한국어로 요약해 줘. 형식: ${$('#ytH').value}\n${u}`,{yt:u});else toast('유튜브 주소가 아닙니다')}
@@ -1222,9 +1395,12 @@ const themeV=()=>{st.theme?document.documentElement.setAttribute('data-theme',st
 const topV=()=>{$('#mdlSel').innerHTML=models.map(m=>`<option value="${m[0]}"${st.model===m[0]?' selected':''}>⚡ ${m[2]}</option>`).join('')};
 $('#mdlSel').addEventListener('change',e=>{st.model=e.target.value;save();if(location.hash==='#home'||!location.hash)hubV();toast(`${(models.find(m=>m[0]===st.model))[2]}로 답합니다`)});
 $('#kbB').addEventListener('click',()=>{const m=$('#kbM');m.hidden=!m.hidden;$('#kbB').setAttribute('aria-expanded',String(!m.hidden))});
-$('#enter').addEventListener('click',()=>{$('#login').hidden=true;location.hash='home'});
+$('#enter').addEventListener('click',()=>{$('#login').hidden=true;$('#firstPage').hidden=true;st.in=true;save();location.hash='home'});
+$('#firstPage').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();if(a.dataset.ld){const t=$('#ld-'+a.dataset.ld);t&&$('#firstPage').scrollTo({top:t.offsetTop-10,behavior:'smooth'})}if(a.dataset.enter){$('#login').hidden=false;$('#enter').focus()}});
+const showLanding=()=>{$('#firstPage').hidden=false;$('#firstPage').scrollTop=0};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#plusM').hidden=true;$('#kbM').hidden=true}});
 themeV();topV();
+if(!st.in||location.hash==='#intro')showLanding();
 route();
 }
 </script>
