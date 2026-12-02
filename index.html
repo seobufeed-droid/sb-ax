@@ -208,20 +208,27 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
 .hint{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--mut);align-items:center}
 .hint:empty{display:none}
 .hint button{min-height:34px;border-radius:8px;border:1px solid var(--line);background:var(--pan);padding:0 10px;cursor:pointer;font-size:14px}
-.hh{font-size:15px;margin:30px 0 10px;display:flex;gap:6px;align-items:baseline}
+.hh{font-size:15px;margin:30px 0 10px;display:flex;gap:6px;align-items:center}
 .hh span{font-weight:400;color:var(--mut);font-size:14px}
-.sugg{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
-.sg{flex:none;scroll-snap-align:start;min-height:44px;border-radius:22px;border:1px solid var(--line);background:var(--bg);padding:0 16px 0 8px;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:15px;white-space:nowrap}
+.sugg{display:flex;gap:8px;flex-wrap:wrap}
+.sugg,.evs{scrollbar-width:none}.sugg::-webkit-scrollbar,.evs::-webkit-scrollbar{display:none}
+.sg{flex:none;max-width:100%;scroll-snap-align:start;min-height:44px;border-radius:22px;border:1px solid var(--line);background:var(--bg);padding:0 16px 0 8px;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:15px;white-space:nowrap}
 .sg em{font-style:normal;font-size:13px;font-weight:700;padding:2px 8px;border-radius:10px;background:var(--gt);color:var(--g)}
 .sg:hover{border-color:var(--g)}
-.evs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,1fr);gap:10px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
-.ev{scroll-snap-align:start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);display:grid;gap:2px}
+.evs{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(170px,calc((100% - 30px)/4),260px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth}
+.evctl{margin-left:auto;display:flex;gap:4px;align-items:center}
+.evn{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:18px;line-height:1;color:var(--ink);display:grid;place-items:center}
+.evn:disabled{opacity:.35;cursor:default}
+.evctl .rf{margin-left:6px}
+.ev{scroll-snap-align:start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);display:grid;grid-template-rows:auto auto 1fr auto;gap:2px;min-height:128px}
+.ev .top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.ev .tm{font-size:13px;color:var(--mut);white-space:nowrap}
 .ev .dday{font-size:13px;font-weight:700;background:var(--pan);border-radius:6px;padding:1px 7px;width:max-content}
 .ev.ax .dday{background:var(--yt)}
 .ev.soon .dday{background:var(--ct);color:var(--c)}
-.ev .dt{font-size:14px;color:var(--mut);margin-top:4px}
-.ev b{font-size:16px;line-height:1.35}
-.ev span{font-size:13px;color:var(--mut)}
+.ev .dt{font-size:14px;color:var(--mut);margin-top:6px}
+.ev b{font-size:16px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;align-self:start}
+.ev .ds{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rc{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--pan);padding:0 14px;margin-bottom:8px;cursor:pointer;text-align:left;font-size:15px}
 .rc span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rc small{color:var(--mut);font-size:13px;white-space:nowrap}
@@ -373,6 +380,10 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
  .topbar{display:none}
  .toast{bottom:84px}
  .hello{font-size:26px}
+ .sugg{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px;scroll-padding:0 16px}
+ .sg{max-width:none}
+ .evs{grid-auto-columns:minmax(156px,44%);margin:0 -16px;padding:0 16px;scroll-padding:0 16px}
+ .evn{display:none}
 }
 .view{display:none}.view.on{display:block;animation:in .25s ease}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
@@ -444,7 +455,7 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
    <div class="hint" id="askHint"></div>
    <h4 class="hh">추천 질문</h4>
    <div class="sugg" id="sugg"></div>
-   <h4 class="hh">다가오는 회사 일정 <span>(1개월)</span><button type="button" class="rf" id="evRf">새로고침</button></h4>
+   <h4 class="hh">다가오는 회사 일정 <span id="evCnt">(1개월)</span><span class="evctl"><button type="button" class="evn" data-evs="-1" aria-label="이전 일정">‹</button><button type="button" class="evn" data-evs="1" aria-label="다음 일정">›</button><button type="button" class="rf" id="evRf">새로고침</button></span></h4>
    <div class="evs" id="evs"></div>
    <h4 class="hh">최근 대화</h4>
    <div id="recent"></div>
@@ -784,7 +795,7 @@ const qDefault=()=>{const o={};const t={마케팅:'회의록 요약 확산',영�
 const models=[['flash','빠른 답변','Gemini Flash'],['pro','깊은 분석','Gemini Pro']];
 const sugg={사내:[['취업규칙','취업규칙의 주요 내용을 알려주세요.'],['휴가','그룹웨어 휴가신청서 제목은 어떤 형식으로 쓰나요?'],['연차','연차휴가 일수와 반차 사용 기준을 알려주세요.'],['보안','외부 AI에 거래처 자료를 넣어도 되나요?'],['AX','우리 팀이 1분기에 정착시킬 AX 과제는 어떻게 고르나요?']],
  개인:[['시황','산란계 시황 보고서를 3줄 요약하는 틀을 만들어 줘.'],['보고서','보고서를 임원 보고용으로 다듬는 요령을 알려 줘.'],['엑셀','VLOOKUP 대신 XLOOKUP 쓰는 법을 알려 줘.'],['사양관리','산란율이 갑자기 떨어질 때 확인할 것을 우선순위대로 알려 줘.']]};
-const events=[['2026-12-09','AI 첫걸음: 업무에 바로 쓰는 프롬프트','본사 대회의실 · 60분',1],['2026-12-11','리더스포럼','07:00~08:00'],['2026-12-11','경영전략발표회','09:00~19:00'],['2026-12-16','계열화사업부문 워크숍','12/16(수) ~ 12/18(금) · 종일'],['2026-12-16','SST-M','13:00~15:30'],['2026-12-16','엑셀 + AI로 보고서 시간 줄이기','온라인 · 90분',1],['2027-01-13','문제 정의 워크숍: 내 업무 쪼개기','부서별 2명 이상 · 120분',1]];
+const events=[['2026-12-09','AI 첫걸음: 업무에 바로 쓰는 프롬프트','본사 대회의실 · 60분',1],['2026-12-11','리더스포럼','07:00~08:00'],['2026-12-11','경영전략발표회','09:00~19:00'],['2026-12-16','계열화사업부문 워크숍','~12/18(금)까지 · 종일'],['2026-12-16','SST-M','13:00~15:30'],['2026-12-16','엑셀 + AI로 보고서 시간 줄이기','온라인 · 90분',1],['2027-01-13','문제 정의 워크숍: 내 업무 쪼개기','부서별 2명 이상 · 120분',1]];
 const tileIc={doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M9 13h6M9 17h6M9 9h3"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',xls:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 4v16"/>',cut:'<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5L20 19M8.5 15.5L20 5"/>',star:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>'};
 // 서부 앱: url을 채우면 새 창으로 열립니다
 const apps=[['피드쏠','feedsol',''],['리딩 메이트','readingmate',''],['서부사료 채플','chapel',''],['S-Lab','slab',''],['서부 AX','seobuax',''],['서부방역AX','bangyeok','']];
@@ -897,7 +908,8 @@ function hubV(){
  $('#models').innerHTML=models.map(m=>`<button type="button" class="mdl${st.model===m[0]?' on':''}" data-model="${m[0]}" aria-pressed="${st.model===m[0]}">${m[1]} <small>${m[2]}</small></button>`).join('');
  $('#sugg').innerHTML=(st.mode==='사내'&&st.sugIn?st.sugIn:sugg[st.mode]).map(s=>`<button type="button" class="sg" data-q="${esc(s[1])}"><em>${s[0]}</em>${esc(s[1])}</button>`).join('');
  const t0=day0(),ev=events.map(e=>{const d=new Date(e[0]+'T00:00:00');return{e,d,n:Math.round((d-t0)/864e5)}}).filter(x=>x.n>=0&&x.n<=31);
- $('#evs').innerHTML=ev.length?ev.map(({e,d,n})=>`<div class="ev${e[3]?' ax':''}${n<=3?' soon':''}"><span class="dday">${n===0?'D-DAY':'D-'+n}${e[3]?' · AX':''}</span><span class="dt">${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})</span><b>${esc(e[1])}</b><span>${esc(e[2])}</span></div>`).join(''):'<div class="empty">한 달 안에 잡힌 일정이 없습니다.</div>';
+ $('#evs').innerHTML=ev.length?ev.map(({e,d,n})=>`<div class="ev${e[3]?' ax':''}${n<=3?' soon':''}" title="${esc(e[1]+' · '+e[2])}"><div class="top"><span class="dday">${n===0?'D-DAY':'D-'+n}${e[3]?' · AX':''}</span></div><span class="dt">${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})</span><b>${esc(e[1])}</b><span class="ds">${esc(e[2])}</span></div>`).join(''):'<div class="empty">한 달 안에 잡힌 일정이 없습니다.</div>';
+ $('#evCnt').textContent=`(1개월 · ${ev.length}건)`;evNav();
  const rc=[...st.chats].slice(0,3);
  $('#recent').innerHTML=rc.length?rc.map(c=>`<button type="button" class="rc" data-chat="${c.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg><span>${esc(c.title)}</span><small>${c.mode}</small></button>`).join(''):'<div class="empty" style="padding:16px">아직 대화가 없습니다. 위 추천 질문을 눌러 시작해 보세요.</div>';
  $('#apps').innerHTML=apps.map(a=>a[2]?`<a class="app1" href="${esc(a[2])}" target="_blank" rel="noopener"><img src="icons/${a[1]}.png" alt="">${a[0]}</a>`:`<button type="button" class="app1" data-app="${a[0]}"><img src="icons/${a[1]}.png" alt=""><span>${a[0]}</span></button>`).join('');
@@ -1084,6 +1096,9 @@ $('#dlg').addEventListener('close',()=>{const v=$('#dlg').returnValue;
  $('#dlg').returnValue='';
 });
 $('#notiT').addEventListener('change',e=>{st.noti=e.target.checked;save();toast(st.noti?'답변이 끝나면 알려 드립니다':'답변 완료 알림을 껐습니다')});
+const evNav=()=>{const s=$('#evs');if(!s)return;const m=s.scrollWidth-s.clientWidth;s.classList.toggle('more',s.scrollLeft<m-4);const[p,n]=document.querySelectorAll('[data-evs]');p.disabled=s.scrollLeft<=4;n.disabled=s.scrollLeft>=m-4};
+$('#evs').addEventListener('scroll',evNav,{passive:true});addEventListener('resize',evNav);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-evs]');if(!b)return;const s=$('#evs');s.scrollBy({left:+b.dataset.evs*(s.clientWidth-20)})});
 $('#evRf').addEventListener('click',()=>{hubV();toast('일정을 새로 불러왔습니다')});
 $('#sq').addEventListener('input',searchV);
 $('#tuneF').addEventListener('submit',e=>{e.preventDefault();Object.assign(st.tune,{name:$('#tnm').value.trim()||'서부AX 도우미',tone:$('#ttn').value,guide:$('#tgd').value});save();toast('지침을 저장했습니다')});
