@@ -6,6 +6,9 @@
 <title>서부AX</title>
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="서부AX">
 <meta name="theme-color" content="#12358f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Inter:ital,wght@0,700;0,800;1,600&family=Montserrat:wght@800&display=swap">
@@ -207,6 +210,10 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
 .models{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
 .mdl{min-height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px;white-space:nowrap}
 .mdl small{font-weight:400;color:var(--mut);font-size:13px}
+.mdl{--mi:var(--bg)}.mdl svg{width:16px;height:16px;color:var(--g)}
+.mdl.on svg{color:#fff}.mdl.on{--mi:var(--gd)}
+.mdl .new{font-style:normal;font-size:11px;font-weight:800;padding:1px 7px;border-radius:9px;background:#5aa9ff;color:#fff;letter-spacing:.02em}
+.mdl.on .new{background:#fff;color:var(--gd)}
 .mdl.on{background:var(--gd);border-color:var(--gd);color:#fff}
 .mdl.on small{color:#c9d8f5}
 .hint{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--mut);align-items:center}
@@ -396,6 +403,18 @@ select.tb{font-size:14px;padding-right:8px}
 .sgrp{margin-bottom:22px}
 .sgrp h2{font-size:16px;color:var(--mut)}
 mark{background:var(--yt);color:inherit;border-radius:3px}
+/* 앱 설치 배너 */
+.inst{margin-top:24px;display:flex;align-items:center;gap:14px;border:1px solid #cfe0fb;border-radius:16px;padding:14px 16px;background:linear-gradient(90deg,#f3f8ff,#eefbfd)}
+.inst[hidden]{display:none}
+:root[data-theme=dark] .inst{background:var(--pan);border-color:var(--line)}
+.inst img{width:44px;height:44px;flex:none}
+.inst .it{flex:1;display:grid;gap:2px}
+.inst .it b{color:#1d4ed8;font-size:16px}
+.inst .it span{font-size:14px;color:var(--mut);line-height:1.5}
+.ib2{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:#1f6feb;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.ib2 svg{width:16px;height:16px}
+.ix{flex:none;width:32px;height:32px;border:0;background:none;color:var(--mut);cursor:pointer;border-radius:8px}
+@media(max-width:600px){.inst{flex-wrap:wrap}.inst .it{flex:1 1 calc(100% - 100px)}.ib2{margin-left:58px}}
 /* 질문 가이드 */
 .gd{margin-top:30px;border:1px solid var(--line);border-radius:16px;background:var(--bg);overflow:hidden}
 .gdh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;padding:14px 16px 6px}
@@ -598,6 +617,12 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
    <div class="apps" id="apps"></div>
    <p class="note" style="margin:16px 0 8px">AI 도구</p>
    <div class="tiles" id="tiles"></div>
+   <div class="inst" id="inst" hidden>
+    <img src="icons/logo.png" alt="">
+    <div class="it"><b>서부AX를 앱으로 설치해 보세요</b><span>PC 바탕화면과 휴대폰 홈 화면에서 바로 열고, 답변 완료·예약 알림을 받을 수 있습니다.</span></div>
+    <button type="button" class="ib2" id="instBtn">설치<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>
+    <button type="button" class="ix" id="instX" aria-label="닫기">✕</button>
+   </div>
   </div>
   <h2 style="margin-top:44px;font-size:24px">서부 AX 현황</h2>
   <div class="pr3">
@@ -1063,7 +1088,8 @@ const steps0=[['방문 메모 다시 읽고 정리',60,3],['농장 사진 정리
 const ideas0=[{id:11,w:'원료 입고 일보 작성',d:'생산',s:'매일 검사값 옮겨 적기',m:150,meth:'데이터 자동 취합',r:70,v:8},{id:12,w:'거래처 방문보고서 작성',d:'영업',s:'보고서 양식에 옮겨 쓰기',m:90,meth:'초안 작성',r:60,v:12},{id:13,w:'고객 클레임 접수 정리',d:'품질',s:'클레임 내용 분류',m:60,meth:'요약·정리',r:50,v:5}];
 const qDefault=()=>{const o={};const t={마케팅:'회의록 요약 확산',영업:'방문보고서 초안',생산:'배합 일일보고',품질:'원료 성적서 판독','R&D':'사양시험 정리',경영지원:'규정 Q&A 봇'};depts.forEach((d,i)=>{o[d]=[{t:t[d],s:i<2?2:1},{t:'',s:0},{t:'',s:0},{t:'',s:0}]});return o};
 // 물어보세요 허브 데이터
-const models=[['flash','빠른 답변','Gemini Flash'],['pro','깊은 분석','Gemini Pro']];
+const models=[['flash','빠른 답변','Gemini Flash','bolt'],['pro','깊은 분석','Gemini Pro','brain'],['neo','최신 모델','Gemini 최신','gem',1]];
+const mIc={bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor" stroke="none"/>',brain:'<path d="M9 4a3 3 0 00-3 3v.2A3 3 0 004 10a3 3 0 001 2.2A3 3 0 006 17a3 3 0 003 3h1V4H9zM15 4a3 3 0 013 3v.2a3 3 0 012 2.8 3 3 0 01-1 2.2 3 3 0 01-1 4.8 3 3 0 01-3 3h-1V4h1z" fill="currentColor" stroke="none"/>',gem:'<path d="M6 3h12l4 6-10 12L2 9z" fill="currentColor" stroke="none"/><path d="M2 9h20M9 3l3 6 3-6M12 21L9 9M12 21l3-12" stroke="var(--mi)" stroke-width="1.2" fill="none"/>'};
 const sugg={사내:[['취업규칙','취업규칙의 주요 내용을 알려주세요.'],['휴가','그룹웨어 휴가신청서 제목은 어떤 형식으로 쓰나요?'],['클린데이','클린데이 때 보안문서는 어떻게 정리하고 파쇄해야 하나요?'],['도서','필독서 구입비는 얼마나 지원되나요?'],['경비','지출품의서 적요는 어떻게 쓰나요?'],['ERP','더존 ERP iU를 처음 접속할 때 서버 주소와 서버 키는 무엇인가요?'],['외근','4시간 이상 외근·출장 계획서는 언제까지 올리나요?'],['방역','사무직도 해외여행 시 축산관계자 신고를 해야 하나요?'],['검진','종합건강검진비는 얼마까지 지원되나요?'],['일정','이번 달 회사 주요 일정을 알려주세요.'],['AX','우리 팀이 1분기에 정착시킬 AX 과제는 어떻게 고르나요?']],
  개인:[['시황','산란계 시황 보고서를 3줄 요약하는 틀을 만들어 줘.'],['보고서','보고서를 임원 보고용으로 다듬는 요령을 알려 줘.'],['엑셀','VLOOKUP 대신 XLOOKUP 쓰는 법을 알려 줘.'],['사양관리','산란율이 갑자기 떨어질 때 확인할 것을 우선순위대로 알려 줘.']]};
 // 회사 일정: s·e가 없으면 종일, to가 있으면 여러 날
@@ -1209,7 +1235,7 @@ const modeHtml=()=>['개인','사내'].map(m=>`<button type="button" data-mode="
 function hubV(){
  $('#hsub').textContent=st.mode==='사내'?'사내 규정/업무를 빠르게 찾아보세요.':'업무 아이디어, 글쓰기, 분석을 자유롭게 물어보세요.';
  $('#modeT').innerHTML=modeHtml();
- $('#models').innerHTML=models.map(m=>`<button type="button" class="mdl${st.model===m[0]?' on':''}" data-model="${m[0]}" aria-pressed="${st.model===m[0]}">${m[1]} <small>${m[2]}</small></button>`).join('');
+ $('#models').innerHTML=models.map(m=>`<button type="button" class="mdl${st.model===m[0]?' on':''}" data-model="${m[0]}" aria-pressed="${st.model===m[0]}" title="${m[2]}"><svg viewBox="0 0 24 24" aria-hidden="true">${mIc[m[3]]}</svg>${m[1]}${m[4]?'<i class="new">NEW</i>':''}</button>`).join('');
  guideV();
  calV();
  const rc=[...st.chats].slice(0,3);
@@ -1459,13 +1485,26 @@ $('#tsqF').addEventListener('submit',e=>{e.preventDefault();const t=$('#tsqT').v
 // 상단 바·테마·로그인
 const thName=()=>({'':'시스템 설정',light:'밝게',dark:'어둡게'})[st.theme];
 const themeV=()=>{st.theme?document.documentElement.setAttribute('data-theme',st.theme):document.documentElement.removeAttribute('data-theme');$('#thName').textContent=thName()};
-const topV=()=>{$('#mdlSel').innerHTML=models.map(m=>`<option value="${m[0]}"${st.model===m[0]?' selected':''}>⚡ ${m[2]}</option>`).join('')};
+const topV=()=>{$('#mdlSel').innerHTML=models.map(m=>`<option value="${m[0]}"${st.model===m[0]?' selected':''}>${m[1]} · ${m[2]}${m[4]?' NEW':''}</option>`).join('')};
 $('#mdlSel').addEventListener('change',e=>{st.model=e.target.value;save();if(location.hash==='#home'||!location.hash)hubV();toast(`${(models.find(m=>m[0]===st.model))[2]}로 답합니다`)});
 $('#kbB').addEventListener('click',()=>{const m=$('#kbM');m.hidden=!m.hidden;$('#kbB').setAttribute('aria-expanded',String(!m.hidden))});
 $('#enter').addEventListener('click',()=>{$('#login').hidden=true;$('#firstPage').hidden=true;st.in=true;save();location.hash='home'});
 $('#firstPage').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();if(a.dataset.ld){const t=$('#ld-'+a.dataset.ld);t&&$('#firstPage').scrollTo({top:t.offsetTop-10,behavior:'smooth'})}if(a.dataset.enter){if(st.in){$('#firstPage').hidden=true;location.hash='home'}else{$('#login').hidden=false;$('#enter').focus()}}});
 const showLanding=()=>{$('#firstPage').hidden=false;$('#firstPage').scrollTop=0};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#plusM').hidden=true;$('#kbM').hidden=true}});
+// ---- 앱 설치 ----
+let instEvt=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const instV=()=>{$('#inst').hidden=standalone()||st.instX===1};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e});
+addEventListener('appinstalled',()=>{instEvt=null;$('#inst').hidden=true;toast('서부AX가 설치되었습니다')});
+$('#instX').addEventListener('click',()=>{st.instX=1;save();instV()});
+$('#instBtn').addEventListener('click',async()=>{
+ if(instEvt){instEvt.prompt();try{const c=await instEvt.userChoice;if(c.outcome==='accepted')toast('설치를 시작합니다')}catch(e){}instEvt=null;return}
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ dlg(`<h2>서부AX 앱으로 설치하기</h2><div class="list">${ios?`<div class="row"><div class="d">1</div><div class="b"><b>Safari로 열기</b><span>sb-ax.vercel.app 을 Safari에서 엽니다.</span></div></div><div class="row"><div class="d">2</div><div class="b"><b>공유 버튼 누르기</b><span>아래쪽 가운데 네모와 위쪽 화살표 버튼</span></div></div><div class="row"><div class="d">3</div><div class="b"><b>"홈 화면에 추가"</b><span>홈 화면에 서부AX 아이콘이 생깁니다.</span></div></div>`:`<div class="row"><div class="d">PC</div><div class="b"><b>Chrome·Edge 주소창 오른쪽의 설치 아이콘</b><span>또는 메뉴(⋮) › "앱 설치" / "서부AX 설치"</span></div></div><div class="row"><div class="d">폰</div><div class="b"><b>Chrome 메뉴(⋮) › "홈 화면에 추가"</b><span>삼성 인터넷은 메뉴 › "현재 페이지 추가" › "홈 화면"</span></div></div>`}</div><p class="note">회사에 배포된 주소(sb-ax.vercel.app)에서 설치할 수 있습니다.</p><div class="acts2"><button class="btn" value="x">확인</button></div>`)});
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(()=>{})}catch(e){}
+instV();
 themeV();topV();
 if(!st.in||location.hash==='#intro')showLanding();
 route();

@@ -1,11 +1,13 @@
 // 서부AX — 물어보세요 → Gemini 중계 (Vercel Serverless Function)
 // 필요한 환경변수: GEMINI_API_KEY
-// 선택: GEMINI_MODEL_FLASH, GEMINI_MODEL_PRO (기본값은 아래)
+// 선택: GEMINI_MODEL_FLASH, GEMINI_MODEL_PRO, GEMINI_MODEL_NEW (기본값은 아래)
 // API 키는 서버에만 두고 브라우저로 보내지 않습니다.
 
 const MODELS = {
   flash: process.env.GEMINI_MODEL_FLASH || 'gemini-2.5-flash',
   pro: process.env.GEMINI_MODEL_PRO || 'gemini-2.5-pro',
+  // 최신 모델: Vercel 환경변수 GEMINI_MODEL_NEW에 최신 Gemini 모델 이름을 넣으세요 (없으면 Pro로 답함)
+  neo: process.env.GEMINI_MODEL_NEW || process.env.GEMINI_MODEL_PRO || 'gemini-2.5-pro',
 };
 
 const BASE = '너는 서부사료(주) 사내 AX 플랫폼 "서부AX"의 AI다. 한국어로 답한다.';
