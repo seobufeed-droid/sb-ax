@@ -396,6 +396,33 @@ select.tb{font-size:14px;padding-right:8px}
 .sgrp{margin-bottom:22px}
 .sgrp h2{font-size:16px;color:var(--mut)}
 mark{background:var(--yt);color:inherit;border-radius:3px}
+/* 질문 가이드 */
+.gd{margin-top:30px;border:1px solid var(--line);border-radius:16px;background:var(--bg);overflow:hidden}
+.gdh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;padding:14px 16px 6px}
+.gtabs{display:flex;gap:6px;padding:4px 12px 10px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.gtabs::-webkit-scrollbar{display:none}
+.gt{flex:none;min-height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px;font-weight:700;color:var(--mut);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.gt small{font-size:12px;font-weight:700;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;background:var(--pan);color:var(--mut)}
+.gt.on{background:var(--gd);border-color:var(--gd);color:#fff}.gt.on small{background:#ffffff26;color:#fff}
+.gbody{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.gq{padding:12px 16px 14px;display:flex;flex-direction:column;gap:6px}
+.gdesc{margin:0 0 4px;font-size:14px;color:var(--mut)}
+.gqi{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 12px;cursor:pointer;text-align:left;font-size:15px;color:var(--ink)}
+.gqi:hover{border-color:var(--g);background:var(--pan)}
+.gqi em{flex:none;font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;background:var(--gt);color:var(--g)}
+.gqi span{flex:1;line-height:1.4}
+.gqi svg{flex:none;width:18px;height:18px;color:var(--mut)}
+.gqi:hover svg{color:var(--g)}
+.gfmt{background:var(--pan);border-left:1px solid var(--line);padding:14px 16px}
+.gft{display:block;font-size:14px;margin-bottom:8px}
+.gfmt ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:8px}
+.gfmt li{counter-increment:s;display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:8px;font-size:14px;line-height:1.4}
+.gfmt li:before{content:counter(s);grid-row:span 2;width:22px;height:22px;border-radius:50%;background:var(--gd);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.gfmt li span{color:var(--mut);font-size:13px}
+.gtip{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--mut);line-height:1.5}
+.gtip b{display:block;color:var(--ink);font-size:13px;margin-bottom:2px}
+.gno{margin:0;padding:10px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+@media(max-width:760px){.gbody{grid-template-columns:minmax(0,1fr)}.gfmt{border-left:0;border-top:1px solid var(--line)}}
 /* 캘린더 */
 .cal{border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
 .calbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--line)}
@@ -561,8 +588,7 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
    <form class="askbox" id="askF" data-i="askI" data-ph="무엇이든 물어보세요..."></form>
    <div class="models" id="models"></div>
    <div class="hint" id="askHint"></div>
-   <h4 class="hh">추천 질문</h4>
-   <div class="sugg" id="sugg"></div>
+   <div class="gd" id="guide"></div>
    <h4 class="hh">회사 일정</h4>
    <div class="cal" id="cal"></div>
    <h4 class="hh">최근 대화</h4>
@@ -1050,6 +1076,29 @@ const calEv=[
  {d:'2026-12-16',s:'15:00',e:'16:30',t:'엑셀 + AI로 보고서 시간 줄이기',p:'온라인',ax:1},
  {d:'2027-01-13',s:'10:00',e:'12:00',t:'문제 정의 워크숍: 내 업무 쪼개기',p:'부서별 2명 이상',ax:1}];
 const evLabel=o=>(o.s?`${o.s}~${o.e}`:(o.to?`~${+o.to.slice(5,7)}/${+o.to.slice(8)}까지 종일`:'종일'))+(o.p?` · ${o.p}`:'');
+// ---- 질문 가이드: 무엇을 묻고, 어떻게 답하는지 ----
+const guide={
+ 사내:[
+  {n:'규정·복지',tags:['취업규칙','휴가','검진','도서','연차','복지'],d:'취업규칙, 휴가, 건강검진, 도서 지원 같은 회사 규정',fmt:[['한 줄 결론','지원 여부·금액·기준을 먼저'],['근거 규정','문서 이름과 조항을 함께 표시'],['신청 방법','그룹웨어 메뉴와 양식'],['문의처','담당 부서']],tip:'예) "종합건강검진비 지원 한도와 신청 방법을 표로 알려줘"'},
+  {n:'업무 절차·시스템',tags:['경비','ERP','외근','클린데이','보안'],d:'품의서, ERP, 외근·출장, 보안문서 처리 같은 업무 절차',fmt:[['따라 하는 순서','1·2·3 번호로 단계별 안내'],['자주 틀리는 점','반려되는 이유를 미리 안내'],['관련 화면·양식','어느 메뉴에서 하는지'],['기한','언제까지 해야 하는지']],tip:'예) "거래처 접대비 지출품의서 적요를 예시 3개로 써줘"'},
+  {n:'방역·축산',tags:['방역'],d:'해외여행 신고, 농장 방문 같은 방역 의무',fmt:[['해당 여부','나에게 적용되는지 먼저 판단'],['기준','관련 법령과 사내 방역 지침'],['할 일 체크리스트','신고·소독·대기 기간'],['주의','지키지 않았을 때의 불이익']],tip:'예) "다음 주 베트남 여행인데 사무직인 내가 해야 할 신고를 순서대로 알려줘"'},
+  {n:'일정·AX',tags:['일정','AX'],d:'회사 일정, AX 교육과 과제',fmt:[['날짜순 목록','D-day와 함께'],['준비할 것','자료와 참석 대상'],['바로가기','캘린더·AX 챌린지 연결']],tip:'예) "이번 달 일정 중 내가 준비할 게 있는 것만 골라줘"'}],
+ 개인:[
+  {n:'글쓰기·보고서',tags:['보고서'],d:'보고서, 안내문, 메일 다듬기',fmt:[['고친 글','결론 먼저, 문장은 짧게'],['바꾼 이유','무엇을 왜 고쳤는지'],['다른 버전','상황에 맞는 대안 1개']],tip:'예) "아래 보고서를 임원 보고용 5줄로 줄여줘"'},
+  {n:'엑셀·데이터',tags:['엑셀'],d:'수식, 피벗, 데이터 정리',fmt:[['바로 쓰는 수식','복사해서 붙여 넣기'],['수식 풀이','부분별 의미'],['작은 예제','예시 표로 확인']],tip:'예) "A열 거래처, B열 매출일 때 거래처별 합계 수식"'},
+  {n:'축산 지식',tags:['사양관리'],d:'사양관리, 생산성 진단',fmt:[['가능성 높은 원인부터','우선순위 목록'],['확인 방법','농장에서 볼 것'],['한계 표시','확실하지 않으면 확실하지 않다고']],tip:'예) "산란계 45주령, 산란율이 1주 만에 5% 떨어졌어. 원인 후보를 우선순위로"'},
+  {n:'시황·요약',tags:['시황'],d:'양계속보, 기사, 자료 요약',fmt:[['핵심 3줄','숫자는 원문 그대로'],['축종별 표','산란계·육계·종계'],['영업 시사점','우리 영업에 주는 의미']],tip:'예) "이 기사에서 사료 가격에 영향 줄 내용만 3줄로"'}]};
+function guideCats(){const S=(st.mode==='사내'&&st.sugIn?st.sugIn:sugg[st.mode]),G=guide[st.mode].map(c=>({...c,q:S.filter(s=>c.tags.includes(s[0]))})),used=new Set(G.flatMap(c=>c.tags)),etc=S.filter(s=>!used.has(s[0]));if(etc.length)G.push({n:'기타',tags:[],d:'튜닝룸에서 추가한 질문',fmt:[['한 줄 결론','먼저 답부터'],['근거','어디에 근거했는지']],q:etc});return G.filter(c=>c.q.length)}
+function guideV(){
+ const G=guideCats(),k=st.mode,i=Math.min(+(st.gtab||{})[k]||0,G.length-1),c=G[i];
+ $('#guide').innerHTML=`<div class="gdh"><h4 class="hh" style="margin:0">무엇을 물어볼까요?</h4><span class="note">${k==='사내'?'사내 모드는 회사 문서를 근거로 답합니다':'개인 모드는 일반 업무 도우미로 답합니다'}</span></div>
+ <div class="gtabs" role="tablist" aria-label="질문 주제">${G.map((g,j)=>`<button type="button" role="tab" aria-selected="${j===i}" class="gt${j===i?' on':''}" data-gt="${j}">${g.n}<small>${g.q.length}</small></button>`).join('')}</div>
+ <div class="gbody">
+  <div class="gq"><p class="gdesc">${c.d}</p>${c.q.map(s=>`<button type="button" class="gqi" data-q="${esc(s[1])}"><em>${esc(s[0])}</em><span>${esc(s[1])}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`).join('')}</div>
+  <div class="gfmt"><b class="gft">이렇게 답해요</b><ol>${c.fmt.map(f=>`<li><b>${f[0]}</b><span>${f[1]}</span></li>`).join('')}</ol><p class="gtip"><b>더 정확하게 물으려면</b> 상황과 원하는 형식을 함께 적어 주세요.<br>${esc(c.tip)}</p></div>
+ </div>
+ <p class="gno">답하지 않는 것: 개인 급여·인사 정보, 미공개 가격·배합비, 다른 직원의 개인정보 · <a href="#rules">AX 원칙 보기</a></p>`;
+}
 const events=calEv.map(o=>[o.d,o.t,evLabel(o),o.ax]);
 const tileIc={doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M9 13h6M9 17h6M9 9h3"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',xls:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 4v16"/>',cut:'<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5L20 19M8.5 15.5L20 5"/>',star:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>'};
 // 서부 앱: url을 채우면 새 창으로 열립니다
@@ -1161,7 +1210,7 @@ function hubV(){
  $('#hsub').textContent=st.mode==='사내'?'사내 규정/업무를 빠르게 찾아보세요.':'업무 아이디어, 글쓰기, 분석을 자유롭게 물어보세요.';
  $('#modeT').innerHTML=modeHtml();
  $('#models').innerHTML=models.map(m=>`<button type="button" class="mdl${st.model===m[0]?' on':''}" data-model="${m[0]}" aria-pressed="${st.model===m[0]}">${m[1]} <small>${m[2]}</small></button>`).join('');
- {const S=(st.mode==='사내'&&st.sugIn?st.sugIn:sugg[st.mode]),N=6,open=hubV.sgOpen;$('#sugg').innerHTML=S.map((s,i)=>`<button type="button" class="sg${i>=N&&!open?' sgx':''}" data-q="${esc(s[1])}"><em>${esc(s[0])}</em>${esc(s[1])}</button>`).join('')+(S.length>N?`<button type="button" class="sgm" data-sgm="1" aria-expanded="${!!open}">${open?'접기':`더보기 +${S.length-N}`}</button>`:'');}
+ guideV();
  calV();
  const rc=[...st.chats].slice(0,3);
  $('#recent').innerHTML=rc.length?rc.map(c=>`<button type="button" class="rc" data-chat="${c.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg><span>${esc(c.title)}</span><small>${c.mode}</small></button>`).join(''):'<div class="empty" style="padding:16px">아직 대화가 없습니다. 위 추천 질문을 눌러 시작해 보세요.</div>';
@@ -1311,7 +1360,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#dlg a')&&$('#dlg').open)$('#dlg').close();
  const a=e.target.closest('a[data-cq]');if(a){navigator.clipboard?.writeText(a.dataset.cq).catch(()=>{});toast('질문을 복사했습니다. Gemini에 붙여 넣으세요')}
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.sgm){hubV.sgOpen=!hubV.sgOpen;hubV()}
+ if(d.gt){st.gtab=st.gtab||{};st.gtab[st.mode]=+d.gt;save();guideV()}
  if(d.mode){st.mode=d.mode;save();if(location.hash==='#chat'){st.cur=null;location.hash='home'}else hubV()}
  if(d.model){st.model=d.model;save();hubV();topV()}
  if(d.q){$('#askF').requestSubmit?($('#askI').value=d.q,$('#askF').requestSubmit()):ask(d.q)}
