@@ -219,6 +219,9 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
 .sg{flex:none;max-width:100%;scroll-snap-align:start;min-height:44px;border-radius:22px;border:1px solid var(--line);background:var(--bg);padding:0 16px 0 8px;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:15px;white-space:nowrap}
 .sg em{font-style:normal;font-size:13px;font-weight:700;padding:2px 8px;border-radius:10px;background:var(--gt);color:var(--g)}
 .sg:hover{border-color:var(--g)}
+.sgx{display:none}
+.sgm{min-height:44px;border-radius:22px;border:1px dashed var(--line);background:none;padding:0 16px;cursor:pointer;font-size:14px;color:var(--mut);white-space:nowrap}
+.sgm:hover{border-color:var(--g);color:var(--g)}
 .evs{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(170px,calc((100% - 30px)/4),260px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth}
 .evctl{margin-left:auto;display:flex;gap:4px;align-items:center}
 .evn{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:18px;line-height:1;color:var(--ink);display:grid;place-items:center}
@@ -485,6 +488,8 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
  .hello{font-size:26px}
  .sugg{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px;scroll-padding:0 16px}
  .sg{max-width:none}
+ .sgx{display:flex}
+ .sgm{display:none}
  .evs{grid-auto-columns:minmax(156px,44%);margin:0 -16px;padding:0 16px;scroll-padding:0 16px}
  .evn{display:none}
 }
@@ -1033,7 +1038,7 @@ const ideas0=[{id:11,w:'원료 입고 일보 작성',d:'생산',s:'매일 검사
 const qDefault=()=>{const o={};const t={마케팅:'회의록 요약 확산',영업:'방문보고서 초안',생산:'배합 일일보고',품질:'원료 성적서 판독','R&D':'사양시험 정리',경영지원:'규정 Q&A 봇'};depts.forEach((d,i)=>{o[d]=[{t:t[d],s:i<2?2:1},{t:'',s:0},{t:'',s:0},{t:'',s:0}]});return o};
 // 물어보세요 허브 데이터
 const models=[['flash','빠른 답변','Gemini Flash'],['pro','깊은 분석','Gemini Pro']];
-const sugg={사내:[['취업규칙','취업규칙의 주요 내용을 알려주세요.'],['휴가','그룹웨어 휴가신청서 제목은 어떤 형식으로 쓰나요?'],['연차','연차휴가 일수와 반차 사용 기준을 알려주세요.'],['보안','외부 AI에 거래처 자료를 넣어도 되나요?'],['AX','우리 팀이 1분기에 정착시킬 AX 과제는 어떻게 고르나요?']],
+const sugg={사내:[['취업규칙','취업규칙의 주요 내용을 알려주세요.'],['휴가','그룹웨어 휴가신청서 제목은 어떤 형식으로 쓰나요?'],['클린데이','클린데이 때 보안문서는 어떻게 정리하고 파쇄해야 하나요?'],['도서','필독서 구입비는 얼마나 지원되나요?'],['경비','지출품의서 적요는 어떻게 쓰나요?'],['ERP','더존 ERP iU를 처음 접속할 때 서버 주소와 서버 키는 무엇인가요?'],['외근','4시간 이상 외근·출장 계획서는 언제까지 올리나요?'],['방역','사무직도 해외여행 시 축산관계자 신고를 해야 하나요?'],['검진','종합건강검진비는 얼마까지 지원되나요?'],['일정','이번 달 회사 주요 일정을 알려주세요.'],['AX','우리 팀이 1분기에 정착시킬 AX 과제는 어떻게 고르나요?']],
  개인:[['시황','산란계 시황 보고서를 3줄 요약하는 틀을 만들어 줘.'],['보고서','보고서를 임원 보고용으로 다듬는 요령을 알려 줘.'],['엑셀','VLOOKUP 대신 XLOOKUP 쓰는 법을 알려 줘.'],['사양관리','산란율이 갑자기 떨어질 때 확인할 것을 우선순위대로 알려 줘.']]};
 // 회사 일정: s·e가 없으면 종일, to가 있으면 여러 날
 const calEv=[
@@ -1156,7 +1161,7 @@ function hubV(){
  $('#hsub').textContent=st.mode==='사내'?'사내 규정/업무를 빠르게 찾아보세요.':'업무 아이디어, 글쓰기, 분석을 자유롭게 물어보세요.';
  $('#modeT').innerHTML=modeHtml();
  $('#models').innerHTML=models.map(m=>`<button type="button" class="mdl${st.model===m[0]?' on':''}" data-model="${m[0]}" aria-pressed="${st.model===m[0]}">${m[1]} <small>${m[2]}</small></button>`).join('');
- $('#sugg').innerHTML=(st.mode==='사내'&&st.sugIn?st.sugIn:sugg[st.mode]).map(s=>`<button type="button" class="sg" data-q="${esc(s[1])}"><em>${s[0]}</em>${esc(s[1])}</button>`).join('');
+ {const S=(st.mode==='사내'&&st.sugIn?st.sugIn:sugg[st.mode]),N=6,open=hubV.sgOpen;$('#sugg').innerHTML=S.map((s,i)=>`<button type="button" class="sg${i>=N&&!open?' sgx':''}" data-q="${esc(s[1])}"><em>${esc(s[0])}</em>${esc(s[1])}</button>`).join('')+(S.length>N?`<button type="button" class="sgm" data-sgm="1" aria-expanded="${!!open}">${open?'접기':`더보기 +${S.length-N}`}</button>`:'');}
  calV();
  const rc=[...st.chats].slice(0,3);
  $('#recent').innerHTML=rc.length?rc.map(c=>`<button type="button" class="rc" data-chat="${c.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg><span>${esc(c.title)}</span><small>${c.mode}</small></button>`).join(''):'<div class="empty" style="padding:16px">아직 대화가 없습니다. 위 추천 질문을 눌러 시작해 보세요.</div>';
@@ -1306,6 +1311,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#dlg a')&&$('#dlg').open)$('#dlg').close();
  const a=e.target.closest('a[data-cq]');if(a){navigator.clipboard?.writeText(a.dataset.cq).catch(()=>{});toast('질문을 복사했습니다. Gemini에 붙여 넣으세요')}
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.sgm){hubV.sgOpen=!hubV.sgOpen;hubV()}
  if(d.mode){st.mode=d.mode;save();if(location.hash==='#chat'){st.cur=null;location.hash='home'}else hubV()}
  if(d.model){st.model=d.model;save();hubV();topV()}
  if(d.q){$('#askF').requestSubmit?($('#askI').value=d.q,$('#askF').requestSubmit()):ask(d.q)}
