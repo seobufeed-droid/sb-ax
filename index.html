@@ -339,6 +339,13 @@ select.tb{font-size:14px;padding-right:8px}
 .sgrp{margin-bottom:22px}
 .sgrp h2{font-size:16px;color:var(--mut)}
 mark{background:var(--yt);color:inherit;border-radius:3px}
+/* 서부 앱 */
+.apps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.app1{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:14px 4px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;font-family:inherit}
+.app1:hover{border-color:var(--g)}
+.app1 img{width:52px;height:52px;border-radius:14px}
+.app1 span{white-space:nowrap}
+@media(max-width:760px){.apps{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.app1{border:0;background:none;padding:6px 0;font-size:12px;font-weight:500}.app1 img{width:54px;height:54px;border-radius:15px}}
 /* 모바일 셸 */
 .mav,.tabbar,.sheet{display:none}
 .sheet[hidden]{display:none!important}
@@ -442,6 +449,9 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
    <h4 class="hh">최근 대화</h4>
    <div id="recent"></div>
    <h4 class="hh">도구</h4>
+   <p class="note" style="margin:0 0 8px">서부 앱</p>
+   <div class="apps" id="apps"></div>
+   <p class="note" style="margin:16px 0 8px">AI 도구</p>
    <div class="tiles" id="tiles"></div>
   </div>
   <h2 style="margin-top:44px;font-size:24px">서부 AX 현황</h2>
@@ -776,6 +786,8 @@ const sugg={사내:[['취업규칙','취업규칙의 주요 내용을 알려주�
  개인:[['시황','산란계 시황 보고서를 3줄 요약하는 틀을 만들어 줘.'],['보고서','보고서를 임원 보고용으로 다듬는 요령을 알려 줘.'],['엑셀','VLOOKUP 대신 XLOOKUP 쓰는 법을 알려 줘.'],['사양관리','산란율이 갑자기 떨어질 때 확인할 것을 우선순위대로 알려 줘.']]};
 const events=[['2026-12-09','AI 첫걸음: 업무에 바로 쓰는 프롬프트','본사 대회의실 · 60분',1],['2026-12-11','리더스포럼','07:00~08:00'],['2026-12-11','경영전략발표회','09:00~19:00'],['2026-12-16','계열화사업부문 워크숍','12/16(수) ~ 12/18(금) · 종일'],['2026-12-16','SST-M','13:00~15:30'],['2026-12-16','엑셀 + AI로 보고서 시간 줄이기','온라인 · 90분',1],['2027-01-13','문제 정의 워크숍: 내 업무 쪼개기','부서별 2명 이상 · 120분',1]];
 const tileIc={doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M9 13h6M9 17h6M9 9h3"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',xls:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 4v16"/>',cut:'<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5L20 19M8.5 15.5L20 5"/>',star:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>'};
+// 서부 앱: url을 채우면 새 창으로 열립니다
+const apps=[['피드쏠','feedsol',''],['리딩 메이트','readingmate',''],['서부사료 채플','chapel',''],['S-Lab','slab',''],['서부 AX','seobuax',''],['서부방역AX','bangyeok','']];
 const tiles=[['doc','문서 생성','보고서·공문 초안','#3b6fd8','아래 내용으로 ____ 문서 초안을 써 줘. 결론을 맨 앞에, 표가 필요하면 표로.\n\n내용: ____'],['mic','회의록 정리','메모·녹취를 결정사항으로','#12358f','아래 회의 메모를 결정사항, 담당자·기한이 있는 할 일, 다음 안건으로 정리해 줘.\n\n메모:\n____'],['xls','엑셀 도우미','수식·데이터 정리','#0e7490','엑셀에서 ____ 를 계산하고 싶어. 데이터는 A열 ____, B열 ____ 이야. 수식과 설명을 알려 줘.'],['cut','업무 쪼개기','AX 챌린지로 이동','#4f46e5','#challenge'],['star','나만의 프롬프트','자주 쓰는 지시문','#0ea5e9','#ai-mine']];
 const guide0='너는 서부사료(주) 임직원을 돕는 사내 AI다.\n- 한국어로, 결론부터 짧게 답한다.\n- 취업규칙·휴가·복지 같은 회사 규정은 연결된 사내 문서에 있는 내용만 답한다. 문서에 없으면 모른다고 말하고 담당 부서(경영지원) 확인을 권한다.\n- 사료 배합비, 원가, 미공개 가격 정책, 인사·평가 정보는 추측하거나 만들어 내지 않는다.\n- 축산(산란계·육계·종계·양돈) 질문은 일반 원리로 답하고, 농장별 판단은 담당 영업·수의 전문가 확인을 권한다.\n- 숫자를 지어내지 않는다. 확실하지 않으면 확실하지 않다고 표시한다.';
 const docs=[['취업규칙','경영지원'],['휴가·근태 규정','경영지원'],['정보보호 지침','경영지원'],['제품 카탈로그 (산란계·육계·양돈)','마케팅'],['양계속보 주간 요약','마케팅']];
@@ -888,6 +900,7 @@ function hubV(){
  $('#evs').innerHTML=ev.length?ev.map(({e,d,n})=>`<div class="ev${e[3]?' ax':''}${n<=3?' soon':''}"><span class="dday">${n===0?'D-DAY':'D-'+n}${e[3]?' · AX':''}</span><span class="dt">${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})</span><b>${esc(e[1])}</b><span>${esc(e[2])}</span></div>`).join(''):'<div class="empty">한 달 안에 잡힌 일정이 없습니다.</div>';
  const rc=[...st.chats].slice(0,3);
  $('#recent').innerHTML=rc.length?rc.map(c=>`<button type="button" class="rc" data-chat="${c.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg><span>${esc(c.title)}</span><small>${c.mode}</small></button>`).join(''):'<div class="empty" style="padding:16px">아직 대화가 없습니다. 위 추천 질문을 눌러 시작해 보세요.</div>';
+ $('#apps').innerHTML=apps.map(a=>a[2]?`<a class="app1" href="${esc(a[2])}" target="_blank" rel="noopener"><img src="icons/${a[1]}.png" alt="">${a[0]}</a>`:`<button type="button" class="app1" data-app="${a[0]}"><img src="icons/${a[1]}.png" alt=""><span>${a[0]}</span></button>`).join('');
  $('#tiles').innerHTML=tiles.map((t,i)=>`<button type="button" class="tile" data-tile="${i}"><i style="background:${t[3]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${tileIc[t[0]]}</svg></i><b>${t[1]}</b><small>${t[2]}</small></button>`).join('');
  hintV();
 }
@@ -1037,6 +1050,7 @@ document.addEventListener('click',e=>{
  if(d.q){$('#askF').requestSubmit?($('#askI').value=d.q,$('#askF').requestSubmit()):ask(d.q)}
  if(d.tile){const t=tiles[+d.tile];if(t[4][0]==='#')location.hash=t[4].slice(1);else insert('askI',t[4])}
  if(d.chat){st.cur=+d.chat;save();location.hash==='#chat'?chatV():location.hash='chat'}
+ if(d.app)toast(`${d.app}: 앱 주소를 알려 주시면 연결합니다`);
  if(d.mk){if(d.mk==='tool'){st.tf='전체';$('#tq').value=d.mn;location.hash==='#tools'?toolsV():location.hash='tools'}else insert(actBox(),prompts[+d.mi][2])}
  if(d.ins){location.hash='home';setTimeout(()=>insert('askI',d.ins),60)}
  if(d.savep){const c=st.chats.find(x=>x.id===+d.savep),u=[...c.msgs].reverse().find(m=>m.r==='u');if(u){st.myp.unshift([c.title,'나만의 프롬프트',u.t.replace(/\n📎.*$/,'')]);save();toast('나만의 프롬프트에 저장했습니다')}}
