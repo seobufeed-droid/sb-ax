@@ -445,6 +445,18 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
 .ppre mark,.sub mark{background:#ffe7a3;color:#5a3d00;border-radius:3px;padding:0 2px}
 .pact{display:flex;gap:6px;justify-content:flex-end}
 @media(max-width:900px){.aiw{grid-template-columns:minmax(0,1fr)}.ain{display:none}#pfSel{display:block;flex:1;min-width:0}.aibar{flex-wrap:wrap}.aibar .search{flex-basis:100%}}
+/* AX 챌린지 단계 */
+.chflow{display:flex;align-items:stretch;gap:6px;margin:0 0 18px;flex-wrap:wrap}
+.chflow>i{align-self:center;color:var(--mut);font-style:normal;font-size:18px}
+.chs{flex:1;min-width:180px;display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none}
+.chs>span{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--pan);color:var(--g)}
+.chs b{display:block;font-size:15px}.chs small{display:block;font-size:12px;color:var(--mut)}
+a.chs:hover{border-color:var(--g)}
+.chs.on{border-color:var(--g);background:var(--gt);box-shadow:0 4px 14px -8px var(--g)}.chs.on>span{background:var(--g);color:#fff}
+.chs.dim{opacity:.7}
+.chth{margin-top:4px}.chth h2{margin:0 0 4px}
+@media(max-width:760px){.chflow{flex-wrap:nowrap;gap:6px;margin-bottom:14px}.chflow>i,.chs.dim,.chs small{display:none}.chs{min-width:0;flex:1;padding:8px 10px;gap:8px;min-height:48px}.chs b{font-size:14px;line-height:1.3}.chs>span{width:26px;height:26px;font-size:13px}}
+@media(hover:none){a.chs:hover{border-color:var(--line)}a.chs.on:hover{border-color:var(--g)}}
 /* 툴 파일 */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .flbl{font-size:14px;font-weight:700;display:block;margin-bottom:6px}
@@ -834,7 +846,7 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
 html{-webkit-tap-highlight-color:transparent}
 button,a,[role=button],[role=tab],label.chk,.tfdrop,.spg,select{touch-action:manipulation}
 .btn,.chip,.gt,.cbtn,.ib,.ix,.mdl,.mac,.ain-b,.spchip,.tmit,.tmtier button,.mode button,.nav a,.tabbar a,.tabbar button,.shg a,.shg button,.melg,.pr1,.spnav button,.ain-b,.mav,.today,.vbadge,.spax{transition:background-color .12s ease,border-color .12s ease,color .12s ease,box-shadow .12s ease,transform .08s ease,filter .12s ease}
-.btn:active,.chip:active,.gt:active,.cbtn:active,.ib:active,.ix:active,.mdl:active,.mac:active,.ain-b:active,.spchip:active,.tmit:active,.tmtier button:active,.mode button:active,.melg:active,.spnav button:active,.shg a:active,.shg button:active,.pr1:active,.mav:active,.today:active,.vbadge:active,.spax:active{transform:scale(.97)}
+.btn:active,.chip:active,.gt:active,.cbtn:active,.ib:active,.ix:active,.mdl:active,.mac:active,.ain-b:active,.spchip:active,.tmit:active,.tmtier button:active,.mode button:active,.melg:active,.spnav button:active,.shg a:active,.shg button:active,.pr1:active,.mav:active,.today:active,.vbadge:active,.spax:active,a.chs:active{transform:scale(.98)}
 .btn:active{background-color:var(--pan)}.btn.pri:active{background-color:var(--gd);filter:brightness(1.18)}
 .nav a:active{background:#ffffff2e}.tabbar a:active,.tabbar button:active{background:var(--pan)}
 .tmc:active{filter:brightness(.92)}
@@ -1030,11 +1042,11 @@ body.kb .tabbar{display:none}
  <!-- AX 챌린지 -->
  <section class="view" id="v-challenge">
   <h1>AX 챌린지</h1>
-  <p class="sub">내 업무를 단계로 쪼개고, 가장 아픈 지점 하나를 문제로 정의하세요. 정의된 문제가 해커톤과 PoC를 거쳐 툴이 됩니다.</p>
-  <div class="tcta" style="margin:0 0 18px"><div><b>어디서 시간이 새는지 모르겠다면</b><span>시간 분석으로 한 주를 기록하면, 오버헤드·낭비 시간이 아래 업무 쪼개기에 자동으로 채워집니다.</span></div><a class="btn pri" href="#time" style="display:inline-flex;align-items:center;text-decoration:none">시간 분석 열기</a></div>
+  <p class="sub">내 시간을 기록해 새는 곳을 찾고, 가장 아픈 지점 하나를 문제로 정의하세요. 정의된 문제가 해커톤과 PoC를 거쳐 툴이 됩니다.</p>
+  <nav class="chflow" aria-label="AX 챌린지 단계"><a href="#time" class="chs"><span>1</span><div><b>시간 분석</b><small>한 주를 30분 단위로 기록</small></div></a><i aria-hidden="true">›</i><a href="#challenge" class="chs on" aria-current="page"><span>2</span><div><b>업무 쪼개기 · 문제 정의</b><small>새는 시간을 문제로 만들기</small></div></a><i aria-hidden="true">›</i><span class="chs dim"><span>3</span><div><b>해커톤 · PoC</b><small>문제가 툴이 됩니다</small></div></span></nav>
   <div class="grid2" style="margin-top:0">
    <div class="panel">
-    <h2>1단계 · 업무 쪼개기</h2>
+    <h2>2단계 · 업무 쪼개기</h2>
     <div class="two" style="margin-bottom:14px">
      <div class="fld"><label for="cw">업무 이름</label><input class="inp" id="cw" value="거래처 방문보고서 작성"></div>
      <div class="fld"><label for="cd">부서</label><select class="inp" id="cd"></select></div>
@@ -1070,7 +1082,10 @@ body.kb .tabbar{display:none}
 
  <!-- 시간 분석 -->
  <section class="view" id="v-time">
-  <div class="obh"><div><span class="note">전 직원 · 자기성장 도구</span><h1>시간 분석</h1><p class="sub" style="margin:0">30분 단위로 내 시간을 가치업무·오버헤드·낭비로 기록하고, 줄일 시간은 AX 챌린지로 보냅니다.</p></div><div class="tmwk" id="tmWeek"></div></div>
+  <h1>AX 챌린지</h1>
+  <p class="sub">내 시간을 기록해 새는 곳을 찾고, 가장 아픈 지점 하나를 문제로 정의하세요. 정의된 문제가 해커톤과 PoC를 거쳐 툴이 됩니다.</p>
+  <nav class="chflow" aria-label="AX 챌린지 단계"><a href="#time" class="chs on" aria-current="page"><span>1</span><div><b>시간 분석</b><small>한 주를 30분 단위로 기록</small></div></a><i aria-hidden="true">›</i><a href="#challenge" class="chs"><span>2</span><div><b>업무 쪼개기 · 문제 정의</b><small>새는 시간을 문제로 만들기</small></div></a><i aria-hidden="true">›</i><span class="chs dim"><span>3</span><div><b>해커톤 · PoC</b><small>문제가 툴이 됩니다</small></div></span></nav>
+  <div class="obh chth"><div><h2>1단계 · 시간 분석</h2><p class="sub" style="margin:0">30분 단위로 가치업무·오버헤드·낭비를 기록하면, 줄일 시간이 2단계 업무 쪼개기로 넘어갑니다. 평가 대상이 아닌 자기성장 도구입니다.</p></div><div class="tmwk" id="tmWeek"></div></div>
   <div class="gtabs obt" role="tablist" aria-label="시간 분석 메뉴" id="tmTabs"></div>
   <div id="tmBody"></div>
  </section>
@@ -1381,10 +1396,10 @@ document.querySelectorAll('form.askbox').forEach(f=>{const i=f.dataset.i;f.inner
 ic.spirit='<path d="M12 3l9 16H3z"/><path d="M12 9.5l3.6 6.5H8.4z"/>';ic.time='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';ic.box='<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>';ic.search='<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>';
 const menu=[['home','홈'],['spirit','서부 Core-Value'],['box','내 AX폴더'],['search','검색'],['challenge','AX 챌린지'],['time','시간 분석'],['tools','AX 툴 허브'],['ai','AI 업무도구'],['progress','AX 추진현황'],['learn','배움·사례'],['rules','AX 원칙'],['voice','직원 목소리']];
 // 서부 가치관 기준 메뉴 구조: 기본 메뉴 + 5대 가치별 실천 메뉴
-const VG=[['정직','기본이다','#8cc0f5',0,['rules','progress']],['성실','자산이다','#5fd1ab',1,['time','learn']],['섬김','존중이다','#f59b9b',2,['voice']],['창의','미래이다','#f7b955',3,['challenge']],['도전','기회창출이다','#b0a8f5',4,['tools','ai']]];
+const VG=[['정직','기본이다','#8cc0f5',0,['rules','progress']],['성실','자산이다','#5fd1ab',1,['learn']],['섬김','존중이다','#f59b9b',2,['voice']],['창의','미래이다','#f7b955',3,['challenge']],['도전','기회창출이다','#b0a8f5',4,['tools','ai']]];
 const VTOP=['home','spirit','box','search'];
-const VMAP={rules:[0,1],progress:[0,0],time:[1,1],learn:[1,2],voice:[2,0],challenge:[3,0],tools:[4,1],ai:[4,1],onboard:[1,2]};
-const VWHY={rules:'AI를 쓸 때도 사실과 의견을 구분하고, 정보를 지키는 기준입니다.',progress:'정착률과 중단된 과제까지 숨기지 않고 공개합니다.',time:'약속과 마감을 지키기 위해 내 시간을 정직하게 돌아봅니다.',learn:'교육과 사례로 함께 배우고, 배운 것을 팀에 공유합니다.',voice:'직원의 목소리를 끝까지 듣고 응답합니다.',challenge:'더 좋은 방법을 고민해 문제로 정의하고 제안합니다.',tools:'AX 기반으로 일하는 방식을 바꾸는 도구를 함께 만듭니다.',ai:'반복업무는 AI 팀원에게 맡기고 더 가치 있는 일에 집중합니다.',onboard:'신입 직원이 교육에 적극 참여하고 빠르게 자리 잡도록 돕습니다.'};
+const VMAP={rules:[0,1],progress:[0,0],time:[3,0],learn:[1,2],voice:[2,0],challenge:[3,0],tools:[4,1],ai:[4,1],onboard:[1,2]};
+const VWHY={rules:'AI를 쓸 때도 사실과 의견을 구분하고, 정보를 지키는 기준입니다.',progress:'정착률과 중단된 과제까지 숨기지 않고 공개합니다.',time:'내 시간을 정직하게 돌아보고, 더 좋은 방법을 찾을 곳을 고릅니다.',learn:'교육과 사례로 함께 배우고, 배운 것을 팀에 공유합니다.',voice:'직원의 목소리를 끝까지 듣고 응답합니다.',challenge:'더 좋은 방법을 고민해 문제로 정의하고 제안합니다.',tools:'AX 기반으로 일하는 방식을 바꾸는 도구를 함께 만듭니다.',ai:'반복업무는 AI 팀원에게 맡기고 더 가치 있는 일에 집중합니다.',onboard:'신입 직원이 교육에 적극 참여하고 빠르게 자리 잡도록 돕습니다.'};
 const mName=k=>(menu.find(m=>m[0]===k)||[,k])[1];
 const navA=(k,x='',g)=>`<a href="#${k}" data-k="${k}"${x}${g?` title="${g[0]}은 ${g[1]}"`:''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ic[k]}</svg>${mName(k)}${g?`<i class="vd" style="--c:${g[2]}" aria-hidden="true"></i>`:''}</a>`;
 const navHtml=x=>VTOP.map(k=>navA(k,x)).join('')+'<hr class="nsep">'+VG.map(g=>g[4].map(k=>navA(k,x,g)).join('')).join('');
@@ -2010,7 +2025,7 @@ function timeV(){
  if(tab==='ax'){
   const L=Object.entries(A.it).filter(([c])=>c[0]!=='v').map(([c,m])=>({c,m,f:tmFind(c)})).sort((x,y)=>y.m-x.m);
   const ax=L.filter(x=>!tmKeep.includes(x.f.n)&&!tmSelf.includes(x.f.n)),keep=L.filter(x=>tmKeep.includes(x.f.n)),self=L.filter(x=>tmSelf.includes(x.f.n));
-  b=!L.length?'<div class="empty">오버헤드·낭비 기록이 아직 없습니다.</div>':`<div class="tmaxh"><div><b>AX로 줄여 볼 시간 ${hm(ax.reduce((a,x)=>a+x.m,0))}</b><span>이번 주 오버헤드·낭비 중 도구나 절차를 바꿔 줄일 수 있는 시간입니다.</span></div><button type="button" class="btn pri" data-tmsend="1"${ax.length?'':' disabled'}>AX 챌린지로 보내기</button></div>
+  b=!L.length?'<div class="empty">오버헤드·낭비 기록이 아직 없습니다.</div>':`<div class="tmaxh"><div><b>AX로 줄여 볼 시간 ${hm(ax.reduce((a,x)=>a+x.m,0))}</b><span>이번 주 오버헤드·낭비 중 도구나 절차를 바꿔 줄일 수 있는 시간입니다.</span></div><button type="button" class="btn pri" data-tmsend="1"${ax.length?'':' disabled'}>2단계 업무 쪼개기로 보내기</button></div>
   <div class="tmax">${ax.map(x=>{const s=tmAx[x.f.n];return `<div class="tmaxr"><span class="tag ${x.c[0]==='w'?'t-wt':'t-ot'}">${TM[x.c[0]].n}</span><b>${esc(x.f.n)}</b><span class="tmm">${hm(x.m)}</span><span class="tms">${s?`→ <b>${esc(s[0])}</b> · ${esc(s[1])}`:'→ AX 챌린지에서 문제 정의'}</span></div>`}).join('')}</div>
   ${keep.length?`<p class="note" style="margin-top:14px">필요한 시간이라 줄이지 않아도 되는 것: ${keep.map(x=>`${esc(x.f.n)} ${hm(x.m)}`).join(', ')}</p>`:''}
   ${self.length?`<p class="note">스스로 관리할 시간 (AX 대상 아님): ${self.map(x=>`${esc(x.f.n.replace(/\(.*\)/,''))} ${hm(x.m)}`).join(', ')}</p>`:''}`;}
@@ -2112,7 +2127,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-vgo]');if(
 function route(){
  let k=location.hash.slice(1);if(k==='ai-mine'){st.pf='나만의 프롬프트';k='ai'}if(!views[k])k='home';
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));
- const nk=k==='chat'?'home':k==='onboard'?'tools':k;
+ const nk=k==='chat'?'home':k==='onboard'?'tools':k==='time'?'challenge':k;
  document.querySelectorAll('#nav a').forEach(a=>{const on=a.dataset.k===nk;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  views[k]();vBadge(k);prevV();tabV(nk);window.scrollTo(0,0);
 }
