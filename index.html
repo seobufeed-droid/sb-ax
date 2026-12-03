@@ -403,6 +403,47 @@ select.tb{font-size:14px;padding-right:8px}
 .sgrp{margin-bottom:22px}
 .sgrp h2{font-size:16px;color:var(--mut)}
 mark{background:var(--yt);color:inherit;border-radius:3px}
+/* 시간 분석 */
+.t-v{--t:#12358f}.t-o{--t:#0e7490}.t-w{--t:#dc2626}
+.tmwk{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.tmwk b{font-size:16px;padding:0 6px;white-space:nowrap}
+.tmbr{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--pan);margin-bottom:10px}
+.tmtier{display:flex;gap:6px;flex-wrap:wrap}
+.tmtier button{min-height:38px;padding:0 16px;border-radius:19px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;font-size:14px;color:var(--ink)}
+.tmtier button.on{background:var(--t,#5b6680);border-color:var(--t,#5b6680);color:#fff}
+.tmtier .t-x{margin-left:auto}.tmtier .t-x.on{--t:#5b6680}
+.tmits{display:flex;gap:6px;flex-wrap:wrap}
+.tmit{min-height:34px;padding:0 12px 0 8px;border-radius:17px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:13px;display:flex;align-items:center;gap:6px;color:var(--ink)}
+.tmit i,.tmcur i,.tmrh span i{width:12px;height:12px;border-radius:3px;background:var(--k);flex:none;display:inline-block}
+.tmit.on{border:2px solid var(--k);font-weight:700;padding:0 11px 0 7px}
+.tmsub{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:14px}.tmsub select{min-height:38px;width:auto;max-width:100%}
+.tmcur{margin-left:auto;display:flex;gap:6px;align-items:center;font-weight:700;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.tmhint{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:4px 0 6px}
+.tmg{display:grid;max-height:520px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg);user-select:none;touch-action:pan-y;position:relative}
+.tmdh{position:sticky;top:0;z-index:2;background:var(--bg);text-align:center;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}.tmdh small{display:block;font-weight:400;font-size:12px;color:var(--mut)}.tmdh.td{color:var(--g)}
+.tmt{font-size:11px;color:var(--mut);text-align:right;padding-right:6px;height:26px;line-height:1;transform:translateY(-5px)}
+.tmc{height:26px;border:0;border-left:1px solid var(--line);border-top:1px solid var(--line);background:var(--bg);cursor:crosshair;padding:0 4px;text-align:left;position:relative;overflow:hidden;font-size:11px;color:#fff}
+.tmt.half+.tmc,.tmt.half~.tmc{border-top-style:dotted}
+.tmc:hover{background:var(--pan)}
+.tmc.on{background:var(--k);border-top-color:color-mix(in srgb,var(--k) 70%,#fff)}
+.tmc.on:not(.st){border-top-color:var(--k)}
+.tmc span{color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;font-weight:700;line-height:26px}
+.tmc em{position:absolute;right:3px;top:5px;font-style:normal;font-size:10px;font-weight:800;background:#fff;color:var(--k);border-radius:3px;padding:0 3px;line-height:14px}
+.tmsum{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mut)}.tmsum b{display:block;font-size:20px;color:var(--t,var(--ink));font-weight:900}
+.tmhead p{font-size:18px;margin:0 0 10px}.tmhead b.t-v,.tmhead b.t-o,.tmhead b.t-w{color:var(--t)}
+.tm100{display:flex;height:34px;border-radius:10px;overflow:hidden;background:var(--line)}.tm100 i{background:var(--t);display:flex;align-items:center;padding:0 10px;min-width:0}.tm100 span{color:#fff;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden}
+.tm100.sm{height:12px;border-radius:6px;flex:1}
+.tmcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.tmcol{border:1px solid var(--line);border-radius:14px;padding:14px}.tmcol h3{color:var(--t);font-size:17px;margin:0 0 4px}.tmcol .note{margin:0 0 10px;display:block}
+.tmr{display:grid;gap:5px;padding:8px 0;border-top:1px solid var(--line)}.tmrh{display:flex;justify-content:space-between;gap:8px;font-size:14px}.tmrh span{display:flex;gap:6px;align-items:center;font-weight:700}.tmrh b{white-space:nowrap}
+.tmr .inp{min-height:38px;font-size:14px}
+.tmhist{display:grid;gap:8px}.tmhr{display:grid;grid-template-columns:8em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}.tmhr b{text-align:right;color:var(--t)}
+.legend i.t-v,.legend i.t-o,.legend i.t-w{background:var(--t)}
+.tmaxh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px dashed var(--g);border-radius:12px;padding:14px 16px;background:var(--gt);margin-bottom:12px}.tmaxh b{display:block;font-size:18px}.tmaxh span{font-size:14px;color:var(--mut)}
+.tmax{display:grid;gap:6px}.tmaxr{display:grid;grid-template-columns:auto minmax(0,11em) 6em minmax(0,1fr);gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.tmm{font-weight:700;white-space:nowrap}.tms{color:var(--mut)}.tms b{color:var(--ink)}
+.t-wt{background:#fdeae6;color:#b91c1c;border-color:transparent}.t-ot{background:#e0f2f7;color:#0e7490;border-color:transparent}
+.tmhow{margin:0 0 12px;padding:0;list-style:none;display:grid;gap:10px}.tmhow li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:4px}.tmhow span{font-size:14px;color:var(--mut)}
+@media(max-width:760px){.tmcols{grid-template-columns:minmax(0,1fr)}.tmaxr{grid-template-columns:auto minmax(0,1fr) auto}.tmaxr .tms{grid-column:1/-1}.tmg{grid-template-columns:40px repeat(5,minmax(0,1fr))!important}.tmc span{font-size:10px}.tmcur{margin-left:0}.tmhr{grid-template-columns:6em minmax(0,1fr) 3em}}
 /* 신입직원 온보딩 */
 .obh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
 .obk{display:grid;grid-template-columns:repeat(4,minmax(0,auto));gap:18px}
@@ -800,6 +841,7 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
  <section class="view" id="v-challenge">
   <h1>AX 챌린지</h1>
   <p class="sub">내 업무를 단계로 쪼개고, 가장 아픈 지점 하나를 문제로 정의하세요. 정의된 문제가 해커톤과 PoC를 거쳐 툴이 됩니다.</p>
+  <div class="tcta" style="margin:0 0 18px"><div><b>어디서 시간이 새는지 모르겠다면</b><span>시간 분석으로 한 주를 기록하면, 오버헤드·낭비 시간이 아래 업무 쪼개기에 자동으로 채워집니다.</span></div><a class="btn pri" href="#time" style="display:inline-flex;align-items:center;text-decoration:none">시간 분석 열기</a></div>
   <div class="grid2" style="margin-top:0">
    <div class="panel">
     <h2>1단계 · 업무 쪼개기</h2>
@@ -834,6 +876,13 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
    <div class="filters" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">제출된 문제 정의</h2><span class="note" id="ideaSum"></span></div>
    <div class="list" id="ideaList"></div>
   </div>
+ </section>
+
+ <!-- 시간 분석 -->
+ <section class="view" id="v-time">
+  <div class="obh"><div><span class="note">전 직원 · 자기성장 도구</span><h1>시간 분석</h1><p class="sub" style="margin:0">30분 단위로 내 시간을 가치업무·오버헤드·낭비로 기록하고, 줄일 시간은 AX 챌린지로 보냅니다.</p></div><div class="tmwk" id="tmWeek"></div></div>
+  <div class="gtabs obt" role="tablist" aria-label="시간 분석 메뉴" id="tmTabs"></div>
+  <div id="tmBody"></div>
  </section>
 
  <!-- 툴 허브 -->
@@ -1126,8 +1175,8 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic={home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',challenge:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',tools:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',ai:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',progress:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',learn:'<path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v6c3 2.5 9 2.5 12 0v-6"/>',rules:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',voice:'<path d="M4 5h16v11H9l-5 4z"/>'};
 document.querySelectorAll('form.askbox').forEach(f=>{const i=f.dataset.i;f.innerHTML=`<div class="atts" data-atts="${i}"></div><div class="ar"><label for="${i}" class="sr">물어보세요</label><textarea id="${i}" rows="1" placeholder="${f.dataset.ph}"></textarea><button class="send" type="submit" aria-label="보내기"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 11.5L21 3l-6.5 18-3.2-7.3z"/></svg></button></div><div class="ab"><button type="button" class="ib" data-plus="${i}" aria-label="기능 더보기" aria-haspopup="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="ib" data-attach="${i}" aria-label="파일 첨부"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11.5l-8.3 8.3a5 5 0 01-7-7L13 4.5a3.3 3.3 0 014.7 4.7l-8.3 8.3a1.7 1.7 0 01-2.4-2.4l7.6-7.6"/></svg></button><button type="button" class="mac" data-mac="${i}"><kbd>Alt</kbd>매크로</button></div>`});
-ic.box='<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>';ic.search='<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>';
-const menu=[['home','홈'],['box','내 AX폴더'],['search','검색'],['challenge','AX 챌린지'],['tools','AX 툴 허브'],['ai','AI 업무도구'],['progress','AX 추진현황'],['learn','배움·사례'],['rules','AX 원칙'],['voice','직원 목소리']];
+ic.time='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';ic.box='<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>';ic.search='<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>';
+const menu=[['home','홈'],['box','내 AX폴더'],['search','검색'],['challenge','AX 챌린지'],['time','시간 분석'],['tools','AX 툴 허브'],['ai','AI 업무도구'],['progress','AX 추진현황'],['learn','배움·사례'],['rules','AX 원칙'],['voice','직원 목소리']];
 const depts=['마케팅','영업','생산','품질','R&D','경영지원'];
 const stages=['아이디어','PoC','시범','정착'];
 const sCol={'아이디어':'#b8c4dc','PoC':'#3b82f6','시범':'#6cb4ff','정착':'#12358f','중단':'#e5533d'};
@@ -1149,6 +1198,7 @@ const tools0=[
 ['배합 일일보고 자동화','생산량·배합 실적을 모아 일일보고를 자동 작성합니다.',['생산'],'아이디어',10,0,'생산팀 직원',0,1],
 ['사양시험 데이터 정리','사양시험 원자료를 표준 양식으로 정리하고 그래프를 그립니다.',['R&D'],'PoC',30,0,'R&D 직원',0,1],
 ['회의록 자동 요약','회의 녹음을 요약해 결정사항·담당자·기한을 뽑습니다.',['경영지원','마케팅'],'시범',80,20,'경영지원 직원',22,1],
+['시간 분석','30분 단위로 가치업무·오버헤드·낭비를 기록하고, 줄일 시간을 AX 챌린지로 보냅니다.',['마케팅','영업','생산','품질','R&D','경영지원'],'PoC',40,0,'마케팅팀',0,0],
 ['신입직원 온보딩','입문교육 4일 일정, 신입 체크리스트, 90일 로드맵, 강사 평가표를 한곳에서 운영합니다.',['경영지원'],'시범',60,0,'경영기획팀',0,0],
 ['사내 지식 Q&A','취업규칙·복지·경비·업무 매뉴얼을 학습해 근거 조항과 함께 답합니다.',['마케팅','영업','생산','품질','R&D','경영지원'],'아이디어',10,0,'마케팅팀',0,0],
 ['방문일지 음성 보고서','농장 방문 후 말로 녹음하면 보고서를 작성하고 서부 세일즈포스에 저장합니다.',['영업'],'아이디어',10,0,'마케팅팀',0,0],
@@ -1303,6 +1353,7 @@ const toolTeams={
  '대리점 파트너 관리':[...SALES],
  'TCI 조직 분석':['경영기획팀','경영진'],
  '신입직원 온보딩':['경영기획팀'],
+ '시간 분석':[ALL],
  '원료 성적서 판독':['품질경영팀','구매팀'],
  '배합 일일보고 자동화':['생산본부','생산공무팀'],
  '사양시험 데이터 정리':['연구개발팀'],
@@ -1591,7 +1642,109 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closes
  if(t.dataset.obc!==undefined){const i=+t.dataset.obc,C=st.obChk||(st.obChk=[]),j=C.indexOf(i);t.checked?j<0&&C.push(i):j>=0&&C.splice(j,1);save();onboardV()}
  if(t.dataset.obe){obEval[t.dataset.obe]=+t.value;const n=$('#obev_keep');onboardV()}
  if(t.id==='obes')obEval.s=t.value;});
-const views={home,onboard:onboardV,box:boxV,search:searchV,tune:tuneV,chat:chatV,challenge:challengeV,tools:toolsV,ai:aiV,progress:progV,learn:learnV,rules:rulesV,voice:voiceV};
+// ---- 시간 분석 (원본: 시간사용 분석 양식 · 항목선택(영업)) ----
+const TM={
+ v:{n:'가치업무',d:'고객이 기꺼이 비용을 지불하며, 가치 창출과 직접적인 결과에 기여하는 일',c:['#0b2a66','#12358f','#1d4ed8','#2563eb','#3b82f6','#4f46e5','#6366f1','#0369a1','#0284c7','#1e40af'],it:[
+  ['고객알기',['직접판매','고객관찰','고객인터뷰','고객FGI','고객설문조사','비고객조사','길거리조사','경쟁사고객조사','인터넷고객조사','고객입장되어보기']],
+  ['피드백',['시간분석 피드백','과업성과 피드백(우선순위)','의사결정 피드백','원팀현장 피드백','전사적마케팅 피드백','상품 피드백','매장 피드백','업무실행 피드백','평가 피드백','출장 피드백']],
+  ['2배매출성장',['현장진단(진단TOOL측정)','수익진단(매출,BEP)','협상및계약','매장주의사소통','BP 및 대안실행']],
+  ['채널확산 및 표준화',['현장진단(진단TOOL측정)','리뉴얼협상및계약(대형화,스크랩)','매장주의사소통','레이아웃확정(인테리어,VMD준비)','판매사/중간관리셋업(채용,교육,계약)','기타오픈준비(상품,MKT등)','오픈DP','매장인수인계','폐업방어']],
+  ['사입영업',['사입의사소통(협상)','사입현장화(협상)','사입협상준비(사입율체크,대안준비)','골드대회전(협상/실행)']],
+  ['전사적MKT',['SALES PLAN(판매사게임,세일계획)','현장구현준비(MKT계획공유, 이벤트물 발주등)','현장구현실행']],
+  ['판매사관리',['판매사채용','판매사교육','수퍼바이져관리','코디네이터관리']],
+  ['영업오더링',['신규분배','반응분배','상품대회전']],
+  ['성장/학습/OJM',['경영노트','필독서QT','시간기록(365스케쥴)','교육/강의','학습/발표나눔','토론','작업/작성','회의','KRS']],
+  ['프로젝트/컨설팅',['프로젝트 계획','프로젝트 실행','프로젝트컨설팅','현장컨설팅']]]},
+ o:{n:'오버헤드',d:'꼭 필요하지만 직접 가치를 만들지는 않는 시간',c:['#0e7490','#0891b2','#06b6d4','#14b8a6','#0d9488','#22d3ee','#2dd4bf','#67e8f9','#5eead4'],it:[
+  ['문화스피릿',['QT/성경공부/월요모임','FES','우리옷잘입기','수련회/야유회','경영설명회','승진식','송페스티벌/체육대회','문화활동/팀웤OJM']],
+  ['이동시간',['시내이동','지방이동','해외이동']],
+  ['일상업무',['매출확인','단순매장의사소통(메일,유무선)','단순매장요청업무처리','영업부자재분배(이벤트물,매장영업도구)','메일확인','개인경비정산','예산계획']],
+  ['영업행정업무',['중간관리정산','매장비용정산(계산서,판매사급여)','폐업정산(서류,전자결제)','결산업무(입금의사소통,전표처리)','전자결제(각종계약,시설물임대차,인테리어지급 등)']],
+  ['재고관리',['재고실사','차이전기(의사소통)','반품관리(의사소통)','재고회전','재고분배(추가분배,행사분배)','재고현금화']],
+  ['인사업무',['평가(성과평가,역량평가,다면평가)','조사(성과몰입도,인재유형,기타)','연말정산','계약','면담']],
+  ['프로젝트발표',['프로젝트 지식정리','프로젝트 발표','프로젝트 페스티발 참석']],
+  ['컨설팅준비',['현장컨설팅 준비','프로젝트컨설팅 준비']],
+  ['휴식',['식사','간식/커피/음료','화장실']]]},
+ w:{n:'낭비',d:'없애거나 줄여야 하는 비부가 시간',c:['#b91c1c','#dc2626','#ef4444','#f97316','#ea580c','#f59e0b','#d97706','#fb7185','#e11d48','#f43f5e','#9f1239'],it:[
+  ['무가치한 업무',[]],['직접하지 않아도 되는 업무',[]],['중복 업무',[]],['오류/시스템의 결함',[]],['불필요한 보고서',[]],['불필요한 회의',[]],['대기시간',[]],['개인업무(관공서,은행,병원,흡연 등)',[]],['인터넷검색(업무外)',[]],['잡담',[]],['기타',[]]]}};
+const TMS=[...Array(36)].map((_,i)=>{const m=360+i*30,f=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');return [f(m),f(m+30)]});
+const tmAx={'이동시간':['방문일지 음성 보고서','이동 중 말로 남기면 보고서가 됩니다'],'일상업무':['AI 업무도구','메일·단순 문의 답변 초안을 AI로'],'영업행정업무':['영업 인센티브 정산 · 매출DB','정산과 집계를 자동으로'],'재고관리':['벌크차 배차·사료빈 연계','재고·배송 정보를 미리 받기'],'인사업무':['사내 지식 Q&A','규정·절차 질문을 AI로'],'프로젝트발표':['문서 생성','발표 자료 초안을 AI로'],'컨설팅준비':['손익×생산성 통합관리','농장 진단 자료를 자동으로'],'무가치한 업무':['AX 챌린지','없앨 수 있는지부터 따져 보기'],'직접하지 않아도 되는 업무':['AX 챌린지','위임하거나 자동화할 후보'],'중복 업무':['매출DB 주간 업데이트','같은 데이터는 한 번만 입력'],'오류/시스템의 결함':['직원 목소리','전산팀에 개선 제안'],'불필요한 보고서':['주간보고 자동 취합','보고서를 자동으로 모으기'],'불필요한 회의':['회의록 자동 요약','결정과 할 일만 남기기'],'대기시간':['AX 챌린지','기다리게 만드는 원인 찾기']};
+const tmKeep=['문화스피릿','휴식'],tmSelf=['개인업무(관공서,은행,병원,흡연 등)','인터넷검색(업무外)','잡담','기타'];
+const tmQ=[['q1','Q1. 시간 분석을 하며 느낀 반성과 깨달음은?'],['q2','Q2. 공헌하는 시간을 위해 바꿔야 할 습관, 도움받거나 제안하고 싶은 것은?'],['q3','Q3. 내일부터 무엇이 바뀌고, 매달 무엇을 재서 점검할까요? (목표값)']];
+const tmTabs=[['log','기록'],['ana','분석'],['ax','AX로 줄이기'],['how','작성 방법']];
+const tmMon=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+let tmWk=null,tmDrag=null;
+const tmData=()=>{if(!tmWk)tmWk=ymd(tmMon(day0()));st.tm=st.tm||{};return st.tm[tmWk]||(st.tm[tmWk]={})};
+const tmColor=(t,i)=>TM[t].c[i%TM[t].c.length];
+const tmFind=c=>{const t=c[0],i=+c.slice(1);return {t,i,n:TM[t].it[i][0],col:tmColor(t,i)}};
+function tmAgg(D){const a={v:0,o:0,w:0},it={},m=0;let mb=0;for(const k in D){const x=D[k];a[x.c[0]]+=30;it[x.c]=(it[x.c]||0)+30;if(x.m)mb+=30}const tot=a.v+a.o+a.w;return {a,it,tot,mb}}
+const pct=(x,t)=>t?Math.round(x/t*100):0;
+const hm=m=>{const h=Math.floor(m/60),n=m%60;return (h?h+'시간':'')+(n?(h?' ':'')+n+'분':(h?'':'0분'))};
+function timeV(){
+ if(!tmWk)tmWk=ymd(tmMon(day0()));
+ const tab=st.tmTab||'log',mon=pd(tmWk),days=st.tmWkend?7:5;
+ $('#tmWeek').innerHTML=`<button type="button" class="cbtn" data-tmw="-1" aria-label="지난주">‹</button><b>${mon.getMonth()+1}/${mon.getDate()} – ${addD(mon,6).getMonth()+1}/${addD(mon,6).getDate()} 주</b><button type="button" class="cbtn" data-tmw="1" aria-label="다음 주">›</button><button type="button" class="cbtn" data-tmw="0">이번 주</button>`;
+ $('#tmTabs').innerHTML=tmTabs.map(([k,n])=>`<button type="button" role="tab" aria-selected="${k===tab}" class="gt${k===tab?' on':''}" data-tmt="${k}">${n}</button>`).join('');
+ const D=tmData(),A=tmAgg(D);let b='';
+ if(tab==='log'){
+  const br=st.tmBr||{c:'v0',s:'',m:0},bt=br.c==='x'?'x':br.c[0],bi=br.c==='x'?-1:+br.c.slice(1),tier=st.tmTier||(bt==='x'?'v':bt);
+  b=`<div class="tmbr">
+   <div class="tmtier" role="group" aria-label="항목 구분">${['v','o','w'].map(t=>`<button type="button" class="${t===tier?'on':''} t-${t}" data-tmtier="${t}">${TM[t].n}</button>`).join('')}<button type="button" class="${br.c==='x'?'on':''} t-x" data-tmbrush="x">지우개</button></div>
+   <p class="note" style="margin:6px 0 8px">${TM[tier].d}</p>
+   <div class="tmits">${TM[tier].it.map((x,i)=>`<button type="button" class="tmit${br.c===tier+i?' on':''}" data-tmbrush="${tier}${i}" style="--k:${tmColor(tier,i)}"><i></i>${esc(x[0])}</button>`).join('')}</div>
+   ${br.c!=='x'?`<div class="tmsub">${TM[bt].it[bi][1].length?`<label for="tmS">세부업무</label><select class="inp" id="tmS"><option value="">선택 안 함</option>${TM[bt].it[bi][1].map(s=>`<option${br.s===s?' selected':''}>${esc(s)}</option>`).join('')}</select>`:''}<label class="chk"><input type="checkbox" id="tmM"${br.m?' checked':''}>현장(MBWA)</label><span class="tmcur" style="--k:${tmColor(bt,bi)}"><i></i>${esc(TM[bt].it[bi][0])}${br.s?' · '+esc(br.s):''}</span></div>`:'<div class="tmsub"><span class="note">칸을 누르거나 끌면 기록이 지워집니다.</span></div>'}
+  </div>
+  <div class="tmhint"><span>칸을 누르거나 위아래로 끌어서 칠하세요. 30분 = 1칸</span><label class="chk"><input type="checkbox" id="tmWe"${st.tmWkend?' checked':''}>주말 포함</label></div>
+  <div class="tmg" id="tmGrid" style="grid-template-columns:54px repeat(${days},minmax(0,1fr))"><span></span>${[...Array(days)].map((_,d)=>{const x=addD(mon,d),k=ymd(x)===ymd(day0());return `<b class="tmdh${k?' td':''}">${'월화수목금토일'[d]}<small>${x.getMonth()+1}/${x.getDate()}</small></b>`}).join('')}
+  ${TMS.map((s,si)=>`<span class="tmt${s[0].endsWith(':00')?'':' half'}">${s[0].endsWith(':00')?s[0]:''}</span>`+[...Array(days)].map((_,d)=>{const x=D[d+'-'+si];if(!x)return `<button type="button" class="tmc" data-tmc="${d}-${si}" aria-label="${'월화수목금토일'[d]} ${s[0]} 비어 있음"></button>`;const f=tmFind(x.c),p=D[d+'-'+(si-1)],first=!p||p.c!==x.c||p.s!==x.s;return `<button type="button" class="tmc on${first?' st':''}" data-tmc="${d}-${si}" style="--k:${f.col}" aria-label="${'월화수목금토일'[d]} ${s[0]} ${esc(f.n)}">${first?`<span>${esc(x.s||f.n)}</span>`:''}${x.m?'<em>M</em>':''}</button>`}).join('')).join('')}</div>
+  <div class="tmsum">${['v','o','w'].map(t=>`<span class="t-${t}"><b>${hm(A.a[t])}</b>${TM[t].n} ${pct(A.a[t],A.tot)}%</span>`).join('')}<span><b>${hm(A.tot)}</b>기록 합계</span></div>`;}
+ if(tab==='ana'){
+  if(!A.tot)b='<div class="empty">아직 이번 주 기록이 없습니다. "기록" 탭에서 30분 칸을 칠해 주세요.</div>';
+  else{const N=(st.tmNote||{})[tmWk]||{},Q=(st.tmQ||{})[tmWk]||{},H=st.tmHist||[];
+   const rows=t=>Object.entries(A.it).filter(([c])=>c[0]===t).sort((x,y)=>y[1]-x[1]);
+   b=`<div class="tmhead"><p>이번 주 <b class="t-v">가치업무 ${pct(A.a.v,A.tot)}%</b>, <b class="t-o">오버헤드 ${pct(A.a.o,A.tot)}%</b>, <b class="t-w">낭비 ${pct(A.a.w,A.tot)}%</b>의 시간을 사용했습니다.</p>
+    <div class="tm100">${['v','o','w'].map(t=>A.a[t]?`<i class="t-${t}" style="flex:${A.a[t]}"><span>${TM[t].n} ${pct(A.a[t],A.tot)}%</span></i>`:'').join('')}</div>
+    <div class="tpk" style="margin-top:12px"><div><b>${hm(A.tot)}</b><span>기록한 시간</span></div><div><b>${hm(A.a.v)}</b><span>가치업무</span></div><div><b>${hm(A.a.o+A.a.w)}</b><span>오버헤드+낭비</span></div><div><b>${hm(A.mb)}</b><span>현장(MBWA)</span></div></div></div>
+   <div class="tmcols">
+    <div class="tmcol"><h3 class="t-v">가치업무</h3><p class="note">수치로 표현되는 구체적 공헌 결과물을 적으세요. 수치가 없으면 어떤 "시스템"을 어느 수준까지 만들었는지 적습니다.</p>${rows('v').map(([c,m])=>{const f=tmFind(c);return `<div class="tmr"><div class="tmrh"><span style="--k:${f.col}"><i></i>${esc(f.n)}</span><b>${hm(m)}</b></div><div class="pb"><i style="width:${pct(m,A.tot)}%;background:${f.col}"></i></div><input class="inp" data-tmn="${c}" placeholder="예) A농장 산란율 진단 → 사료 전환 2건" value="${esc((N[c]||{}).n||'')}"></div>`}).join('')||'<p class="note">기록 없음</p>'}</div>
+    <div class="tmcol"><h3 class="t-o">오버헤드</h3><p class="note">이동시간은 이동 중 무엇을 했는지 함께 적어 두면 좋습니다.</p>${rows('o').map(([c,m])=>{const f=tmFind(c);return `<div class="tmr"><div class="tmrh"><span style="--k:${f.col}"><i></i>${esc(f.n)}</span><b>${hm(m)}</b></div><div class="pb"><i style="width:${pct(m,A.tot)}%;background:${f.col}"></i></div><input class="inp" data-tmn="${c}" placeholder="세부 내용" value="${esc((N[c]||{}).n||'')}"></div>`}).join('')||'<p class="note">기록 없음</p>'}</div>
+    <div class="tmcol"><h3 class="t-w">낭비</h3><p class="note">세부 내용을 요약하고, 없앨 아이디어를 적으세요.</p>${rows('w').map(([c,m])=>{const f=tmFind(c);return `<div class="tmr"><div class="tmrh"><span style="--k:${f.col}"><i></i>${esc(f.n)}</span><b>${hm(m)}</b></div><div class="pb"><i style="width:${pct(m,A.tot)}%;background:${f.col}"></i></div><input class="inp" data-tmn="${c}" placeholder="세부 내용" value="${esc((N[c]||{}).n||'')}"><input class="inp" data-tmi="${c}" placeholder="제거 아이디어" value="${esc((N[c]||{}).i||'')}"></div>`}).join('')||'<p class="note">기록 없음</p>'}</div>
+   </div>
+   <div class="panel" style="margin-top:18px"><h2>돌아보기</h2>${tmQ.map(q=>`<div class="fld" style="margin-bottom:10px"><label for="tmq_${q[0]}">${q[1]}</label><textarea class="inp" id="tmq_${q[0]}" data-tmq="${q[0]}">${esc(Q[q[0]]||'')}</textarea></div>`).join('')}
+    <div class="filters" style="margin:4px 0 0"><button type="button" class="btn pri" data-tmsave="1">이번 주 분석 저장</button><button type="button" class="btn" data-tmcopy="1">결과 복사</button></div></div>
+   ${H.length?`<div class="panel" style="margin-top:18px"><h2>시간 사용 변화</h2><div class="tmhist">${H.slice(-8).map(x=>`<div class="tmhr"><span>${esc(x.l)}</span><div class="tm100 sm">${['v','o','w'].map(t=>x[t]?`<i class="t-${t}" style="flex:${x[t]}"></i>`:'').join('')}</div><b class="t-v">${x.v}%</b></div>`).join('')}</div><div class="legend">${['v','o','w'].map(t=>`<span><i class="t-${t}"></i>${TM[t].n}</span>`).join('')}</div></div>`:''}`;}}
+ if(tab==='ax'){
+  const L=Object.entries(A.it).filter(([c])=>c[0]!=='v').map(([c,m])=>({c,m,f:tmFind(c)})).sort((x,y)=>y.m-x.m);
+  const ax=L.filter(x=>!tmKeep.includes(x.f.n)&&!tmSelf.includes(x.f.n)),keep=L.filter(x=>tmKeep.includes(x.f.n)),self=L.filter(x=>tmSelf.includes(x.f.n));
+  b=!L.length?'<div class="empty">오버헤드·낭비 기록이 아직 없습니다.</div>':`<div class="tmaxh"><div><b>AX로 줄여 볼 시간 ${hm(ax.reduce((a,x)=>a+x.m,0))}</b><span>이번 주 오버헤드·낭비 중 도구나 절차를 바꿔 줄일 수 있는 시간입니다.</span></div><button type="button" class="btn pri" data-tmsend="1"${ax.length?'':' disabled'}>AX 챌린지로 보내기</button></div>
+  <div class="tmax">${ax.map(x=>{const s=tmAx[x.f.n];return `<div class="tmaxr"><span class="tag ${x.c[0]==='w'?'t-wt':'t-ot'}">${TM[x.c[0]].n}</span><b>${esc(x.f.n)}</b><span class="tmm">${hm(x.m)}</span><span class="tms">${s?`→ <b>${esc(s[0])}</b> · ${esc(s[1])}`:'→ AX 챌린지에서 문제 정의'}</span></div>`}).join('')}</div>
+  ${keep.length?`<p class="note" style="margin-top:14px">필요한 시간이라 줄이지 않아도 되는 것: ${keep.map(x=>`${esc(x.f.n)} ${hm(x.m)}`).join(', ')}</p>`:''}
+  ${self.length?`<p class="note">스스로 관리할 시간 (AX 대상 아님): ${self.map(x=>`${esc(x.f.n.replace(/\(.*\)/,''))} ${hm(x.m)}`).join(', ')}</p>`:''}`;}
+ if(tab==='how'){b=`<div class="obnote"><b>시간 분석은 자기성장의 도구입니다.</b> 평가 대상이 아니니 실제로 쓴 시간만 정직하게 기록하세요. 기록은 이 브라우저에만 저장되고 다른 사람에게 보이지 않습니다.</div>
+  <ol class="tmhow"><li><b>STEP 1 · 기록</b><span>항목(가치업무·오버헤드·낭비)과 세부업무를 고르고 30분 칸을 칠합니다. 현장에 나가 있었던 시간은 MBWA를 체크합니다.</span></li><li><b>STEP 2 · 공헌 기록</b><span>가치업무는 더 질문이 필요 없을 만큼 구체적인 결과물을, 이동시간은 이동 중 한 일을, 낭비는 세부 내용을 적습니다.</span></li><li><b>STEP 3 · 분석</b><span>분석 탭에서 비율을 확인하고, 가치업무는 수치나 시스템으로 표현되는 공헌을, 낭비는 제거 아이디어를 적습니다. 수치도 시스템도 없으면 공헌이 없는 것입니다.</span></li><li><b>STEP 4 · AX로 줄이기</b><span>오버헤드·낭비 시간을 AX 챌린지로 보내 업무 쪼개기와 문제 정의를 시작합니다.</span></li></ol>
+  <p class="note">세부업무는 가장 가치가 높은 것, 그다음 가장 빈도가 높은 것 순서로 고릅니다. 항목 목록을 바꾸고 싶으면 AX 사무국(마케팅팀)에 제안해 주세요.</p>`;}
+ $('#tmBody').innerHTML=b;
+ const g=$('#tmGrid');if(g&&!timeV.sc){g.scrollTop=(8-6)*2*26;timeV.sc=1}
+}
+function tmPaint(key){const D=tmData(),br=st.tmBr||{c:'v0',s:'',m:0};if(br.c==='x'){delete D[key]}else{D[key]={c:br.c,s:br.s||'',m:br.m?1:0}}}
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-tmc]');if(!c)return;e.preventDefault();const D=tmData(),br=st.tmBr||{c:'v0'},k=c.dataset.tmc,cur=D[k];tmDrag={erase:br.c!=='x'&&cur&&cur.c===br.c&&cur.s===(br.s||''),seen:new Set()};if(tmDrag.erase)delete D[k];else tmPaint(k);tmDrag.seen.add(k);save();timeV()});
+document.addEventListener('pointerover',e=>{if(!tmDrag)return;const c=e.target.closest('[data-tmc]');if(!c)return;const k=c.dataset.tmc;if(tmDrag.seen.has(k))return;tmDrag.seen.add(k);if(tmDrag.erase)delete tmData()[k];else tmPaint(k);timeV()});
+document.addEventListener('pointerup',()=>{if(tmDrag){tmDrag=null;save()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tmt],[data-tmw],[data-tmtier],[data-tmbrush],[data-tmsave],[data-tmcopy],[data-tmsend]');if(!b||!b.closest('#v-time'))return;const d=b.dataset;
+ if(d.tmt){st.tmTab=d.tmt;save();timeV()}
+ if(d.tmw){tmWk=d.tmw==='0'?ymd(tmMon(day0())):ymd(addD(pd(tmWk),7*+d.tmw));timeV.sc=0;timeV()}
+ if(d.tmtier){st.tmTier=d.tmtier;st.tmBr={c:d.tmtier+'0',s:'',m:(st.tmBr||{}).m||0};save();timeV()}
+ if(d.tmbrush){st.tmBr={c:d.tmbrush,s:'',m:(st.tmBr||{}).m||0};if(d.tmbrush!=='x')st.tmTier=d.tmbrush[0];save();timeV()}
+ if(d.tmsave){const A=tmAgg(tmData()),mon=pd(tmWk),l=`${mon.getFullYear()%100}년 ${mon.getMonth()+1}/${mon.getDate()}주`;st.tmHist=(st.tmHist||[]).filter(x=>x.k!==tmWk);st.tmHist.push({k:tmWk,l,v:pct(A.a.v,A.tot),o:pct(A.a.o,A.tot),w:pct(A.a.w,A.tot)});st.tmHist.sort((a,b)=>a.k.localeCompare(b.k));save();timeV();toast('이번 주 분석을 저장했습니다')}
+ if(d.tmcopy){const A=tmAgg(tmData()),N=(st.tmNote||{})[tmWk]||{},Q=(st.tmQ||{})[tmWk]||{};const t=`[시간 분석 · ${tmWk} 주]\n가치업무 ${pct(A.a.v,A.tot)}% · 오버헤드 ${pct(A.a.o,A.tot)}% · 낭비 ${pct(A.a.w,A.tot)}% (기록 ${hm(A.tot)})\n`+Object.entries(A.it).sort((x,y)=>y[1]-x[1]).map(([c,m])=>`- ${TM[c[0]].n} / ${tmFind(c).n}: ${hm(m)}${(N[c]||{}).n?' · '+N[c].n:''}${(N[c]||{}).i?' · 제거: '+N[c].i:''}`).join('\n')+'\n'+tmQ.map(q=>`${q[1]}\n${Q[q[0]]||''}`).join('\n');navigator.clipboard?navigator.clipboard.writeText(t).then(()=>toast('복사했습니다'),()=>toast('복사가 막혀 있어요')):toast('복사가 막혀 있어요')}
+ if(d.tmsend){const A=tmAgg(tmData()),L=Object.entries(A.it).filter(([c])=>c[0]!=='v').map(([c,m])=>({n:tmFind(c).n,m,w:c[0]==='w'})).filter(x=>!tmKeep.includes(x.n)&&!tmSelf.includes(x.n)).sort((x,y)=>y.m-x.m).slice(0,6);st.steps=L.map(x=>[x.n,x.m,x.w?5:3]);save();location.hash='challenge';setTimeout(()=>{$('#cw').value='내 주간 업무 (시간 분석에서 가져옴)';stepsV();toast('시간 분석 결과를 업무 쪼개기에 채웠습니다')},80)}
+});
+document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closest('#v-time'))return;
+ if(t.id==='tmS'){st.tmBr.s=t.value;save();timeV()}if(t.id==='tmM'){st.tmBr.m=t.checked?1:0;save()}if(t.id==='tmWe'){st.tmWkend=t.checked;save();timeV()}});
+document.addEventListener('input',e=>{const t=e.target;if(!t.closest||!t.closest('#v-time'))return;
+ if(t.dataset.tmn||t.dataset.tmi){st.tmNote=st.tmNote||{};const N=st.tmNote[tmWk]||(st.tmNote[tmWk]={}),c=t.dataset.tmn||t.dataset.tmi;N[c]=N[c]||{};N[c][t.dataset.tmn?'n':'i']=t.value;save()}
+ if(t.dataset.tmq){st.tmQ=st.tmQ||{};(st.tmQ[tmWk]||(st.tmQ[tmWk]={}))[t.dataset.tmq]=t.value;save()}});
+const views={home,time:timeV,onboard:onboardV,box:boxV,search:searchV,tune:tuneV,chat:chatV,challenge:challengeV,tools:toolsV,ai:aiV,progress:progV,learn:learnV,rules:rulesV,voice:voiceV};
 function route(){
  let k=location.hash.slice(1);if(k==='ai-mine'){st.pf='나만의 프롬프트';k='ai'}if(!views[k])k='home';
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));
@@ -1633,7 +1786,7 @@ document.addEventListener('click',e=>{
  if(d.iv){const id=+d.iv,x=st.ideas.find(i=>i.id===id),j=st.vliked.indexOf(id);if(j<0){st.vliked.push(id);x.v++}else{st.vliked.splice(j,1);x.v--}save();challengeV()}
  if(d.like){const id=+d.like,v=st.voices.find(x=>x.id===id),i=st.liked.indexOf(id);if(i<0){st.liked.push(id);v.l++}else{st.liked.splice(i,1);v.l--}save();voiceV()}
  if(d.copy){const txt=prompts[+d.copy][2];navigator.clipboard?navigator.clipboard.writeText(txt).then(()=>toast('복사했습니다'),()=>toast('복사가 막혀 있어요. 직접 선택해 복사해 주세요')):toast('복사가 막혀 있어요. 직접 선택해 복사해 주세요')}
- if(d.open){const L={'신입직원 온보딩':'onboard'}[d.open];if(L)location.hash=L;else toast(`${d.open}: 실제 배포 시 해당 툴 주소로 연결됩니다`)}
+ if(d.open){const L={'신입직원 온보딩':'onboard','시간 분석':'time'}[d.open];if(L)location.hash=L;else toast(`${d.open}: 실제 배포 시 해당 툴 주소로 연결됩니다`)}
  if(d.apply){b.textContent='신청됨';b.disabled=true;toast('교육 신청이 접수되었습니다')}
 });
 // 허브·대화·내 AX폴더·튜닝룸 클릭
