@@ -445,6 +445,14 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
 .ppre mark,.sub mark{background:#ffe7a3;color:#5a3d00;border-radius:3px;padding:0 2px}
 .pact{display:flex;gap:6px;justify-content:flex-end}
 @media(max-width:900px){.aiw{grid-template-columns:minmax(0,1fr)}.ain{display:none}#pfSel{display:block;flex:1;min-width:0}.aibar{flex-wrap:wrap}.aibar .search{flex-basis:100%}}
+/* 시간 분석 표준 스케줄 */
+.tmstd{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin:0 0 8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.tmstd label{font-weight:700;font-size:14px}.tmstd select{width:auto;min-width:170px;min-height:40px}
+.tmstdn{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px;flex:1;min-width:200px}.tmstdn i{width:14px;height:14px;border-radius:3px;border:1px dashed #b8c0cf;background:#f3f5f9;flex:none}
+.tmc.gh{background:color-mix(in srgb,var(--k) 6%,var(--bg));border-left:2px solid color-mix(in srgb,var(--k) 22%,transparent)}
+.tmc.gh span{color:#a3abbb;font-weight:500}
+:root[data-theme=dark] .tmc.gh span{color:#6b7488}
+@media(hover:hover){.tmc.gh:hover{background:var(--pan)}}
 /* AX 챌린지 단계 */
 .chflow{display:flex;align-items:stretch;gap:6px;margin:0 0 18px;flex-wrap:wrap}
 .chflow>i{align-self:center;color:var(--mut);font-style:normal;font-size:18px}
@@ -1975,6 +1983,24 @@ const TM={
   ['휴식',['식사','간식/커피/음료','화장실']]]},
  w:{n:'낭비',d:'없애거나 줄여야 하는 비부가 시간',c:['#b91c1c','#dc2626','#ef4444','#f97316','#ea580c','#f59e0b','#d97706','#fb7185','#e11d48','#f43f5e','#9f1239'],it:[
   ['무가치한 업무',[]],['직접하지 않아도 되는 업무',[]],['중복 업무',[]],['오류/시스템의 결함',[]],['불필요한 보고서',[]],['불필요한 회의',[]],['대기시간',[]],['개인업무(관공서,은행,병원,흡연 등)',[]],['인터넷검색(업무外)',[]],['잡담',[]],['기타',[]]]}};
+// 부서별 표준 스케줄 (평일 기준, 흐린 글자로 깔리는 참고용 — 실제 기록 전까지 분석에 포함되지 않음)
+const TMSTD_COMMON=[['12:00','13:00','o8','점심 식사']];
+const TMSTD={
+ '경영진':[['08:30','09:00','o2','결재·메일 확인'],['09:00','10:00','v8','경영회의'],['10:00','12:00','v9','주요 현안 검토'],['13:00','15:00','v1','부서 보고·피드백'],['15:00','16:30','v9','전략 검토'],['16:30','17:30','o2','결재·메일 확인']],
+ '경영기획팀':[['08:30','09:00','o2','메일 확인'],['09:00','10:00','v8','팀 회의'],['10:00','12:00','v9','경영계획·실적 분석'],['13:00','15:00','v9','보고서 작성'],['15:00','16:00','v8','부서 협의'],['16:00','17:00','o5','인사·교육 업무'],['17:00','17:30','o2','일일 정리']],
+ '재무팀':[['08:30','09:30','o3','입금 확인·전표'],['09:30','12:00','o3','결산·전표 처리'],['13:00','14:30','o3','채권·여신 관리'],['14:30','16:00','v9','자금·세무 업무'],['16:00','17:00','o2','비용 정산 검토'],['17:00','17:30','o2','일일 정리']],
+ '구매팀':[['08:30','09:00','o2','시세·메일 확인'],['09:00','10:30','v9','원료 시세 분석'],['10:30','12:00','v9','공급사 협의·견적'],['13:00','14:30','o4','원료 입고 확인'],['14:30','16:00','o3','계약·전자결재'],['16:00','17:30','o2','발주·일일 정리']],
+ '사업지원/법무팀':[['08:30','09:00','o2','메일 확인'],['09:00','12:00','v9','계약서 검토'],['13:00','14:30','v9','규정·법무 자문'],['14:30','16:00','o2','공문·요청 처리'],['16:00','17:00','v8','부서 협의'],['17:00','17:30','o2','일일 정리']],
+ '전산팀':[['08:30','09:30','o2','시스템 점검'],['09:30','12:00','o2','IT 요청 처리'],['13:00','15:30','v9','시스템 개발·개선'],['15:30','16:30','o2','ERP 지원'],['16:30','17:30','v8','학습·문서화']],
+ '양돈사료판매팀':[['08:30','09:00','o2','주문·메일 확인'],['09:00','10:00','o1','농장 이동'],['10:00','12:00','v0','농장 방문·상담'],['13:00','14:00','o1','농장 이동'],['14:00','15:30','v0','농장 방문·상담'],['15:30','16:30','o1','복귀 이동'],['16:30','17:30','o3','방문보고·정산']],
+ 'FC사업본부':[['08:30','09:00','o2','주문·메일 확인'],['09:00','10:00','o1','농장 이동'],['10:00','12:00','v6','계열 농가 관리'],['13:00','14:00','o1','농장 이동'],['14:00','15:30','v0','농장 방문·사양 상담'],['15:30','16:30','v7','사료 주문·출하 조율'],['16:30','17:30','o3','방문보고·정산']],
+ '생산본부':[['08:30','09:00','v8','생산 회의'],['09:00','12:00','v9','생산 관리·현장 점검'],['13:00','14:30','o4','원료·제품 재고 확인'],['14:30','16:30','v9','공정·품질 협의'],['16:30','17:30','o2','생산일보 작성']],
+ '생산공무팀':[['08:30','09:30','o2','설비 점검 순회'],['09:30','12:00','v9','설비 정비'],['13:00','15:00','v9','예방정비·수리'],['15:00','16:00','o2','안전 점검'],['16:00','17:30','o2','정비 기록·자재 요청']],
+ '연구개발팀':[['08:30','09:00','o2','메일 확인'],['09:00','11:00','v9','배합비 설계·검토'],['11:00','12:00','v8','자료·논문 학습'],['13:00','15:00','v9','사양시험 관리'],['15:00','16:00','v1','영업·고객 기술지원'],['16:00','17:30','v8','결과 정리·작성']],
+ '마케팅팀':[['08:30','09:00','o2','매출 확인'],['09:00','10:30','v9','시장·시황 분석'],['10:30','12:00','v5','마케팅 기획'],['13:00','14:30','v9','데이터·대시보드 관리'],['14:30','16:00','v1','영업 지원·피드백'],['16:00','17:00','v8','보고서 작성'],['17:00','17:30','o2','일일 정리']],
+ '품질경영팀':[['08:30','09:30','o4','원료 입고 검사'],['09:30','12:00','v9','품질 검사·분석'],['13:00','14:30','v9','제품 검사'],['14:30','15:30','v1','클레임 대응'],['15:30','17:00','v8','검사 기록·보고서'],['17:00','17:30','o2','일일 정리']]};
+const tmSi=t=>{const [a,b]=t.split(':').map(Number);return (a*60+b-360)/30};
+function tmGhost(team){const B=TMSTD[team];if(!B)return {};const G={};for(let d=0;d<5;d++){[...B,...TMSTD_COMMON].forEach(([s,e,c,t])=>{for(let i=tmSi(s);i<tmSi(e);i++)G[d+'-'+i]={c,t}});if(d===0)G['0-'+tmSi('08:30')]={c:'o0',t:'월요모임'}}return G}
 const TMS=[...Array(36)].map((_,i)=>{const m=360+i*30,f=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');return [f(m),f(m+30)]});
 const tmAx={'이동시간':['방문일지 음성 보고서','이동 중 말로 남기면 보고서가 됩니다'],'일상업무':['AI 업무도구','메일·단순 문의 답변 초안을 AI로'],'영업행정업무':['영업 인센티브 정산 · 매출DB','정산과 집계를 자동으로'],'재고·출하관리':['벌크차 배차·사료빈 연계','재고·출하 정보를 미리 받기'],'인사업무':['사내 지식 Q&A','규정·절차 질문을 AI로'],'프로젝트발표':['문서 생성','발표 자료 초안을 AI로'],'컨설팅준비':['손익×생산성 통합관리','농장 진단 자료를 자동으로'],'무가치한 업무':['AX 챌린지','없앨 수 있는지부터 따져 보기'],'직접하지 않아도 되는 업무':['AX 챌린지','위임하거나 자동화할 후보'],'중복 업무':['매출DB 주간 업데이트','같은 데이터는 한 번만 입력'],'오류/시스템의 결함':['직원 목소리','전산팀에 개선 제안'],'불필요한 보고서':['주간보고 자동 취합','보고서를 자동으로 모으기'],'불필요한 회의':['회의록 자동 요약','결정과 할 일만 남기기'],'대기시간':['AX 챌린지','기다리게 만드는 원인 찾기']};
 const tmKeep=['조직문화','휴식'],tmSelf=['개인업무(관공서,은행,병원,흡연 등)','인터넷검색(업무外)','잡담','기타'];
@@ -1996,8 +2022,10 @@ function timeV(){
  $('#tmTabs').innerHTML=tmTabs.map(([k,n])=>`<button type="button" role="tab" aria-selected="${k===tab}" class="gt${k===tab?' on':''}" data-tmt="${k}">${n}</button>`).join('');
  const D=tmData(),A=tmAgg(D);let b='';
  if(tab==='log'){
+  const tmTeam=st.tmTeam??((st.auth&&st.auth.user&&TMSTD[st.auth.user.team])?st.auth.user.team:''),G=tmGhost(tmTeam);
   const br=st.tmBr||{c:'v0',s:'',m:0},bt=br.c==='x'?'x':br.c[0],bi=br.c==='x'?-1:+br.c.slice(1),tier=st.tmTier||(bt==='x'?'v':bt);
-  b=`<div class="tmbr">
+  b=`<div class="tmstd"><label for="tmTeam">부서</label><select class="inp" id="tmTeam"><option value="">선택 안 함</option>${PGRPf().filter(g=>g[0]!=='전사 공통').map(g=>`<optgroup label="${esc(g[0])}">${g[1].map(t=>`<option${tmTeam===t?' selected':''}>${esc(t)}</option>`).join('')}</optgroup>`).join('')}</select>${tmTeam?`<span class="tmstdn"><i></i>회색 흐린 글자는 ${esc(tmTeam)} 표준 스케줄입니다. 실제와 다른 칸만 칠하세요.</span><button type="button" class="btn sm" data-tmstd="1">비어 있는 칸을 표준대로 기록</button>`:'<span class="tmstdn">부서를 고르면 그 부서의 표준 스케줄이 흐리게 깔립니다.</span>'}</div>
+  <div class="tmbr">
    <div class="tmtier" role="group" aria-label="항목 구분">${['v','o','w'].map(t=>`<button type="button" class="${t===tier?'on':''} t-${t}" data-tmtier="${t}">${TM[t].n}</button>`).join('')}<button type="button" class="${br.c==='x'?'on':''} t-x" data-tmbrush="x">지우개</button></div>
    <p class="note" style="margin:6px 0 8px">${TM[tier].d}</p>
    <div class="tmits">${TM[tier].it.map((x,i)=>`<button type="button" class="tmit${br.c===tier+i?' on':''}" data-tmbrush="${tier}${i}" style="--k:${tmColor(tier,i)}"><i></i>${esc(x[0])}</button>`).join('')}</div>
@@ -2005,7 +2033,7 @@ function timeV(){
   </div>
   <div class="tmhint"><span>${matchMedia('(pointer:coarse)').matches?'칸을 눌러 칠하세요. 다시 누르면 지워집니다':'칸을 누르거나 위아래로 끌어서 칠하세요. 키보드는 Tab·Enter'}. 30분 = 1칸</span><label class="chk"><input type="checkbox" id="tmWe"${st.tmWkend?' checked':''}>주말 포함</label></div>
   <div class="tmg" id="tmGrid" style="grid-template-columns:54px repeat(${days},minmax(0,1fr))"><span></span>${[...Array(days)].map((_,d)=>{const x=addD(mon,d),k=ymd(x)===ymd(day0());return `<b class="tmdh${k?' td':''}">${'월화수목금토일'[d]}<small>${x.getMonth()+1}/${x.getDate()}</small></b>`}).join('')}
-  ${TMS.map((s,si)=>`<span class="tmt${s[0].endsWith(':00')?'':' half'}">${s[0].endsWith(':00')?s[0]:''}</span>`+[...Array(days)].map((_,d)=>{const x=D[d+'-'+si];if(!x)return `<button type="button" class="tmc" data-tmc="${d}-${si}" aria-label="${'월화수목금토일'[d]} ${s[0]} 비어 있음"></button>`;const f=tmFind(x.c),p=D[d+'-'+(si-1)],first=!p||p.c!==x.c||p.s!==x.s;return `<button type="button" class="tmc on${first?' st':''}" data-tmc="${d}-${si}" style="--k:${f.col}" aria-label="${'월화수목금토일'[d]} ${s[0]} ${esc(f.n)}">${first?`<span>${esc(x.s||f.n)}</span>`:''}${x.m?'<em>현장</em>':''}</button>`}).join('')).join('')}</div>
+  ${TMS.map((s,si)=>`<span class="tmt${s[0].endsWith(':00')?'':' half'}">${s[0].endsWith(':00')?s[0]:''}</span>`+[...Array(days)].map((_,d)=>{const x=D[d+'-'+si];if(!x){const gx=G[d+'-'+si];if(gx){const gp=G[d+'-'+(si-1)],gf=!gp||gp.t!==gx.t||D[d+'-'+(si-1)];const gi=tmFind(gx.c);return `<button type="button" class="tmc gh${gf?' st':''}" data-tmc="${d}-${si}" style="--k:${gi.col}" aria-label="${'월화수목금토일'[d]} ${s[0]} 비어 있음 · 표준 ${esc(gx.t)}">${gf?`<span>${esc(gx.t)}</span>`:''}</button>`}return `<button type="button" class="tmc" data-tmc="${d}-${si}" aria-label="${'월화수목금토일'[d]} ${s[0]} 비어 있음"></button>`}const f=tmFind(x.c),p=D[d+'-'+(si-1)],first=!p||p.c!==x.c||p.s!==x.s;return `<button type="button" class="tmc on${first?' st':''}" data-tmc="${d}-${si}" style="--k:${f.col}" aria-label="${'월화수목금토일'[d]} ${s[0]} ${esc(f.n)}">${first?`<span>${esc(x.s||f.n)}</span>`:''}${x.m?'<em>현장</em>':''}</button>`}).join('')).join('')}</div>
   <div class="tmsum">${['v','o','w'].map(t=>`<span class="t-${t}"><b>${hm(A.a[t])}</b>${TM[t].n} ${pct(A.a[t],A.tot)}%</span>`).join('')}<span><b>${hm(A.tot)}</b>기록 합계</span></div>`;}
  if(tab==='ana'){
   if(!A.tot)b='<div class="empty">아직 이번 주 기록이 없습니다. "기록" 탭에서 30분 칸을 칠해 주세요.</div>';
@@ -2042,8 +2070,9 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-tmc]');if(
 document.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-tmc]');if(!c||e.pointerType!=='mouse'||e.button!==0)return;e.preventDefault();const D=tmData(),br=st.tmBr||{c:'v0'},k=c.dataset.tmc,cur=D[k];tmDrag={erase:br.c!=='x'&&cur&&cur.c===br.c&&cur.s===(br.s||''),seen:new Set()};if(tmDrag.erase)delete D[k];else tmPaint(k);tmDrag.seen.add(k);save();timeV()});
 document.addEventListener('pointerover',e=>{if(!tmDrag)return;const c=e.target.closest('[data-tmc]');if(!c)return;const k=c.dataset.tmc;if(tmDrag.seen.has(k))return;tmDrag.seen.add(k);if(tmDrag.erase)delete tmData()[k];else tmPaint(k);timeV()});
 document.addEventListener('pointerup',()=>{if(tmDrag){tmDrag=null;save()}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-tmt],[data-tmw],[data-tmtier],[data-tmbrush],[data-tmsave],[data-tmcopy],[data-tmsend]');if(!b||!b.closest('#v-time'))return;const d=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tmt],[data-tmw],[data-tmtier],[data-tmbrush],[data-tmsave],[data-tmcopy],[data-tmsend],[data-tmstd]');if(!b||!b.closest('#v-time'))return;const d=b.dataset;
  if(d.tmt){st.tmTab=d.tmt;save();timeV()}
+ if(d.tmstd){const tm=st.tmTeam??'',G=tmGhost(tm),D=tmData();let n=0;for(const k in G){if(!D[k]){D[k]={c:G[k].c,s:G[k].t,m:/방문|현장/.test(G[k].t)?1:0};n++}}save();timeV();toast(n?`표준 스케줄로 ${n}칸(${hm(n*30)})을 기록했습니다. 다른 부분만 고치세요`:'비어 있는 표준 칸이 없습니다')}
  if(d.tmw){tmWk=d.tmw==='0'?ymd(tmMon(day0())):ymd(addD(pd(tmWk),7*+d.tmw));timeV.sc=0;timeV()}
  if(d.tmtier){st.tmTier=d.tmtier;st.tmBr={c:d.tmtier+'0',s:'',m:(st.tmBr||{}).m||0};save();timeV()}
  if(d.tmbrush){st.tmBr={c:d.tmbrush,s:'',m:(st.tmBr||{}).m||0};if(d.tmbrush!=='x')st.tmTier=d.tmbrush[0];save();timeV()}
@@ -2052,7 +2081,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tmt],[data
  if(d.tmsend){const A=tmAgg(tmData()),L=Object.entries(A.it).filter(([c])=>c[0]!=='v').map(([c,m])=>({n:tmFind(c).n,m,w:c[0]==='w'})).filter(x=>!tmKeep.includes(x.n)&&!tmSelf.includes(x.n)).sort((x,y)=>y.m-x.m).slice(0,6);st.steps=L.map(x=>[x.n,x.m,x.w?5:3]);save();location.hash='challenge';setTimeout(()=>{$('#cw').value='내 주간 업무 (시간 분석에서 가져옴)';stepsV();toast('시간 분석 결과를 업무 쪼개기에 채웠습니다')},80)}
 });
 document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closest('#v-time'))return;
- if(t.id==='tmS'){st.tmBr.s=t.value;save();timeV()}if(t.id==='tmM'){st.tmBr.m=t.checked?1:0;save()}if(t.id==='tmWe'){st.tmWkend=t.checked;save();timeV()}});
+ if(t.id==='tmS'){st.tmBr.s=t.value;save();timeV()}if(t.id==='tmM'){st.tmBr.m=t.checked?1:0;save()}if(t.id==='tmWe'){st.tmWkend=t.checked;save();timeV()}if(t.id==='tmTeam'){st.tmTeam=t.value;save();timeV();toast(t.value?`${t.value} 표준 스케줄을 흐리게 깔았습니다`:'표준 스케줄을 껐습니다')}});
 document.addEventListener('input',e=>{const t=e.target;if(!t.closest||!t.closest('#v-time'))return;
  if(t.dataset.tmn||t.dataset.tmi){st.tmNote=st.tmNote||{};const N=st.tmNote[tmWk]||(st.tmNote[tmWk]={}),c=t.dataset.tmn||t.dataset.tmi;N[c]=N[c]||{};N[c][t.dataset.tmn?'n':'i']=t.value;save()}
  if(t.dataset.tmq){st.tmQ=st.tmQ||{};(st.tmQ[tmWk]||(st.tmQ[tmWk]={}))[t.dataset.tmq]=t.value;save()}});
