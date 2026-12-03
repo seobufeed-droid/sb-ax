@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대리점 파트너 관리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 차분한 금융앱 — 숫자가 주인공, 말은 짧게
+   IDEA: 대리점 사장님과 본사가 함께 보는 정산 통장
+   PICTURE: 이번 달 정산 예정액 큰 숫자 + 6개월 물량 막대
+   COLOUR and TYPE: 회색 바탕 흰 카드, 블루 하나, 경고는 레드·앰버 / Noto Sans KR 800+400
+   LAYOUT: 모바일 한 컬럼, 하단 탭 4개, 상세는 바텀시트 */
+:root{color-scheme:light dark;--bg:light-dark(#f2f4f6,#0f0f12);--card:light-dark(#fff,#1b1b20);--ink:light-dark(#191f28,#eceef1);--sub:light-dark(#6b7684,#9aa2ad);--line:light-dark(#eef0f3,#2a2a31);--blue:#3182f6;--blueS:light-dark(#e8f3ff,#1a2a44);--red:#f04452;--redS:light-dark(#ffeef0,#3a1c20);--amber:#e88a00;--amberS:light-dark(#fff4e0,#3a2c12);--green:#03a866}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:18px 16px 110px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:6px 4px 14px}
+.top b{font-size:20px;font-weight:800}.top small{color:var(--sub);font-size:13px}
+.card{background:var(--card);border-radius:22px;padding:22px 20px;margin-bottom:12px}
+.lbl{color:var(--sub);font-size:15px;font-weight:500}
+.big{font-size:clamp(32px,9vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:4px 0 6px;white-space:nowrap}
+.mid{font-size:22px;font-weight:800;white-space:nowrap}
+.h{font-size:18px;font-weight:800;margin:0 0 12px}
+.up{color:var(--red)}.down{color:var(--blue)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:18px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;font-size:13px;color:var(--sub)}
+.bars i{display:block;width:100%;max-width:38px;border-radius:8px 8px 4px 4px;background:var(--blueS);transform-origin:bottom;animation:grow .6s ease-out}
+.bars div:last-child i{background:var(--blue)}.bars span{white-space:nowrap}
+@keyframes grow{from{transform:scaleY(0)}}
+@media(prefers-reduced-motion:reduce){.bars i{animation:none}}
+.row{display:flex;align-items:center;gap:14px;padding:12px 2px;border:0;background:none;width:100%;text-align:left;cursor:pointer;border-radius:12px;min-height:56px}
+.row:hover{background:var(--line)}
+.av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;background:var(--blueS);color:var(--blue)}
+.av.r{background:var(--redS);color:var(--red)}.av.a{background:var(--amberS);color:var(--amber)}
+.grow{flex:1}.grow b{display:block;font-weight:700;font-size:16px}.grow small{color:var(--sub);font-size:13px}
+.rt{text-align:right;white-space:nowrap}.rt b{display:block;font-weight:700}.rt small{color:var(--sub);font-size:13px}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--line);color:var(--sub);white-space:nowrap;border:0}
+.pill.r{background:var(--redS);color:var(--red)}.pill.a{background:var(--amberS);color:var(--amber)}.pill.b{background:var(--blueS);color:var(--blue)}.pill.g{background:light-dark(#e6f8ef,#143326);color:var(--green)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px}
+.chip{flex:none;border:0;border-radius:999px;padding:9px 15px;background:var(--card);font-weight:700;font-size:15px;color:var(--sub);cursor:pointer;min-height:40px}
+.chip.on{background:var(--ink);color:var(--card)}
+.inp{width:100%;border:0;background:var(--line);border-radius:14px;padding:13px 15px;font-size:16px;min-height:48px;outline:none}
+.inp:focus{box-shadow:0 0 0 2px var(--blue)}
+.btn{border:0;border-radius:14px;background:var(--blue);color:#fff;font-weight:700;padding:13px 18px;min-height:50px;cursor:pointer;font-size:16px}
+.btn.g{background:var(--line);color:var(--ink)}.btn.r{background:var(--redS);color:var(--red)}.btn.w{width:100%}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:15px}.kv span{color:var(--sub)}.kv b{white-space:nowrap}
+.kv.t{border-top:1px solid var(--line);margin-top:6px;padding-top:13px;font-size:17px}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 6px}.meter i{display:block;height:100%;border-radius:99px;background:var(--blue)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.grid3 div{background:var(--line);border-radius:16px;padding:12px}.grid3 small{display:block;color:var(--sub);font-size:13px}.grid3 b{font-size:17px;white-space:nowrap}
+.form{display:grid;gap:12px}.form label{display:grid;gap:6px;font-size:14px;color:var(--sub);font-weight:500}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.nav div{display:flex;width:100%;max-width:640px}
+.nav button{flex:1;border:0;background:none;padding:10px 0 12px;font-size:13px;font-weight:700;color:var(--sub);cursor:pointer;display:grid;justify-items:center;gap:3px;min-height:58px}
+.nav button.on{color:var(--ink)}.nav svg{width:24px;height:24px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow-y:auto;border-radius:26px 26px 0 0;padding:10px 16px calc(24px + env(safe-area-inset-bottom));animation:sl .25s ease-out}
+@keyframes sl{from{transform:translateY(40px);opacity:.4}}@media(prefers-reduced-motion:reduce){.sheet{animation:none}}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 12px}
+.note{font-size:13px;color:var(--sub);margin:4px 4px 14px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:12px 18px;border-radius:14px;font-size:15px;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.law li{margin-bottom:8px;font-size:15px}.law{padding-left:20px;margin:0}
+.empty{text-align:center;color:var(--sub);padding:30px 0}
+</style></head><body>
+<main class="wrap" id="app"></main>
+<nav class="nav"><div id="nav"></div></nav>
+<div id="sheet"></div><div class="toast" id="toast"></div>
+<script>
+{
+const KEY='sbfeed-dealer-v1', MONTHS=['5월','6월','7월','8월','9월','10월'], TODAY=new Date('2026-11-26');
+const F=(n,s,w,h)=>({n,s,w,h});
+const seed={policy:{tiers:[{min:1000,bonus:8000},{min:600,bonus:5000},{min:300,bonus:3000}],cash:2000,cashDays:30},status:{},dealers:[
+{id:1,name:'대한축산상사',owner:'김정호',region:'충남 홍성',type:'위탁',sp:'양돈',unit:13000,limit:800,recv:420,overdue:0,end:'2027-06-30',delivered:true,monthly:[610,640,655,700,690,720],farms:[F('홍성 1농장','양돈',40,'모돈 450두'),F('광천 양돈','양돈',35,'모돈 380두'),F('결성 농장','양돈',25,'비육 2,800두')],logs:[{d:'2026-11-12',t:'모돈 사료 전환 협의, 12월 물량 +30톤 예상'}]},
+{id:2,name:'한빛농자재',owner:'이명수',region:'경기 이천',type:'재판매',sp:'산란',unit:22000,limit:500,recv:455,overdue:45,end:'2027-01-15',delivered:true,monthly:[380,372,390,365,350,342],farms:[F('이천 에그팜','산란',55,'12만수'),F('설성 산란','산란',45,'9만수')],logs:[{d:'2026-11-05',t:'난가 하락으로 대금 지연, 12월 초 결제 약속'}]},
+{id:3,name:'서해사료상사',owner:'박성진',region:'전북 김제',type:'재판매',sp:'산란·육계',unit:18000,limit:600,recv:310,overdue:0,end:'2027-12-31',delivered:true,monthly:[520,540,560,590,610,640],farms:[F('김제 산란 1','산란',38,'10만수'),F('만경 육계','육계',34,'6만수'),F('부량 산란','산란',28,'7만수')],logs:[]},
+{id:4,name:'금강축산',owner:'최윤희',region:'충북 음성',type:'위탁',sp:'육계',unit:11000,limit:400,recv:150,overdue:0,end:'2027-09-30',delivered:false,monthly:[280,300,310,290,305,315],farms:[F('음성 브로일러','육계',60,'8만수'),F('대소 육계','육계',40,'5만수')],logs:[]},
+{id:5,name:'동부팜유통',owner:'정대현',region:'경북 영천',type:'위탁',sp:'양돈',unit:12500,limit:700,recv:690,overdue:72,end:'2027-04-30',delivered:true,monthly:[880,910,940,1010,1050,1080],farms:[F('영천 1농장','양돈',30,'모돈 600두'),F('금호 양돈','양돈',28,'모돈 520두'),F('신녕 비육','양돈',22,'비육 4,000두'),F('화산 농장','양돈',20,'모돈 350두')],logs:[{d:'2026-11-18',t:'농가 2곳 대금 연체 — 연체이자는 대리점에 전가 금지, 농가와 직접 협의'}]},
+{id:6,name:'남도농산',owner:'한상훈',region:'전남 나주',type:'재판매',sp:'육계',unit:20000,limit:300,recv:120,overdue:0,end:'2026-12-20',delivered:true,monthly:[150,160,170,165,180,190],farms:[F('나주 육계','육계',100,'7만수')],logs:[]},
+{id:7,name:'청운상사',owner:'오미경',region:'경기 포천',type:'재판매',sp:'산란',unit:24000,limit:350,recv:90,overdue:0,end:'2027-08-31',delivered:true,monthly:[210,205,198,190,185,170],farms:[F('포천 산란','산란',60,'6만수'),F('영중 에그','산란',40,'4만수')],logs:[{d:'2026-10-30',t:'경쟁사 단가 제시 받았다고 언급 — 이탈 주의'}]},
+{id:8,name:'백제축산',owner:'윤재석',region:'충남 논산',type:'위탁',sp:'양돈·산란',unit:12000,limit:500,recv:260,overdue:15,end:'2027-05-31',delivered:true,monthly:[400,410,430,420,440,455],farms:[F('논산 양돈','양돈',55,'모돈 400두'),F('연무 산란','산란',45,'8만수')],logs:[]}]};
+const PROS=[['선진사료홍주대리점','선진','충남','홍성','041-631-2342'],['우성사료 홍성대리점','우성','충남','홍성','041-632-8571'],['신동방사료홍동대리점','신동방','충남','홍성 홍동','041-634-2576'],['제일제당사료갈산대리점','CJ','충남','홍성 구항','041-633-6393'],['무지개사료광천대리점','무지개','충남','홍성 광천','041-641-1385'],['신동방사료대리점','신동방','충남','논산','041-736-9498'],['우성사료 연무대리점','우성','충남','논산 연무','041-742-1090'],['한양사료유통','기타','충남','당진','041-363-8540'],['백두사료성환대리점','백두','충남','천안 성환','041-582-4545'],['선진사료성환대리점','선진','충남','천안 성환','041-582-0536'],['대주사료부여대리점','대주','충남','부여 홍산','041-836-1019'],
+['대한사료안성대리점','대한','경기','안성','031-672-7788'],['대한사료대리점','대한','경기','안성 공도','031-691-3081'],['백두사료비봉대리점','백두','경기','안성','031-675-3090'],['경남사료상사','기타','경기','안성',''],['선진사료포천대리점','선진','경기','포천','031-532-0090'],
+['대한사료진천대리점','대한','충북','진천','043-533-3574'],['우성사료음성대리점','우성','충북','음성 감곡','043-883-2236'],['선진사료보은대리점','선진','충북','보은','043-544-5237'],
+['대한사료전주대리점','대한','전북','완주','063-222-6269'],['함열사료상사','기타','전북','익산 함열','063-861-1143'],['제일사료익산대리점','제일(하림)','전북','익산 금마','063-836-7796'],['선진사료군산대리점','선진','전북','익산','063-853-5646'],['우성사료 정읍대리점','우성','전북','정읍 덕천','063-536-9876'],['해표사료정읍고창대리점','해표','전북','정읍','063-536-6378'],['대한사료백산축산','대한','전북','정읍','063-535-4685'],['무지개사료드림대리점','무지개','전북','정읍','063-531-7337'],
+['팜스코사료대리점','팜스코','전남','구례','061-782-6188'],
+['선진사료상주대리점','선진','경북','상주','054-533-5779','번호 중복 — 114엔 054-533-0847'],['대한사료 상주대리점','대한','경북','상주','054-534-4585'],['삼양사사료대리점','삼양','경북','상주','054-535-1011'],['우성사료 대리점','우성','경북','상주','054-533-5779','선진 상주와 번호 중복'],['대한사료 경주대리점','대한','경북','경주 안강','054-762-2761'],['대한사료경주대리점','대한','경북','경주 건천','054-751-9920'],['천하제일사료경주대리점','천하제일','경북','경주 안강','054-763-6800'],['해표사료신라대리점','해표','경북','경주','054-775-6800'],['우성사료경주대리점','우성','경북','경주 서면','054-771-6555'],['천하제일사료대리점','천하제일','경북','경산 하양','053-853-8573'],
+['우성사료 김해대리점','우성','경남','김해','055-336-9828'],
+['제일사료제주대리점','제일(하림)','제주','제주','064-757-4444'],['동아사료제주대리점','동아','제주','제주','064-721-4546'],['대한사료제주대리점','대한','제주','제주','064-702-0149'],['제일사료남제주대리점','제일(하림)','제주','제주','064-721-6121']];
+const seedPros=()=>PROS.map((p,i)=>({id:'p'+i,name:p[0],brand:p[1],sido:p[2],area:p[3],phone:p[4],warn:p[5]||'',st:'미접촉'}));
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!Array.isArray(S.dealers))S=JSON.parse(JSON.stringify(seed));
+if(!Array.isArray(S.prospects))S.prospects=seedPros();
+let tab='home',q='',flt='전체',sheet=null,confirmDel=false,pq='',psido='전체';
+const PST=['미접촉','연락함','미팅','계약','보류'],PCL={'미접촉':'','연락함':'a','미팅':'b','계약':'g','보류':'r'};
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=n=>Math.round(n).toLocaleString('ko-KR');
+const won=n=>{const a=Math.abs(n);if(a>=1e8)return (n/1e8).toFixed(2).replace(/\.?0+$/,'')+'억원';if(a>=1e4)return num(n/1e4)+'만원';return num(n)+'원'};
+const days=s=>Math.round((new Date(s)-TODAY)/864e5);
+const use=d=>d.limit?d.recv/d.limit:0;
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
+const calc=(d,m=5)=>{const ton=d.monthly[m]||0;const t=S.policy.tiers.slice().sort((a,b)=>b.min-a.min).find(x=>ton>=x.min);const tier=t?t.bonus:0;const cash=d.overdue<=S.policy.cashDays?S.policy.cash:0;const base=d.unit*ton,bonus=(tier+cash)*ton;return{ton,tier,cash,base,bonus,hq:(d.type==='위탁'?base:0)+bonus,income:base+bonus}};
+const alerts=d=>{const a=[];const u=use(d),dl=days(d.end);
+ if(d.overdue>60)a.push(['r','연체 '+d.overdue+'일']);if(u>=.8)a.push([u>=.95?'r':'a','여신 '+Math.round(u*100)+'%']);
+ if(!d.delivered)a.push(['r','계약서 미교부']);if(dl<=60)a.push(['a','계약 만료 D-'+dl]);
+ if(d.monthly[5]<d.monthly[2]*.9)a.push(['a','물량 감소']);return a};
+const level=d=>{const a=alerts(d);return a.some(x=>x[0]==='r')?'r':a.length?'a':''};
+const sum=(f,m=5)=>S.dealers.reduce((s,d)=>s+f(calc(d,m),d),0);
+const pct=(a,b)=>b?((a-b)/b*100):0;
+const chg=(a,b)=>{const p=pct(a,b);return `<span class="${p>=0?'up':'down'}">${p>=0?'▲':'▼'} ${Math.abs(p).toFixed(1)}%</span>`};
+const dRow=(d,right)=>{const lv=level(d);return `<button class="row" data-open="${d.id}"><span class="av ${lv}">${esc(d.name.slice(0,1))}</span><span class="grow"><b>${esc(d.name)}</b><small>${esc(d.region)} · ${esc(d.type)} · ${esc(d.sp)}</small></span><span class="rt">${right}</span></button>`};
+
+function home(){
+ const hq=sum(c=>c.hq),hqP=sum(c=>c.hq,4),inc=sum(c=>c.income),ton=sum(c=>c.ton),tonP=sum(c=>c.ton,4);
+ const tons=MONTHS.map((_,m)=>sum(c=>c.ton,m)),mx=Math.max(...tons);
+ const warn=S.dealers.filter(d=>alerts(d).length).sort((a,b)=>(level(b)==='r')-(level(a)==='r'));
+ const top=S.dealers.slice().sort((a,b)=>calc(b).ton-calc(a).ton).slice(0,5);
+ return `<div class="top"><div><b>대리점 파트너</b><br><small>서부사료 마케팅팀 · 2026년 10월 마감 기준</small></div><button class="btn g" data-act="add" aria-label="대리점 추가">+ 추가</button></div>
+ <section class="card"><div class="lbl">10월 본사 정산 예정액</div><div class="big">${won(hq)}</div><div class="lbl">전월 대비 ${chg(hq,hqP)}</div>
+ <div class="grid3"><div><small>대리점 총수익</small><b>${won(inc)}</b></div><div><small>판매 물량</small><b>${num(ton)}톤</b></div><div><small>거래 대리점</small><b>${S.dealers.length}곳</b></div></div>
+ <div class="lbl">월별 판매 물량 · 10월 ${chg(ton,tonP)}</div>
+ <div class="bars">${tons.map((t,i)=>`<div><span>${num(t)}</span><i style="height:${mx?t/mx*100:0}%"></i><span>${MONTHS[i]}</span></div>`).join('')}</div></section>
+ <section class="card"><h2 class="h">확인이 필요한 대리점 <span class="pill r">${warn.length}</span></h2>
+ ${warn.length?warn.map(d=>dRow(d,alerts(d).slice(0,2).map(a=>`<span class="pill ${a[0]}">${esc(a[1])}</span>`).join('<br>'))).join(''):'<div class="empty">모두 정상이에요</div>'}</section>
+ <section class="card"><h2 class="h">대리점 발굴</h2><div class="kv"><span>발굴 후보</span><b>${S.prospects.length}곳</b></div><div class="kv"><span>접촉 진행 (연락·미팅)</span><b>${S.prospects.filter(p=>p.st==='연락함'||p.st==='미팅').length}곳</b></div><div class="kv"><span>계약 전환</span><b>${S.prospects.filter(p=>p.st==='계약').length}곳</b></div><button class="btn g w" style="margin-top:8px" data-tab="pros">발굴 리스트 보기</button></section>
+ <section class="card"><h2 class="h">물량 상위 대리점</h2>${top.map(d=>{const c=calc(d);return dRow(d,`<b>${num(c.ton)}톤</b><small>${won(c.income)}</small>`)}).join('')}</section>
+ <p class="note">예시 데이터예요. 입력한 내용은 이 브라우저에만 저장돼요.</p>`}
+
+function list(){
+ return `<div class="top"><b>대리점</b><button class="btn" data-act="add">+ 대리점 추가</button></div>
+ <input class="inp" id="q" placeholder="상호, 대표자, 지역 검색" value="${esc(q)}" autocomplete="off">
+ <div class="chips" style="margin-top:12px">${['전체','위탁','재판매','주의'].map(f=>`<button class="chip ${flt===f?'on':''}" data-flt="${f}">${f}</button>`).join('')}</div>
+ <section class="card" id="list">${listRows()}</section>
+ <p class="note">위탁형: 본사가 톤당 수수료 지급 · 재판매형: 대리점이 공급가와 농가 판매가 차액(마진)을 가져가고 본사는 장려금만 지급</p>`}
+function listRows(){
+ const k=q.trim();const r=S.dealers.filter(d=>(!k||[d.name,d.owner,d.region,d.sp].some(v=>v.includes(k)))&&(flt==='전체'||(flt==='주의'?alerts(d).length:d.type===flt)));
+ return r.length?r.map(d=>{const c=calc(d);return dRow(d,`<b>${won(c.income)}</b><small>${num(c.ton)}톤 · 톤당 ${num(d.unit)}원</small>`)}).join(''):'<div class="empty">조건에 맞는 대리점이 없어요</div>'}
+
+function pros(){
+ const P=S.prospects,sid=['전체',...new Set(P.map(p=>p.sido))],c=s=>P.filter(p=>s.includes(p.st)).length;
+ return `<div class="top"><div><b>대리점 발굴</b><br><small>구글 지도 검색 ${P.length}곳 · 2026년 11월 26일 수집</small></div></div>
+ <section class="card"><div class="grid3" style="margin:0"><div><small>미접촉</small><b>${c(['미접촉'])}곳</b></div><div><small>진행 중</small><b>${c(['연락함','미팅'])}곳</b></div><div><small>계약 전환</small><b>${c(['계약'])}곳</b></div></div></section>
+ <input class="inp" id="pq" placeholder="상호, 지역, 사료회사 검색" value="${esc(pq)}" autocomplete="off">
+ <div class="chips" style="margin-top:12px">${sid.map(s=>`<button class="chip ${psido===s?'on':''}" data-psido="${esc(s)}">${esc(s)}${s==='전체'?'':' '+P.filter(p=>p.sido===s).length}</button>`).join('')}</div>
+ <section class="card" id="plist">${prosRows()}</section>
+ <p class="note">상태를 누르면 미접촉 → 연락함 → 미팅 → 계약 → 보류 순으로 바뀌어요. '전환'을 누르면 우리 대리점 목록에 추가돼요. 구글 지도에는 취급 축종이 나오지 않아 양계·양돈 취급 여부는 통화로 확인하세요.</p>`}
+function prosRows(){
+ const k=pq.trim();const r=S.prospects.filter(p=>(psido==='전체'||p.sido===psido)&&(!k||[p.name,p.brand,p.sido,p.area].some(v=>v.includes(k))));
+ return r.length?r.map(p=>`<div class="row" style="cursor:default"><span class="av ${p.warn?'a':''}">${esc(p.brand.slice(0,1))}</span><span class="grow"><b>${esc(p.name)}</b><small>${esc(p.sido)} ${esc(p.area)} · ${esc(p.brand)}</small><br><small>${p.phone?`<a href="tel:${esc(p.phone)}" style="color:var(--blue);font-weight:700;text-decoration:none">${esc(p.phone)}</a>`:'전화번호 없음'}${p.warn?` · <span style="color:var(--amber)">${esc(p.warn)}</span>`:''}</small></span>
+ <span class="rt"><button class="pill ${PCL[p.st]||''}" data-pst="${p.id}" style="cursor:pointer;min-height:32px">${esc(p.st)} ›</button><br>${p.st==='계약'?'<small>전환됨</small>':`<button class="pill b" data-conv="${p.id}" style="cursor:pointer;min-height:32px;margin-top:6px">전환</button>`}</span></div>`).join(''):'<div class="empty">조건에 맞는 후보가 없어요</div>'}
+
+function settle(){
+ const st=id=>S.status[id]||'대기';const done=S.dealers.filter(d=>st(d.id)==='지급완료').length;
+ return `<div class="top"><div><b>10월 정산</b><br><small>지급 완료 ${done}/${S.dealers.length}곳</small></div><button class="btn g" data-act="csv">복사</button></div>
+ <section class="card"><div class="lbl">본사 지급 총액</div><div class="big">${won(sum(c=>c.hq))}</div>
+ <div class="kv"><span>위탁 수수료</span><b>${won(sum((c,d)=>d.type==='위탁'?c.base:0))}</b></div>
+ <div class="kv"><span>물량 장려금</span><b>${won(sum(c=>c.tier*c.ton))}</b></div>
+ <div class="kv"><span>현금결제 장려금</span><b>${won(sum(c=>c.cash*c.ton))}</b></div>
+ <button class="btn w" style="margin-top:10px" data-act="confirmAll">대기 건 모두 확정</button></section>
+ <section class="card">${S.dealers.map(d=>{const c=calc(d),s=st(d.id),cl=s==='지급완료'?'g':s==='확정'?'b':'';
+  return `<div style="border-bottom:1px solid var(--line);padding:6px 0 12px">${dRow(d,`<b>${won(c.hq)}</b><small>${num(c.ton)}톤</small>`)}
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-left:56px"><small style="color:var(--sub);font-size:13px">${d.type==='위탁'?'수수료 '+won(c.base)+' + ':''}물량 ${num(c.tier)}원/톤 + 현금 ${num(c.cash)}원/톤</small>
+  <button class="pill ${cl}" data-st="${d.id}" style="cursor:pointer;min-height:32px">${s} ›</button></div></div>`}).join('')}</section>
+ <p class="note">상태를 누르면 대기 → 확정 → 지급완료 순으로 바뀌어요. 현금결제 장려금은 연체 ${S.policy.cashDays}일 이내 대리점에만 붙어요.</p>`}
+
+function policy(){
+ const p=S.policy,n=S.dealers.length,dv=S.dealers.filter(d=>d.delivered).length;
+ return `<div class="top"><b>장려금 정책</b></div>
+ <section class="card"><h2 class="h">물량 구간 장려금</h2><div class="form">
+ ${p.tiers.map((t,i)=>`<div class="two"><label>월 물량 (톤 이상)<input class="inp" type="number" inputmode="numeric" data-tier="${i}" data-k="min" value="${t.min}"></label><label>장려금 (원/톤)<input class="inp" type="number" inputmode="numeric" data-tier="${i}" data-k="bonus" value="${t.bonus}"></label></div>`).join('')}
+ <div class="two"><label>현금결제 장려금 (원/톤)<input class="inp" type="number" id="pc" value="${p.cash}"></label><label>현금 인정 기준 (연체 일수 이하)<input class="inp" type="number" id="pd" value="${p.cashDays}"></label></div>
+ <button class="btn w" data-act="savePolicy">정책 저장하고 정산 다시 계산</button></div></section>
+ <section class="card"><h2 class="h">대리점법 준수 점검</h2>
+ <div class="kv"><span>계약서 서면 교부</span><b class="${dv<n?'up':''}">${dv}/${n}곳</b></div><div class="meter"><i style="width:${n?dv/n*100:0}%"></i></div>
+ <ul class="law" style="margin-top:14px"><li>계약 갱신·변경 때마다 계약서를 서면으로 교부하고 판매장려금 지급 조건을 계약서에 적어 두세요.</li>
+ <li>농가 대금 연체이자를 대리점 수수료에서 차감하지 마세요. 2023년 제일사료가 이 행위로 공정위 과징금을 받았어요.</li>
+ <li>장려금 기준 변경은 시행 전에 대리점에 미리 알리고 동의 기록을 남겨 두세요.</li></ul></section>`}
+
+function detail(d){
+ const c=calc(d),u=use(d),mx=Math.max(...d.monthly,1),a=alerts(d),fw=d.farms.reduce((s,f)=>s+f.w,0)||1;
+ return `<div class="grab"></div>
+ <div style="display:flex;gap:14px;align-items:center;margin:4px 4px 10px"><span class="av ${level(d)}">${esc(d.name.slice(0,1))}</span><div class="grow"><b style="font-size:20px">${esc(d.name)}</b><small>${esc(d.owner)} 대표 · ${esc(d.region)} · ${esc(d.type)}형</small></div><button class="btn g" data-act="close" aria-label="닫기">닫기</button></div>
+ <div style="display:flex;gap:6px;flex-wrap:wrap;margin:0 4px 12px">${a.map(x=>`<span class="pill ${x[0]}">${esc(x[1])}</span>`).join('')||'<span class="pill g">정상</span>'}</div>
+ <section class="card"><div class="lbl">10월 대리점 수익</div><div class="mid" style="font-size:30px">${won(c.income)}</div>
+ <div class="kv"><span>${d.type==='위탁'?'위탁 수수료':'판매 마진'} (${num(d.unit)}원 × ${num(c.ton)}톤)</span><b>${won(c.base)}</b></div>
+ <div class="kv"><span>물량 장려금 (${num(c.tier)}원/톤)</span><b>${won(c.tier*c.ton)}</b></div>
+ <div class="kv"><span>현금결제 장려금 (${num(c.cash)}원/톤)</span><b>${won(c.cash*c.ton)}</b></div>
+ <div class="kv t"><span>본사 지급액</span><b>${won(c.hq)}</b></div>
+ <div class="bars" style="height:110px">${d.monthly.map((t,i)=>`<div><span>${num(t)}</span><i style="height:${t/mx*100}%"></i><span>${MONTHS[i]}</span></div>`).join('')}</div></section>
+ <section class="card"><h2 class="h">여신 · 미수금</h2><div class="kv"><span>미수금 / 한도</span><b>${num(d.recv)} / ${num(d.limit)}백만원</b></div>
+ <div class="meter"><i style="width:${Math.min(u,1)*100}%;background:${u>=.95?'var(--red)':u>=.8?'var(--amber)':'var(--blue)'}"></i></div>
+ <div class="kv"><span>최장 연체</span><b class="${d.overdue>60?'up':''}">${d.overdue}일</b></div></section>
+ <section class="card"><h2 class="h">관리 농장 ${d.farms.length}곳</h2>${d.farms.map(f=>`<div class="kv"><span>${esc(f.n)} · ${esc(f.s)} · ${esc(f.h)}</span><b>${num(c.ton*f.w/fw)}톤</b></div>`).join('')||'<div class="empty">등록된 농장이 없어요</div>'}
+ <div class="two" style="margin-top:10px"><input class="inp" id="fn" placeholder="농장명"><input class="inp" id="fh" placeholder="규모 (예: 8만수)"></div><button class="btn g w" style="margin-top:8px" data-act="addFarm">농장 추가</button></section>
+ <section class="card"><h2 class="h">계약</h2><div class="kv"><span>만료일</span><b>${esc(d.end)} (D-${days(d.end)})</b></div>
+ <div class="kv"><span>계약서 서면 교부</span><b class="${d.delivered?'':'up'}">${d.delivered?'완료':'미교부'}</b></div>
+ ${d.delivered?'':'<button class="btn w" data-act="deliver">교부 완료로 기록</button>'}</section>
+ <section class="card"><h2 class="h">숫자 수정</h2><div class="form"><div class="two">
+ <label>10월 물량 (톤)<input class="inp" type="number" id="e_ton" value="${d.monthly[5]}"></label><label>${d.type==='위탁'?'수수료':'마진'} (원/톤)<input class="inp" type="number" id="e_unit" value="${d.unit}"></label>
+ <label>미수금 (백만원)<input class="inp" type="number" id="e_recv" value="${d.recv}"></label><label>최장 연체 (일)<input class="inp" type="number" id="e_od" value="${d.overdue}"></label></div>
+ <button class="btn w" data-act="saveEdit">저장</button></div></section>
+ <section class="card"><h2 class="h">방문 · 상담 메모</h2>${d.logs.map(l=>`<div class="kv" style="display:block"><span style="font-size:13px">${esc(l.d)}</span><div>${esc(l.t)}</div></div>`).join('')||'<div class="note">아직 메모가 없어요</div>'}
+ <input class="inp" id="memo" placeholder="오늘 상담 내용 남기기"><button class="btn g w" style="margin-top:8px" data-act="addMemo">메모 추가</button></section>
+ ${confirmDel?`<div class="card"><b>${esc(d.name)}을(를) 삭제할까요?</b><p class="note">정산 기록도 함께 사라져요.</p><div class="two"><button class="btn g" data-act="noDel">취소</button><button class="btn r" data-act="yesDel">삭제</button></div></div>`:'<button class="btn r w" data-act="del">대리점 삭제</button>'}`}
+
+function addForm(){
+ return `<div class="grab"></div><div style="display:flex;justify-content:space-between;align-items:center;margin:0 4px 14px"><b style="font-size:20px">대리점 추가</b><button class="btn g" data-act="close">닫기</button></div>
+ <section class="card"><div class="form"><label>상호<input class="inp" id="a_name" placeholder="예: 서부축산상사"></label>
+ <div class="two"><label>대표자<input class="inp" id="a_owner"></label><label>지역<input class="inp" id="a_region" placeholder="예: 충남 당진"></label></div>
+ <div class="two"><label>거래 유형<select class="inp" id="a_type"><option>위탁</option><option>재판매</option></select></label><label>축종<input class="inp" id="a_sp" placeholder="산란·육계·양돈"></label></div>
+ <div class="two"><label>수수료·마진 (원/톤)<input class="inp" type="number" id="a_unit" value="12000"></label><label>10월 물량 (톤)<input class="inp" type="number" id="a_ton" value="0"></label></div>
+ <div class="two"><label>여신 한도 (백만원)<input class="inp" type="number" id="a_limit" value="300"></label><label>계약 만료일<input class="inp" type="date" id="a_end" value="2027-12-31"></label></div>
+ <label style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input type="checkbox" id="a_dv" style="width:22px;height:22px"> 계약서 서면 교부 완료</label>
+ <button class="btn w" data-act="create">추가하기</button></div></section>`}
+
+const icons={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',list:'<path d="M4 6h16M4 12h16M4 18h10"/>',pros:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',settle:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/>',policy:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'};
+const names={home:'홈',list:'대리점',pros:'발굴',settle:'정산',policy:'정책'};
+function render(){
+ $('app').innerHTML={home,list,pros,settle,policy}[tab]();
+ $('nav').innerHTML=Object.keys(names).map(k=>`<button class="${tab===k?'on':''}" data-tab="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icons[k]}</svg>${names[k]}</button>`).join('');
+ const sh=$('sheet');if(!sheet){sh.innerHTML='';return}
+ const d=sheet==='add'?null:S.dealers.find(x=>x.id===sheet);if(sheet!=='add'&&!d){sheet=null;sh.innerHTML='';return}
+ const top=sh.querySelector('.sheet')?.scrollTop||0;
+ sh.innerHTML=`<div class="ov" data-act="ovclose"><div class="sheet" role="dialog" aria-modal="true">${d?detail(d):addForm()}</div></div>`;
+ sh.querySelector('.sheet').scrollTop=top;}
+const val=id=>$(id)?.value??'',nv=id=>Math.max(0,Number(val(id))||0);
+const cur=()=>S.dealers.find(x=>x.id===sheet);
+const acts={
+ add(){sheet='add';render()},close(){sheet=null;confirmDel=false;render()},
+ create(){const name=val('a_name').trim();if(!name){toast('상호를 입력해 주세요');return}
+  const t=nv('a_ton');S.dealers.push({id:Date.now(),name,owner:val('a_owner').trim()||'-',region:val('a_region').trim()||'-',type:val('a_type'),sp:val('a_sp').trim()||'-',unit:nv('a_unit'),limit:nv('a_limit'),recv:0,overdue:0,end:val('a_end')||'2027-12-31',delivered:$('a_dv').checked,monthly:[0,0,0,0,0,t],farms:[],logs:[]});
+  save();sheet=null;tab='list';render();toast(name+' 추가했어요')},
+ saveEdit(){const d=cur();d.monthly[5]=nv('e_ton');d.unit=nv('e_unit');d.recv=nv('e_recv');d.overdue=nv('e_od');save();render();toast('저장했어요')},
+ deliver(){cur().delivered=true;save();render();toast('계약서 교부를 기록했어요')},
+ addFarm(){const n=val('fn').trim();if(!n)return toast('농장명을 입력해 주세요');const d=cur();d.farms.push(F(n,d.sp,d.farms.length?Math.round(d.farms.reduce((s,f)=>s+f.w,0)/d.farms.length):100,val('fh').trim()||'-'));save();render()},
+ addMemo(){const t=val('memo').trim();if(!t)return;cur().logs.unshift({d:'2026-11-26',t});save();render()},
+ del(){confirmDel=true;render()},noDel(){confirmDel=false;render()},
+ yesDel(){const d=cur();S.dealers=S.dealers.filter(x=>x!==d);delete S.status[d.id];confirmDel=false;sheet=null;save();render();toast('삭제했어요')},
+ confirmAll(){S.dealers.forEach(d=>{if(!S.status[d.id]||S.status[d.id]==='대기')S.status[d.id]='확정'});save();render();toast('대기 건을 확정했어요')},
+ savePolicy(){document.querySelectorAll('[data-tier]').forEach(i=>{S.policy.tiers[i.dataset.tier][i.dataset.k]=Math.max(0,Number(i.value)||0)});S.policy.cash=nv('pc');S.policy.cashDays=nv('pd');save();render();toast('정책을 저장했어요')},
+ csv(){const rows=[['대리점','유형','물량(톤)','수수료·마진(원)','물량장려(원)','현금장려(원)','본사지급(원)','상태']].concat(S.dealers.map(d=>{const c=calc(d);return[d.name,d.type,c.ton,c.base,c.tier*c.ton,c.cash*c.ton,c.hq,S.status[d.id]||'대기']}));
+  const t=rows.map(r=>r.join('\t')).join('\n');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('엑셀에 붙여넣을 수 있게 복사했어요'),()=>toast('복사가 막혀 있어요'))}
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act],[data-open],[data-tab],[data-flt],[data-st],[data-psido],[data-pst],[data-conv]');if(!t)return;
+ if(t.dataset.psido){psido=t.dataset.psido;render();return}
+ if(t.dataset.pst){const p=S.prospects.find(x=>x.id===t.dataset.pst);p.st=PST[(PST.indexOf(p.st)+1)%PST.length];save();render();return}
+ if(t.dataset.conv){const p=S.prospects.find(x=>x.id===t.dataset.conv),id=Date.now();
+  S.dealers.push({id,name:p.name,owner:'-',region:p.sido+' '+p.area,type:'재판매',sp:'확인 필요',unit:0,limit:0,recv:0,overdue:0,end:'2027-12-31',delivered:false,monthly:[0,0,0,0,0,0],farms:[],logs:[{d:'2026-11-26',t:'발굴 리스트에서 전환 · 기존 거래 사료사: '+p.brand+(p.phone?' · '+p.phone:'')}]});
+  p.st='계약';save();sheet=id;render();toast(p.name+' 대리점으로 전환했어요');return}
+ if(t.dataset.act==='ovclose'){if(e.target===t)acts.close();return}
+ if(t.dataset.open){sheet=+t.dataset.open;confirmDel=false;render();return}
+ if(t.dataset.tab){tab=t.dataset.tab;render();scrollTo(0,0);return}
+ if(t.dataset.flt){flt=t.dataset.flt;render();return}
+ if(t.dataset.st){const o=['대기','확정','지급완료'],id=t.dataset.st;S.status[id]=o[(o.indexOf(S.status[id]||'대기')+1)%3];save();render();return}
+ acts[t.dataset.act]?.()});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;$('list').innerHTML=listRows()}if(e.target.id==='pq'){pq=e.target.value;$('plist').innerHTML=prosRows()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet)acts.close()});
+render();
+}
+</script></body></html>

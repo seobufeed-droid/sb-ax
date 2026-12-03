@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서부사료(주) · 국제 곡물가 리포트</title>
+<style>
+:root{--paper:#F3F1E8;--card:#FBFAF4;--line:#DAD6C6;--ink:#1F2A22;--soft:#4B5A50;--mute:#7C877E;--pine:#254A37;--pine2:#3E6B52;--rust:#AE4429;--gold:#B9852B;--grey:#8E9486;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo',sans-serif;line-height:1.55;-webkit-text-size-adjust:100%}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 40px}
+header{padding:22px 0 14px;border-bottom:1.5px solid var(--ink);margin-bottom:16px}
+.kick{font-size:12px;letter-spacing:.06em;color:var(--pine2);font-weight:700}
+h1{font-size:24px;margin:4px 0 2px;letter-spacing:-.02em}
+.date{font-size:13px;color:var(--mute)}
+h2{font-size:17px;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:4px;height:16px;background:var(--gold);border-radius:2px}
+.sub{font-size:12.5px;color:var(--mute);margin:-4px 0 10px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.k{background:var(--card);border:.5px solid var(--line);border-top:3px solid var(--c);border-radius:12px;padding:11px 12px 12px}
+.k .n{font-size:12.5px;font-weight:700;color:var(--soft);margin:0}
+.k .v{font-size:25px;font-weight:800;margin:2px 0 0;letter-spacing:-.02em;color:var(--c)}
+.k .v small{font-size:12px;font-weight:600;color:var(--mute);margin-left:2px}
+.k .d{display:flex;justify-content:space-between;font-size:12px;margin:6px 0 0;color:var(--soft)}
+.k .d b{font-weight:700}
+.up{color:var(--rust)}.dn{color:var(--pine2)}
+.k .w{font-size:11.5px;color:var(--mute);margin:6px 0 0;padding-top:6px;border-top:1px dashed var(--line)}
+.box{background:var(--card);border:.5px solid var(--line);border-radius:12px;padding:12px 12px 10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tabs button{font:600 12.5px inherit;border:.5px solid var(--line);background:#fff;color:var(--soft);padding:5px 12px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--pine);color:#fff;border-color:var(--pine)}
+.leg{display:flex;gap:14px;font-size:12.5px;margin:2px 0 6px;flex-wrap:wrap}
+.leg span{display:flex;align-items:center;gap:5px;cursor:pointer}
+.leg i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.leg span.off{opacity:.35}
+#chart{width:100%;height:auto;display:block;touch-action:pan-y}
+.tip{min-height:20px;font-size:12.5px;color:var(--soft);margin:4px 0 0;text-align:center}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--mute);font-weight:700;background:rgba(62,107,82,.09);padding:7px 4px;text-align:right}
+td{font-size:13.5px;padding:8px 4px;text-align:right;border-bottom:.5px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:8px;font-weight:700}
+tr.cur td{background:rgba(185,133,43,.1);font-weight:700}
+.pt{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pt li{background:var(--card);border:.5px solid var(--line);border-left:3px solid var(--pine2);border-radius:10px;padding:10px 12px}
+.pt li.r{border-left-color:var(--rust)}.pt li.g{border-left-color:var(--gold)}
+.pt b.t{display:block;font-size:14px;margin-bottom:2px}
+.pt p{margin:0;font-size:13px;color:var(--soft)}
+.pt b.n{color:var(--rust)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fc{background:var(--card);border:.5px solid var(--line);border-radius:12px;padding:12px}
+.fc .n{font-size:12.5px;font-weight:700;color:var(--soft);margin:0 0 4px}
+.fc .row{display:flex;justify-content:space-between;font-size:13.5px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.fc .row:last-child{border:none}
+.fc .row b{font-weight:800}
+.note{font-size:12px;color:var(--mute);margin:8px 2px 0}
+.src{font-size:12px;color:var(--mute);margin-top:22px;padding-top:12px;border-top:.5px solid var(--line)}
+.src a{color:var(--pine2)}
+@media (max-width:560px){h1{font-size:21px}.kpis{grid-template-columns:1fr}.k{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}.k .n,.k .v{grid-column:1}.k .d,.k .w{grid-column:2}.k .d{grid-row:1/3;flex-direction:column;gap:2px;text-align:right;margin:0}.k .w{display:none}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kick">서부사료 마케팅팀 · International Grain Report</div>
+  <h1>국제 곡물가 리포트</h1>
+  <div class="date">2026년 12월 3일 · 사료 원료 3종(옥수수·대두박·밀) 월평균 · 세계은행 기준 2026년 10월 최신</div>
+</header>
+
+<h2>10월 월평균 한눈에</h2>
+<div class="kpis" id="kpis"></div>
+<p class="note">원화 환산은 환율 1,326.1원(12/1 기준)을 적용한 참고값이며, 수입 운임·관세 등은 포함하지 않았습니다.</p>
+
+<h2>월별 추이</h2>
+<p class="sub">달러/톤 · 2025년 1월 ~ 2026년 10월 · 점을 누르면 값이 표시됩니다</p>
+<div class="box">
+  <div class="tabs" id="tabs"><button data-n="22" class="on">전체</button><button data-n="12">1년</button><button data-n="6">6개월</button></div>
+  <div class="leg" id="leg"></div>
+  <svg id="chart" viewBox="0 0 360 230" role="img" aria-label="옥수수 대두박 밀 국제가 월평균 추이"></svg>
+  <div class="tip" id="tip">&nbsp;</div>
+</div>
+
+<h2>최근 6개월 표</h2>
+<div class="box" style="padding:6px 6px 4px"><table id="tbl"></table></div>
+
+<h2>전망 (세계은행 · USDA)</h2>
+<div class="grid2">
+  <div class="fc"><p class="n">세계은행 10/28 상품시장전망</p>
+    <div class="row"><span>곡물가 지수 2026</span><b class="up">+14.1%</b></div>
+    <div class="row"><span>곡물가 지수 2027</span><b class="up">+9.3%</b></div>
+    <div class="row"><span>대두박 2026 → 2027</span><b>430 → 471$</b></div>
+    <div class="row"><span>밀 2026 → 2027</span><b>311 → 353$</b></div>
+  </div>
+  <div class="fc"><p class="n">USDA WASDE 11/10 (2026/27)</p>
+    <div class="row"><span>미국 대두 평균가</span><b>12.10$/부셸</b></div>
+    <div class="row"><span>대두박 가격 전망</span><b>340$/쇼트톤</b></div>
+    <div class="row"><span>세계 밀 기말재고</span><b>199.8백만 톤</b></div>
+  </div>
+</div>
+<p class="note">세계은행은 연평균 전망이고, 월평균 실적과는 기준이 다릅니다. USDA 수치는 미국 시장 기준입니다.</p>
+
+<h2>사료 원가 시사점</h2>
+<ul class="pt">
+  <li class="r"><b class="t">대두박이 가장 부담</b><p>453달러로 <b class="n">전년比 +27.2%</b>, 3개월 연속 상승했습니다. 단백질 원료라 배합비 영향이 큽니다.</p></li>
+  <li class="g"><b class="t">옥수수·밀은 10월에 한 숨 돌림</b><p>옥수수 226.5달러(전월比 -5.5%), 밀 317달러(-8.6%)로 내렸지만, 전년 동월比로는 각각 +14.3%, +37.3% 높은 수준입니다.</p></li>
+  <li><b class="t">환율이 원가를 한 번 더 좌우</b><p>달러 환산 가격이 같아도 원화로는 환율에 따라 달라집니다. 환율 1,326.1원 기준 대두박은 톤당 약 60만 원입니다.</p></li>
+  <li class="r"><b class="t">사료가격 반영에는 시차</b><p>원료 가격 변화는 재고·선물 계약 때문에 사료가격에 시차를 두고 반영됩니다.</p></li>
+</ul>
+
+<div class="src">
+  출처: 세계은행 Commodity Price Data(Pink Sheet) 월평균 · 세계은행 Commodity Markets Outlook(2026.10.28) · USDA WASDE(2026.11.10) · 환율 1,326.1원(12/1).<br>
+  11월 월평균은 아직 반영되지 않았습니다. 시사점은 서부사료 마케팅팀의 해석이며 투자 권유가 아닙니다.
+</div>
+</div>
+
+<script>
+var L=["'25.01","'25.02","'25.03","'25.04","'25.05","'25.06","'25.07","'25.08","'25.09","'25.10","'25.11","'25.12","'26.01","'26.02","'26.03","'26.04","'26.05","'26.06","'26.07","'26.08","'26.09","'26.10"];
+var S=[
+ {k:'옥수수',c:'#B9852B',d:[214.4,220.9,207.4,215,203.9,196.1,192,185.5,197.4,198.1,202,205.7,204.5,209.6,212.7,214,216.2,197.1,213.4,224,239.6,226.5]},
+ {k:'대두박',c:'#AE4429',d:[368,358,369,369,358,353,335,354,358,356,411,399,386,391,404,416,422,419,410,406,447,453]},
+ {k:'밀',c:'#8E9486',d:[254.1,264.6,255.4,249.6,237,240.1,235,231.1,233.8,230.8,245.9,242.8,249.9,257.6,276,282,303,286,310,330,347,317]}];
+var FX=1326.1,N=L.length;
+function f1(x){return (Math.round(x*10)/10).toLocaleString('ko-KR',{minimumFractionDigits:0,maximumFractionDigits:1});}
+function pc(a,b){return (a/b-1)*100;}
+function pcs(v){var s=v>0?'+':v<0?'-':'';return s+Math.abs(v).toFixed(1)+'%';}
+// KPI
+document.getElementById('kpis').innerHTML=S.map(function(s){var v=s.d[N-1],m=pc(v,s.d[N-2]),y=pc(v,s.d[N-13]);
+ return '<div class="k" style="--c:'+s.c+'"><p class="n">'+s.k+'</p><p class="v">'+f1(v)+'<small>$/t</small></p><div class="d"><span>전월比 <b class="'+(m>0?'up':'dn')+'">'+pcs(m)+'</b></span><span>전년比 <b class="'+(y>0?'up':'dn')+'">'+pcs(y)+'</b></span></div><p class="w">원화 환산 약 '+Math.round(v*FX/1000).toLocaleString()+'원/kg</p></div>';}).join('');
+// table
+var h='<thead><tr><th>월</th><th>옥수수</th><th>대두박</th><th>밀</th></tr></thead><tbody>';
+for(var i=N-1;i>=N-6;i--){h+='<tr'+(i===N-1?' class="cur"':'')+'><td>'+L[i]+'</td>'+S.map(function(s){return '<td>'+f1(s.d[i])+'</td>';}).join('')+'</tr>';}
+document.getElementById('tbl').innerHTML=h+'</tbody>';
+// chart
+var on=[1,1,1],range=22,svg=document.getElementById('chart'),tip=document.getElementById('tip');
+document.getElementById('leg').innerHTML=S.map(function(s,i){return '<span data-i="'+i+'"><i style="background:'+s.c+'"></i>'+s.k+'</span>';}).join('');
+function draw(){
+ var W=360,H=230,pl=34,pr=10,pt=12,pb=26,a=N-range,vals=[];
+ S.forEach(function(s,i){if(on[i])vals=vals.concat(s.d.slice(a));});
+ if(!vals.length){svg.innerHTML='';return;}
+ var mn=Math.floor(Math.min.apply(null,vals)/50)*50,mx=Math.ceil(Math.max.apply(null,vals)/50)*50;if(mx===mn)mx+=50;
+ var X=function(j){return pl+(W-pl-pr)*j/(range-1);},Y=function(v){return pt+(H-pt-pb)*(1-(v-mn)/(mx-mn));};
+ var o='';
+ for(var g=mn;g<=mx;g+=50){o+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(g)+'" y2="'+Y(g)+'" stroke="#DAD6C6" stroke-width=".6"/><text x="'+(pl-5)+'" y="'+(Y(g)+3)+'" font-size="9" fill="#7C877E" text-anchor="end">'+g+'</text>';}
+ var step=range>12?3:range>6?2:1;
+ for(var j=0;j<range;j+=1){if((range-1-j)%step===0)o+='<text x="'+X(j)+'" y="'+(H-8)+'" font-size="9" fill="#7C877E" text-anchor="middle">'+L[a+j].replace("'",'')+'</text>';}
+ S.forEach(function(s,i){if(!on[i])return;var p=s.d.slice(a).map(function(v,j){return (j?'L':'M')+X(j).toFixed(1)+' '+Y(v).toFixed(1);}).join(' ');
+  o+='<path d="'+p+'" fill="none" stroke="'+s.c+'" stroke-width="2.2" stroke-linejoin="round"/>';
+  s.d.slice(a).forEach(function(v,j){o+='<circle cx="'+X(j).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="'+(j===range-1?4:2)+'" fill="'+s.c+'"/>';});
+  var lv=s.d[N-1];o+='<text x="'+(X(range-1)-2)+'" y="'+(Y(lv)-8)+'" font-size="10" font-weight="700" fill="'+s.c+'" text-anchor="end">'+f1(lv)+'</text>';});
+ o+='<line id="cur" x1="0" x2="0" y1="'+pt+'" y2="'+(H-pb)+'" stroke="#1F2A22" stroke-width=".8" stroke-dasharray="3 3" visibility="hidden"/>';
+ svg.innerHTML=o;svg._m={pl:pl,pr:pr,W:W,a:a};
+}
+function pick(e){var r=svg.getBoundingClientRect(),m=svg._m,x=(e.clientX-r.left)/r.width*m.W;
+ var j=Math.round((x-m.pl)/(m.W-m.pl-m.pr)*(range-1));j=Math.max(0,Math.min(range-1,j));
+ var cx=m.pl+(m.W-m.pl-m.pr)*j/(range-1),c=svg.querySelector('#cur');c.setAttribute('x1',cx);c.setAttribute('x2',cx);c.setAttribute('visibility','visible');
+ tip.innerHTML='<b>'+L[m.a+j]+'</b> · '+S.map(function(s,i){return on[i]?s.k+' '+f1(s.d[m.a+j]):'';}).filter(Boolean).join(' · ');}
+svg.addEventListener('pointerdown',pick);svg.addEventListener('pointermove',function(e){if(e.pressure>0||e.pointerType==='mouse')pick(e);});
+document.getElementById('tabs').onclick=function(e){var b=e.target.closest('button');if(!b)return;range=+b.dataset.n;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});draw();tip.innerHTML='&nbsp;';};
+document.getElementById('leg').onclick=function(e){var s=e.target.closest('span');if(!s)return;var i=+s.dataset.i;on[i]=on[i]?0:1;s.classList.toggle('off',!on[i]);draw();};
+draw();
+</script>
+</body>
+</html>

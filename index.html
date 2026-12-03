@@ -572,7 +572,19 @@ a.chs:hover{border-color:var(--g)}
 .card[data-tdrop]{position:relative}.card.drop{outline:3px solid var(--g)!important;background:var(--gt)}
 .card.drop::after{content:"여기에 놓으면 파일이 업데이트됩니다";position:absolute;inset:auto 10px 10px;background:var(--g);color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700;text-align:center}
 .tfb{font-size:13px}
-.dlg.full{width:96vw;height:92vh;max-height:92vh}.tfapp{display:flex;flex-direction:column;height:100%}.tfapp h2 small{font-size:13px;color:var(--mut);font-weight:500}
+.tcov{margin:-16px -16px 2px;height:64px;border-radius:13px 13px 0 0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 14px;background:linear-gradient(180deg,#f4f6fb,#fff);border-bottom:1px solid var(--line)}
+.tcov img{height:30px;width:auto;max-width:72%;object-fit:contain;display:block}
+.tcov.ci-feedsol{background:linear-gradient(180deg,#eef6ff,#fff)}.tcov.ci-feedsol img{height:34px}
+.tpriv{font-size:11px;font-weight:700;color:#8a5a00;background:#fff4e0;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.hubapps{margin:4px 0 18px}.hubapps h2{font-size:15px;margin:0 0 8px;display:flex;align-items:center;gap:8px}.hubapps h2 img{height:20px;width:auto}
+.hubapps .row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:10px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.happ{scroll-snap-align:start;border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;font:inherit;color:inherit;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.happ:hover{box-shadow:0 6px 18px rgba(15,42,135,.10)}.happ:active{transform:scale(.98)}
+.happ:focus-visible{outline:2px solid var(--pri,#1f4fd8);outline-offset:2px}
+.happ .tcov{margin:0;border-radius:0;height:56px}.happ .tcov img{height:26px}.happ.ci-feedsol .tcov img{height:30px}
+.happ b{display:block;font-size:14px;padding:10px 12px 0}.happ small{display:block;font-size:12px;color:var(--mut);padding:2px 12px 12px;line-height:1.45}
+@media (prefers-reduced-motion:reduce){.happ{transition:none}.happ:active{transform:none}}
+.dlg.full{width:96vw;height:92vh;max-height:92vh}.dlg.full>form,.dlg.full #dlgF{height:100%;display:flex;flex-direction:column;min-height:0}.dlg.full .tfapp{flex:1;min-height:0}.dlg.full #tfFrame{flex:1;min-height:0}.tfapp a.btn{text-decoration:none}.tfapp{display:flex;flex-direction:column;height:100%}.tfapp h2 small{font-size:13px;color:var(--mut);font-weight:500}
 #tfFrame{flex:1;width:100%;min-height:60vh;border:1px solid var(--line);border-radius:10px;background:#fff}
 @media(max-width:760px){.tfr{grid-template-columns:auto minmax(0,1fr) auto}.tfr .btn+.btn{grid-column:3}}
 /* 가치관 기반 메뉴 · 배지 */
@@ -1208,6 +1220,7 @@ body.kb .tabbar{display:none}
   </details>
   <div class="hubbar"><div class="seg" role="group" aria-label="보기 방식"><button type="button" data-hm="org">부서별</button><button type="button" data-hm="list">전체 목록</button></div><input class="search" id="tq" placeholder="툴 이름·기능 검색" aria-label="툴 검색"></div>
   <div class="hedit" id="hubEdit"></div>
+  <section class="hubapps" aria-labelledby="hubAppsH"><h2 id="hubAppsH"><img src="brand/ci-seobu-sym.png" alt="">바로 여는 서부사료 툴</h2><div class="row" id="hubApps"></div></section>
   <div id="hubOrg">
    <div class="orgmap" id="orgMap"></div>
    <div class="tpanel" id="teamPanel"></div>
@@ -1467,7 +1480,7 @@ body.kb .tabbar{display:none}
 <footer style="background: #ffffff; color: #0e1630; padding: 56px 40px">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; gap: 48px; flex-wrap: wrap; align-items: flex-start">
 <div style="display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 900"><img src="icons/logo.png" alt="" style="width: 36px; height: 36px"><span class="wm lt" style="color: #0f2a87">서부<b>AX</b></span></div>
-<div style="flex: 1 1 420px; font-size: 15px; line-height: 1.8; color: #3a4560"><b style="color: #0e1630">서부사료(주) AX 전략본부</b><br>인천광역시 부평구 부평북로 325(갈산동) · Since 1969</div>
+<div style="flex: 1 1 420px; font-size: 15px; line-height: 1.8; color: #3a4560"><img src="brand/ci-seobu.png" alt="서부사료(주) SOLUTION FOR THE BEST" style="height: 44px; width: auto; display: block; margin-bottom: 10px"><b style="color: #0e1630">서부사료(주) AX 전략본부</b><br>인천광역시 부평구 부평북로 325(갈산동) · Since 1969</div>
 <div style="display: flex; gap: 28px; font-size: 15px"><a href="#" style="color: #0e1630">AX 원칙</a><a href="#" style="color: #0e1630">개인정보 처리 안내</a><a href="#" style="color: #0e1630">문의</a></div>
 </div>
 </footer>
@@ -1515,17 +1528,22 @@ const stages=['아이디어','PoC','시범','정착'];
 const sCol={'아이디어':'#b8c4dc','PoC':'#3b82f6','시범':'#6cb4ff','정착':'#12358f','중단':'#e5533d'};
 // [이름, 설명, 부서, 단계, 진척%, 월절감시간, 만든 곳, 주간 사용자, 현장제작]
 const tools0=[
-['Farm-Link 익월 매출예측','양계·양돈 농장 가축수로 익월 매출과 수급을 예측해 수급회의 자료를 만듭니다.',['영업','생산','마케팅'],'시범',75,40,'마케팅팀',18,0],
+['서부 Rolling Forecast','양계·양돈 농장 가축수와 급이 프로그램으로 익월 출고·매출을 예측하고 출고 현황·거래처 손익까지 봅니다. (구 Farm-Link)',['영업','생산','마케팅'],'시범',75,40,'마케팅팀',18,0],
 ['영업 인센티브 정산','양돈·양계 인센티브를 매출 back data로 자동 정산하고 공지문까지 만듭니다.',['영업','경영지원'],'정착',100,24,'마케팅팀',12,0],
 ['거래처 RISK 관리','거래처별 채권·물량 변화·생산성 신호로 위험 거래처를 먼저 알려 줍니다.',['영업','경영지원'],'PoC',50,0,'마케팅팀',0,0],
 ['손익×생산성 통합관리','거래처 손익과 SLPI 생산성 지표를 한 화면에서 계산합니다.',['마케팅','영업'],'정착',100,30,'마케팅팀',25,0],
 ['사료가격 대시보드','축종별 월 가중평균 판매단가 추이를 봅니다.',['마케팅','경영지원'],'정착',100,12,'마케팅팀',20,0],
 ['매출DB 주간 업데이트','금요일 매출 back data를 구글 시트·BigQuery로 자동 정리합니다.',['마케팅','영업'],'정착',100,16,'마케팅팀',9,0],
 ['서부 세일즈포스','영업사원별 목표·실적·방문 활동을 관리하는 앱입니다.',['영업'],'PoC',45,0,'마케팅팀',0,0],
-['방역 AX 통합패키지','고객 농장 방역 점검과 기록을 모바일로 처리합니다.',['영업','품질'],'시범',70,10,'마케팅팀',14,0],
+['방역 AX 통합패키지','특별방역기간 고객 농장의 발생 현황·출입 기록·방역 정책·경로 점검을 모바일 앱으로 처리합니다.',['영업','품질'],'시범',70,10,'마케팅팀',14,0],
 ['피드쏠 FEEDSOL','농장주가 생산성·손익·급여 가이드를 보는 고객 플랫폼입니다.',['마케팅','영업','R&D'],'PoC',55,0,'마케팅팀',0,0],
-['양계 시황 리포트','대한양계협회 양계속보를 요약해 주간 시황 보고서를 만듭니다.',['마케팅','영업','생산','품질','R&D','경영지원'],'정착',100,8,'마케팅팀',60,0],
-['대리점 파트너 관리','대리점주별 거래·마진·활동을 관리하는 화면을 구상 중입니다.',['영업'],'아이디어',10,0,'영업부',0,1],
+['양계 시황 리포트','계란·육계·병아리 시세, 환율, 가축질병, 업계 뉴스를 날씨처럼 한눈에 보는 주간 리포트입니다.',['마케팅','영업','생산','품질','R&D','경영지원'],'정착',100,8,'마케팅팀',60,0],
+['양돈 시황 리포트','돼지 경락가·삼겹살 가격, ASF·PED 방역, 수급 전망을 모은 주간 리포트입니다.',['마케팅','영업','생산','품질','R&D','경영지원'],'정착',100,6,'마케팅팀',35,0],
+['국제 곡물가 리포트','옥수수·대두박·밀 국제가 월평균과 세계은행·USDA 전망, 사료 원가 시사점을 봅니다.',['마케팅','경영지원','생산','영업'],'정착',100,4,'마케팅팀',30,0],
+['월간 실적 현황','ERP 추출 자료로 축종·담당자별 물량, 전월 대비 속도, 신규 거래처, 월말 예상을 봅니다.',['영업','마케팅','경영지원'],'시범',80,10,'마케팅팀',20,0],
+['배합사료 업계(3C) 분석','배합사료 생산·가격·지역·점유율 통계로 시장과 경쟁사를 분석하고 판매 전략을 정리합니다.',['마케팅','영업','경영지원'],'시범',85,12,'마케팅팀',15,0],
+['사료업계 10년 재무 추적','DART 감사보고서로 사료회사 28곳의 성장성·수익성·안정성·활동성을 10년간 비교합니다.',['마케팅','경영지원'],'시범',80,8,'마케팅팀',10,0],
+['대리점 파트너 관리','대리점별 물량·정산·여신·계약을 관리하고 신규 대리점 발굴 리스트를 운영합니다. (예시 데이터)',['영업','마케팅'],'시범',60,0,'마케팅팀',0,0],
 ['TCI 조직 분석','직원 TCI 검사 결과를 팀 단위로 분석합니다. 관리자 권한 필요.',['경영지원'],'시범',65,0,'마케팅팀',3,0],
 ['원료 성적서 판독','원료 입고 검사성적서를 읽어 규격 초과 항목을 표시합니다.',['품질','생산'],'PoC',25,0,'품질팀 직원',0,1],
 ['배합 일일보고 자동화','생산량·배합 실적을 모아 일일보고를 자동 작성합니다.',['생산'],'아이디어',10,0,'생산팀 직원',0,1],
@@ -1681,7 +1699,7 @@ const AX={
 const tmLog=(id,n,act,note,chg)=>{st.toolLog=(st.toolLog||[]).concat({id,n,act,note:note||'',chg:chg||[],by:st.auth.user.email,at:new Date().toISOString()}).slice(-300)};
 const toolSeed=()=>tools0.map((t,i)=>({id:'seed-'+(i+1),n:t[0],x:t[1],g:t[2],s:t[3],p:t[4],h:t[5],m:t[6],u:t[7],f:t[8],teams:toolTeams[t[0]]||null,url:''}));
 let toolsDB=null;
-const toolsNow=()=>toolsDB||st.toolsLocal||toolSeed();
+const toolsNow=()=>{if(!toolsDB&&st.toolsLocal&&st.toolSeedV!==2){const ren={'Farm-Link 익월 매출예측':'서부 Rolling Forecast'};st.toolsLocal.forEach(o=>{if(ren[o.n])o.n=ren[o.n]});const have=new Set(st.toolsLocal.map(o=>o.n));toolSeed().forEach(o=>{if(!have.has(o.n))st.toolsLocal.push({...o,id:o.id+'-v2'})});st.toolSeedV=2;save()}return toolsDB||st.toolsLocal||toolSeed()};
 const toolById=id=>toolsNow().find(o=>o.id===id);
 const canEdit=()=>!!(st.auth&&st.auth.user);
 const canDel=o=>canEdit()&&(!AX.live()||st.auth.user.role==='admin'||o.createdBy===st.auth.user.email);
@@ -1692,7 +1710,7 @@ const landed=()=>{const T=allTools(),l=T.filter(t=>t[3]==='정착').length;retur
 $('#nav').innerHTML=navHtml('');
 const dOpts=d=>depts.map(x=>`<option${x===d?' selected':''}>${x}</option>`).join('');
 $('#dept').innerHTML=dOpts(st.dept);$('#cd').innerHTML=dOpts(st.dept);$('#td').innerHTML=dOpts(st.dept);
-const card=t=>`<div class="card"${edOn()&&t[10]?` data-tdrop="${esc(t[10])}"`:''}><div class="tags"><span class="tag s-${t[3]}">${t[3]}</span>${t[8]?'<span class="tag t-field">현장 제작</span>':''}${teamTags(t)}</div><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p><div class="foot"><span>${esc(t[6])}${t[7]?` · 주간 ${t[7]}명`:''}${edOn()&&t[12]?`<small class="upd">수정 ${esc(fmtUpd(t[12]))}</small>`:''}</span>${(t[13]||[]).length&&!edOn()?`<button class="btn sm ghost tfb" data-tfiles="${esc(t[10])}" aria-label="${esc(t[0])} 자료 ${t[13].length}개">자료 ${t[13].length}</button>`:''}${edOn()&&t[10]?`<button class="btn sm" data-tedit="${esc(t[10])}">수정</button>`:`<button class="btn sm${t[3]==='정착'||t[3]==='시범'?' pri':''}" data-open="${esc(t[0])}">${t[3]==='정착'||t[3]==='시범'?'열기':'진행 보기'}</button>`}</div></div>`;
+const card=t=>`<div class="card${TAPP[t[0]]&&TAPP[t[0]].ci?' hascov':''}"${edOn()&&t[10]?` data-tdrop="${esc(t[10])}"`:''}>${tCover(t)}<div class="tags"><span class="tag s-${t[3]}">${t[3]}</span>${t[8]?'<span class="tag t-field">현장 제작</span>':''}${teamTags(t)}</div><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p><div class="foot"><span>${esc(t[6])}${t[7]?` · 주간 ${t[7]}명`:''}${edOn()&&t[12]?`<small class="upd">수정 ${esc(fmtUpd(t[12]))}</small>`:''}</span>${(t[13]||[]).length&&!edOn()?`<button class="btn sm ghost tfb" data-tfiles="${esc(t[10])}" aria-label="${esc(t[0])} 자료 ${t[13].length}개">자료 ${t[13].length}</button>`:''}${edOn()&&t[10]?`<button class="btn sm" data-tedit="${esc(t[10])}">수정</button>`:`<button class="btn sm${t[3]==='정착'||t[3]==='시범'?' pri':''}" data-open="${esc(t[0])}">${t[3]==='정착'||t[3]==='시범'?'열기':'진행 보기'}</button>`}</div></div>`;
 const edOn=()=>canEdit()&&st.hubEdit;
 const fmtUpd=u=>{const d=new Date(u.at);return `${d.getMonth()+1}/${d.getDate()} · ${(u.by||'').split('@')[0]}`};
 // ---- 오늘의 시장 지표 (환율·곡물·유가는 /api/indicators 자동, 양돈·양계 산지 시세는 담당자 입력) ----
@@ -1830,7 +1848,12 @@ const org=[
  {g:'품질경영',lead:'',teams:[['품질경영팀',3]]}];
 const SALES=['FC사업본부','양돈사료판매팀'];
 const toolTeams={
- 'Farm-Link 익월 매출예측':[...SALES,'생산본부','마케팅팀','경영진'],
+ '서부 Rolling Forecast':[...SALES,'생산본부','마케팅팀','경영진'],
+ '양돈 시황 리포트':[ALL],
+ '국제 곡물가 리포트':[ALL],
+ '월간 실적 현황':[...SALES,'마케팅팀','경영기획팀','사업지원/법무팀','경영진'],
+ '배합사료 업계(3C) 분석':['마케팅팀',...SALES,'경영기획팀','경영진'],
+ '사료업계 10년 재무 추적':['마케팅팀','경영기획팀','재무팀','경영진'],
  '영업 인센티브 정산':[...SALES,'재무팀'],
  '거래처 RISK 관리':[...SALES,'재무팀','경영기획팀'],
  '손익×생산성 통합관리':['마케팅팀',...SALES,'경영진'],
@@ -1840,7 +1863,7 @@ const toolTeams={
  '방역 AX 통합패키지':[...SALES,'품질경영팀'],
  '피드쏠 FEEDSOL':['마케팅팀',...SALES,'연구개발팀','전산팀'],
  '양계 시황 리포트':[ALL],
- '대리점 파트너 관리':[...SALES],
+ '대리점 파트너 관리':[...SALES,'마케팅팀'],
  'TCI 조직 분석':['경영기획팀','경영진'],
  '신입직원 온보딩':['경영기획팀'],
  '시간 분석':[ALL],
@@ -1859,6 +1882,25 @@ const toolTeams={
  '채권·여신 알림':['재무팀',...SALES],
  '제품 지식 퀴즈·온보딩':['마케팅팀','연구개발팀',...SALES],
  'HACCP·품질 점검 디지털화':['품질경영팀','생산공무팀']};
+// 툴 허브에 들어 있는 HTML 툴: 열기 → 서부AX 안 전체 화면. priv=회사 내부 자료(공개 저장소에 올리지 않음, 사내 서버에서만 열림)
+const TAPP={
+ '서부 Rolling Forecast':{u:'tools/private/rolling-forecast.html',ci:'seobu',priv:1},
+ '방역 AX 통합패키지':{u:'tools/bangyeok.html',ci:'feedsol'},
+ '피드쏠 FEEDSOL':{ci:'feedsol'},
+ '양계 시황 리포트':{u:'tools/layer-market.html',ci:'seobu'},
+ '양돈 시황 리포트':{u:'tools/swine-market.html',ci:'seobu'},
+ '국제 곡물가 리포트':{u:'tools/grain.html',ci:'seobu'},
+ '월간 실적 현황':{u:'tools/private/sales-month.html',ci:'seobu',priv:1},
+ '배합사료 업계(3C) 분석':{u:'tools/private/industry-3c.html',ci:'seobu',priv:1},
+ '사료업계 10년 재무 추적':{u:'tools/finance.html',ci:'seobu'},
+ '대리점 파트너 관리':{u:'tools/dealer.html',ci:'seobu'}};
+const CI={seobu:['brand/ci-seobu.png','서부사료(주)'],feedsol:['brand/ci-feedsol.png','FEEDSOL 피드쏠']};
+const tCover=t=>{const a=TAPP[t[0]];if(!a||!a.ci)return '';const c=CI[a.ci];return `<div class="tcov ci-${a.ci}"><img src="${c[0]}" alt="${c[1]}" loading="lazy" decoding="async">${a.priv?'<span class="tpriv" title="회사 내부 자료라 사내 서버에서만 열립니다">사내 전용</span>':''}</div>`};
+async function tappOpen(name){const a=TAPP[name];if(!a||!a.u)return false;
+ let ok=true;if(a.priv){try{const r=await fetch(a.u,{method:'HEAD',cache:'no-store'});ok=r.ok&&/html/.test(r.headers.get('content-type')||'')}catch(e){ok=false}}
+ if(!ok){dlg(`<h2>${esc(name)}</h2><p>회사 내부 수치가 들어 있는 툴이라 공개 서버에는 올리지 않았습니다.</p><p class="note">사내 서버에 연결되면 로그인한 임직원에게 바로 열립니다. 지금 보려면 마케팅팀에 요청해 주세요.</p><div class="acts2"><button class="btn" value="x">닫기</button></div>`);return true}
+ dlg(`<div class="tfapp"><div class="spdlgh"><h2>${esc(name)}${a.priv?' <small>사내 전용</small>':''}</h2><div><a class="btn sm" href="${a.u}" target="_blank" rel="noopener">새 창</a><button class="btn sm" value="x">닫기</button></div></div><iframe id="tfFrame" title="${esc(name)}" src="${a.u}"></iframe></div>`);
+ $('#dlg').classList.add('wide','full');return true}
 const grpTeams={마케팅:['마케팅팀'],영업:SALES,생산:['생산본부','생산공무팀'],품질:['품질경영팀'],'R&D':['연구개발팀'],경영지원:['경영기획팀','재무팀','구매팀','사업지원/법무팀','전산팀']};
 const teamsOf=t=>(t[9]&&t[9].length&&t[9])||toolTeams[t[0]]||[...new Set(t[2].flatMap(g=>grpTeams[g]||[]))];
 const isAll=t=>teamsOf(t).includes(ALL);
@@ -1891,8 +1933,10 @@ function hubEditV(){
   :`<span class="note">서부사료 임직원은 회사 이메일로 로그인하면 툴 허브를 직접 고치고 새 툴을 추가할 수 있습니다.</span><button type="button" class="btn sm" data-login="1">로그인</button>`;
  document.querySelector('#v-tools').classList.toggle('editing',edOn());
 }
+function hubAppsV(){const el=$('#hubApps');if(!el)return;const T=allTools().filter(t=>TAPP[t[0]]&&TAPP[t[0]].u&&(t[3]==='정착'||t[3]==='시범'));
+ el.innerHTML=T.map(t=>{const a=TAPP[t[0]];return `<button type="button" class="happ ci-${a.ci}" data-open="${esc(t[0])}">${tCover(t)}<b>${esc(t[0])}</b><small>${esc(t[1].length>54?t[1].slice(0,52)+'…':t[1])}</small></button>`}).join('')}
 function toolsV(){
- hubEditV();
+ hubEditV();hubAppsV();
  const m=st.hubMode||'org';
  document.querySelectorAll('[data-hm]').forEach(b=>{b.classList.toggle('on',b.dataset.hm===m);b.setAttribute('aria-pressed',b.dataset.hm===m)});
  $('#hubOrg').hidden=m!=='org';$('#hubList').hidden=m==='org';
@@ -2432,7 +2476,7 @@ document.addEventListener('click',e=>{
  if(d.like){const id=+d.like,v=st.voices.find(x=>x.id===id),i=st.liked.indexOf(id);if(i<0){st.liked.push(id);v.l++}else{st.liked.splice(i,1);v.l--}save();voiceV()}
  if(d.pins!=null){const k=d.pins,txt=k[0]==='m'?st.myp[+k.slice(1)][2]:prompts[+k][2];location.hash='home';setTimeout(()=>insert('askI',txt),120);toast('질문창에 넣었습니다. ____ 부분을 채워 주세요')}
  if(d.copy){const k=d.copy,txt=k[0]==='m'?st.myp[+k.slice(1)][2]:prompts[+k][2];navigator.clipboard?navigator.clipboard.writeText(txt).then(()=>toast('복사했습니다'),()=>toast('복사가 막혀 있어요. 직접 선택해 복사해 주세요')):toast('복사가 막혀 있어요. 직접 선택해 복사해 주세요')}
- if(d.open){const L={'신입직원 온보딩':'onboard','시간 분석':'time'}[d.open],TO=toolsNow().find(o=>o.n===d.open)||{},U=TO.url,AP=(TO.files||[]).find(f=>f.kind==='app');if(L)location.hash=L;else if(AP)tfOpenApp(AP,TO);else if(U&&/^https?:\/\//.test(U))window.open(U,'_blank','noopener');else toast(`${d.open}: 실제 배포 시 해당 툴 주소로 연결됩니다`)}
+ if(d.open){const L={'신입직원 온보딩':'onboard','시간 분석':'time'}[d.open],TO=toolsNow().find(o=>o.n===d.open)||{},U=TO.url,AP=(TO.files||[]).find(f=>f.kind==='app');if(L)location.hash=L;else if(AP)tfOpenApp(AP,TO);else if(TAPP[d.open]&&TAPP[d.open].u)tappOpen(d.open);else if(U&&/^https?:\/\//.test(U))window.open(U,'_blank','noopener');else toast(`${d.open}: 실제 배포 시 해당 툴 주소로 연결됩니다`)}
  if(d.apply){b.textContent='신청됨';b.disabled=true;toast('교육 신청이 접수되었습니다')}
 });
 // 허브·대화·내 AX폴더·튜닝룸 클릭
