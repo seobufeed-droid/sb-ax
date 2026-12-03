@@ -1,0 +1,56 @@
+# 서부AX 회사 서버 연결 안내
+
+서부AX 화면(index.html)은 그대로 두고, **`config.js`의 `apiBase`에 회사 서버 주소를 넣으면** 로그인과 툴 허브 수정이 회사 서버로 연결됩니다.
+`apiBase`가 비어 있으면 시연 모드입니다. 시연 모드에서는 인증 코드에 아무 6자리나 넣어도 되고, 수정 내용은 각자 브라우저에만 저장됩니다.
+
+```js
+// config.js
+window.SEOBU_AX = { apiBase: 'https://ax-api.sbfeed.co.kr/v1', emailDomain: 'sbfeed.co.kr' };
+```
+
+## 로그인 흐름 (비밀번호 없음)
+1. 직원이 회사 이메일 아이디를 넣습니다. 화면이 `@sbfeed.co.kr`을 붙여 보냅니다.
+2. 서버가 6자리 코드를 사내 메일로 보냅니다. 코드는 10분 동안 유효하고, 5번 틀리면 폐기합니다.
+3. 직원이 코드를 넣으면 서버가 로그인 토큰을 줍니다. 화면은 이후 모든 수정 요청에 `Authorization: Bearer <토큰>`을 붙입니다.
+
+## API
+
+| 요청 | 로그인 | 보내는 값 | 받는 값 |
+|---|---|---|---|
+| `POST /auth/code` | 불필요 | `{ email }` | `{ ok: true }` (메일 발송) |
+| `POST /auth/verify` | 불필요 | `{ email, code }` | `{ token, user: { email, name, team, role } }` |
+| `POST /auth/logout` | 필요 | – | 204 |
+| `GET /auth/me` | 필요 | – | `{ email, name, team, role }` |
+| `GET /tools` | 불필요 | – | `[Tool]` |
+| `POST /tools` | editor 이상 | `{ tool, note }` | 만든 `Tool` |
+| `PUT /tools/:id` | editor 이상 | `{ tool, note }` | 바뀐 `Tool` |
+| `DELETE /tools/:id` | admin 또는 만든 사람 | `{ note }` | 204 |
+| `GET /tools/:id/history` | 필요 | – | 최근 10건 `[{ at, by, act, chg[], note }]` |
+
+에러는 `{ message: "화면에 보여 줄 한국어 문장" }`으로 주세요. 401을 받으면 화면이 로그아웃 처리합니다.
+
+`Tool` 모양 (화면이 쓰는 짧은 이름 그대로):
+
+```json
+{ "id": "seed-1", "n": "툴 이름", "x": "무엇을 해결하나", "g": ["마케팅"], "s": "아이디어|PoC|시범|정착",
+  "p": 75, "h": 40, "m": "만든 곳", "u": 12, "f": 0, "teams": ["마케팅팀"] , "url": "https://...",
+  "createdBy": "hong@sbfeed.co.kr", "upd": { "by": "hong@sbfeed.co.kr", "at": "2026-12-03T02:00:00Z" } }
+```
+`teams`에 `"전사"`를 넣으면 전사 공통 툴로 보입니다.
+
+## 서버가 꼭 지켜야 할 것
+- `@sbfeed.co.kr` 메일만 받고, 퇴사자는 `ax_user.active = false`로 막습니다.
+- 권한 확인은 **서버에서** 합니다. 화면의 버튼 숨김은 편의일 뿐입니다.
+- 코드·토큰은 해시로만 저장하고, 코드 요청은 이메일당 10분에 3번으로 제한합니다.
+- CORS는 서부AX 화면 주소(예: `https://sb-ax.vercel.app` 또는 사내 도메인)만 허용합니다.
+- 수정·삭제는 모두 `ax_tool_log`에 남기고, 삭제는 표시만 해서 복구할 수 있게 합니다.
+- 비밀값(메일 계정, DB 비밀번호)은 서버 환경변수에만 둡니다. `config.js`는 공개 저장소에 올라갑니다.
+
+## 파일
+- `schema.sql` – 테이블 5개 (임직원, 인증 코드, 세션, 툴, 수정 이력)
+- `seed-tools.json` – 지금 툴 허브에 있는 29개 툴. 처음 DB에 넣을 때 씁니다.
+- `reference-server.mjs` – 위 API를 그대로 구현한 참고 서버 (Node 18+, 외부 패키지 없음). 메일 대신 콘솔에 코드를 찍고, `data.json`에 저장합니다.
+
+```bash
+AX_ORIGIN=http://localhost:5173 AX_SECRET=긴임의문자열 node server/reference-server.mjs
+```

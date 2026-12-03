@@ -403,6 +403,34 @@ select.tb{font-size:14px;padding-right:8px}
 .sgrp{margin-bottom:22px}
 .sgrp h2{font-size:16px;color:var(--mut)}
 mark{background:var(--yt);color:inherit;border-radius:3px}
+/* 로그인 · 툴 편집 */
+.lbox label{font-size:14px;color:#c9d8f5;margin-top:6px}
+.lge{display:flex;align-items:center;background:#fff;border-radius:10px;overflow:hidden}
+.lge input,.lgc{flex:1;min-width:0;height:48px;border:0;padding:0 12px;font-size:16px;color:#0e1630;background:#fff}
+.lgc{width:100%;border-radius:10px;letter-spacing:.3em;font-family:Inter,sans-serif}
+.lge input:disabled{background:#eef2f9}
+.lge span{padding:0 12px;color:#5b6680;font-size:15px;white-space:nowrap}
+.lmsg{min-height:1.2em;margin:4px 0;font-size:14px;color:#ffd27a}.lmsg:empty{display:none}
+.lmsg.err{color:#c2412d}
+.lgv{width:100%;min-height:46px;margin-top:10px;background:transparent;border:1px solid rgba(143,196,255,.45);color:#dbe8ff}
+.me{position:relative}.me>div{flex:1;min-width:0}.me small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.melg{border:1px solid #ffffff40;background:transparent;color:#dbe8ff;border-radius:8px;min-height:32px;padding:0 10px;font-size:13px;cursor:pointer;flex:none}
+.me2 .melg{color:var(--g);border-color:var(--line)}
+.hedit{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--pan)}
+.hedit .note{flex:1;min-width:200px}
+.hsw{font-weight:700}
+#v-tools.editing .card,#v-tools.editing .pr1{outline:2px dashed var(--y);outline-offset:2px}
+.upd{display:block;font-size:12px;color:var(--mut)}
+.tdf{display:grid;gap:10px;margin-top:10px}
+.tdf textarea{min-height:70px}
+.tdg{border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:4px 14px;margin:0}
+.tdg legend{font-size:14px;font-weight:700;padding:0 4px}
+.tdg .chk{font-size:14px;min-height:34px}
+.thist{border-top:1px solid var(--line);padding-top:8px;display:grid;gap:4px;font-size:13px}
+.thist div{display:grid;grid-template-columns:7.5em 6em minmax(0,1fr);gap:8px;color:var(--mut)}
+.btn.dng{color:#c2412d;border-color:#f3c4bb}
+.dlg{max-height:92vh;overflow:auto}
+@media(max-width:760px){.thist div{grid-template-columns:1fr 1fr}.thist div span:last-child{grid-column:1/-1}}
 /* 시간 분석 */
 .t-v{--t:#12358f}.t-o{--t:#0e7490}.t-w{--t:#dc2626}
 .tmwk{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.tmwk b{font-size:16px;padding:0 6px;white-space:nowrap}
@@ -697,10 +725,10 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
 <aside class="side">
  <button type="button" class="logo" id="logoBtn" aria-label="서부AX 첫 페이지로 가기" title="첫 페이지"><img src="icons/logo.png" alt="" class="lgi"><span class="wm">서부<b>AX</b></span></button>
  <button class="newc" id="newChat" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="nct">새 대화</span></button>
- <button class="mav" id="mav" type="button" aria-label="전체 메뉴">이</button>
+ <button class="mav" id="mav" type="button" aria-label="전체 메뉴">?</button>
  <nav class="nav" id="nav"></nav>
  <div class="prev" id="prev"></div>
- <div class="who"><div class="me"><i>이</i><div><b>이재용</b><small>마케팅팀</small></div></div><label for="dept">부서별 화면 보기</label><select id="dept"></select></div>
+ <div class="who"><div class="me" id="meBox"></div><label for="dept">부서별 화면 보기</label><select id="dept"></select></div>
 </aside>
 <main>
  <div class="topbar">
@@ -901,6 +929,7 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
    </form>
   </details>
   <div class="hubbar"><div class="seg" role="group" aria-label="보기 방식"><button type="button" data-hm="org">부서별</button><button type="button" data-hm="list">전체 목록</button></div><input class="search" id="tq" placeholder="툴 이름·기능 검색" aria-label="툴 검색"></div>
+  <div class="hedit" id="hubEdit"></div>
   <div id="hubOrg">
    <div class="orgmap" id="orgMap"></div>
    <div class="tpanel" id="teamPanel"></div>
@@ -1158,17 +1187,22 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
  <div class="lc">
   <div class="ll"><img src="icons/logo.png" alt="" class="lgi"><span class="wm">서부<b>AX</b></span></div>
   <p class="lt">서부사료 사내 AX 플랫폼</p>
-  <div class="lbox">
+  <form class="lbox" id="lgF" novalidate>
    <b>사내 계정 로그인</b>
-   <span>아이디·비밀번호 로그인은 배포할 때 회사 계정과 연결됩니다. 지금은 시연 화면입니다.</span>
-  </div>
-  <button class="btn pri" id="enter" type="button" style="width:100%;min-height:50px;font-size:16px">시연 모드로 들어가기</button>
+   <label for="lgE">회사 이메일</label>
+   <div class="lge"><input id="lgE" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="아이디"><span id="lgD">@sbfeed.co.kr</span></div>
+   <div id="lgCW" hidden><label for="lgC">메일로 받은 인증 코드 6자리</label><input id="lgC" class="lgc" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></div>
+   <p class="lmsg" id="lgMsg" role="status"></p>
+   <button class="btn pri" id="lgBtn" type="submit" style="width:100%;min-height:50px;font-size:16px">인증 코드 받기</button>
+  </form>
+  <button class="btn lgv" id="enter" type="button">로그인 없이 둘러보기 (읽기 전용)</button>
   <p class="lf">© 서부사료</p>
  </div>
 </div>
 <nav class="tabbar" id="tabbar" aria-label="하단 메뉴"></nav>
-<div class="sheet" id="allM" hidden><div class="shb" data-shx="1"></div><div class="shp" role="dialog" aria-label="전체 메뉴"><div class="shh"><div class="me2"><i>이</i><div><b>이재용</b><small>마케팅팀</small></div></div><button type="button" class="ib" data-shx="1" aria-label="닫기">✕</button></div><div class="shg" id="allL"></div><div class="fld" style="margin-top:14px"><label for="dept2">부서별 화면 보기</label><select class="inp" id="dept2"></select></div></div></div>
+<div class="sheet" id="allM" hidden><div class="shb" data-shx="1"></div><div class="shp" role="dialog" aria-label="전체 메뉴"><div class="shh"><div class="me2" id="meBox2"></div><button type="button" class="ib" data-shx="1" aria-label="닫기">✕</button></div><div class="shg" id="allL"></div><div class="fld" style="margin-top:14px"><label for="dept2">부서별 화면 보기</label><select class="inp" id="dept2"></select></div></div></div>
 <div class="toast" id="toast" role="status"></div>
+<script src="config.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1290,14 +1324,44 @@ let st={calV:'week',dept:'마케팅',mode:'사내',model:'flash',chats:[],cur:nu
 try{const v=JSON.parse(localStorage.getItem('seobuAX2')||'null');if(v)st=Object.assign(st,v)}catch(e){}
 const save=()=>{try{localStorage.setItem('seobuAX2',JSON.stringify(st))}catch(e){}};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)};
-const allTools=()=>[...tools0,...st.mytools.map(t=>[t.n,t.x,[t.d],'PoC',20,0,t.m||t.d+' 직원',0,1])];
+// ---- 회사 서버 연결 (config.js 의 apiBase 가 비어 있으면 시연 모드: 이 브라우저에만 저장) ----
+const CFG=Object.assign({apiBase:'',emailDomain:'sbfeed.co.kr'},window.SEOBU_AX||{});
+const AX={
+ live:()=>!!CFG.apiBase,
+ async req(path,o={}){
+  const a=st.auth&&st.auth.token,r=await fetch(CFG.apiBase.replace(/\/$/,'')+path,{method:o.method||'GET',credentials:'include',headers:{'Content-Type':'application/json',...(a?{Authorization:'Bearer '+a}:{})},body:o.body?JSON.stringify(o.body):undefined});
+  if(r.status===401){st.auth=null;save();meV();throw new Error('로그인이 만료되었습니다. 다시 로그인해 주세요')}
+  if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error(m||'서버 오류 ('+r.status+')')}
+  return r.status===204?null:r.json()},
+ async requestCode(email){if(!AX.live())return {demo:true};return AX.req('/auth/code',{method:'POST',body:{email}})},
+ async verify(email,code){if(!AX.live())return {token:'demo',user:{email,name:email.split('@')[0],team:'',role:'editor'}};return AX.req('/auth/verify',{method:'POST',body:{email,code}})},
+ async logout(){if(AX.live()&&st.auth)try{await AX.req('/auth/logout',{method:'POST'})}catch(e){}},
+ async listTools(){return AX.req('/tools')},
+ async saveTool(o,note){
+  if(AX.live())return o.id?AX.req('/tools/'+encodeURIComponent(o.id),{method:'PUT',body:{tool:o,note}}):AX.req('/tools',{method:'POST',body:{tool:o,note}});
+  const L=st.toolsLocal||(st.toolsLocal=toolSeed()),u={by:st.auth.user.email,at:new Date().toISOString()};
+  if(o.id){const i=L.findIndex(x=>x.id===o.id);o={...o,upd:u};L[i]=o}else{o={...o,id:'loc-'+Date.now(),upd:u,createdBy:u.by};L.unshift(o)}
+  tmLog(o.id,o.n,o._new?'추가':'수정',note,o._chg);save();return o},
+ async deleteTool(o,note){if(AX.live())return AX.req('/tools/'+encodeURIComponent(o.id),{method:'DELETE',body:{note}});st.toolsLocal=(st.toolsLocal||toolSeed()).filter(x=>x.id!==o.id);tmLog(o.id,o.n,'삭제',note);save()},
+ async history(id){if(AX.live())return AX.req('/tools/'+encodeURIComponent(id)+'/history');return (st.toolLog||[]).filter(x=>x.id===id).slice(-10).reverse()}
+};
+const tmLog=(id,n,act,note,chg)=>{st.toolLog=(st.toolLog||[]).concat({id,n,act,note:note||'',chg:chg||[],by:st.auth.user.email,at:new Date().toISOString()}).slice(-300)};
+const toolSeed=()=>tools0.map((t,i)=>({id:'seed-'+(i+1),n:t[0],x:t[1],g:t[2],s:t[3],p:t[4],h:t[5],m:t[6],u:t[7],f:t[8],teams:toolTeams[t[0]]||null,url:''}));
+let toolsDB=null;
+const toolsNow=()=>toolsDB||st.toolsLocal||toolSeed();
+const toolById=id=>toolsNow().find(o=>o.id===id);
+const canEdit=()=>!!(st.auth&&st.auth.user);
+const canDel=o=>canEdit()&&(!AX.live()||st.auth.user.role==='admin'||o.createdBy===st.auth.user.email);
+const allTools=()=>[...toolsNow().map(o=>[o.n,o.x,o.g||[],o.s,+o.p||0,+o.h||0,o.m||'',+o.u||0,o.f?1:0,o.teams,o.id,o.url||'',o.upd]),...st.mytools.map(t=>[t.n,t.x,[t.d],'PoC',20,0,t.m||t.d+' 직원',0,1])];
 const sumHrs=()=>allTools().reduce((a,t)=>a+t[5],0);
 const selfHrs=()=>st.saved.reduce((a,s)=>a+ +s.h,0);
 const landed=()=>{const T=allTools(),l=T.filter(t=>t[3]==='정착').length;return{l,f:fails.length,r:Math.round(l/(l+fails.length)*100)}};
 $('#nav').innerHTML=menu.map(([k,n])=>`<a href="#${k}" data-k="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ic[k]}</svg>${n}</a>`).join('');
 const dOpts=d=>depts.map(x=>`<option${x===d?' selected':''}>${x}</option>`).join('');
 $('#dept').innerHTML=dOpts(st.dept);$('#cd').innerHTML=dOpts(st.dept);$('#td').innerHTML=dOpts(st.dept);
-const card=t=>`<div class="card"><div class="tags"><span class="tag s-${t[3]}">${t[3]}</span>${t[8]?'<span class="tag t-field">현장 제작</span>':''}${teamTags(t)}</div><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p><div class="foot"><span>${esc(t[6])}${t[7]?` · 주간 ${t[7]}명`:''}</span><button class="btn sm${t[3]==='정착'||t[3]==='시범'?' pri':''}" data-open="${esc(t[0])}">${t[3]==='정착'||t[3]==='시범'?'열기':'진행 보기'}</button></div></div>`;
+const card=t=>`<div class="card"><div class="tags"><span class="tag s-${t[3]}">${t[3]}</span>${t[8]?'<span class="tag t-field">현장 제작</span>':''}${teamTags(t)}</div><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p><div class="foot"><span>${esc(t[6])}${t[7]?` · 주간 ${t[7]}명`:''}${edOn()&&t[12]?`<small class="upd">수정 ${esc(fmtUpd(t[12]))}</small>`:''}</span>${edOn()&&t[10]?`<button class="btn sm" data-tedit="${esc(t[10])}">수정</button>`:`<button class="btn sm${t[3]==='정착'||t[3]==='시범'?' pri':''}" data-open="${esc(t[0])}">${t[3]==='정착'||t[3]==='시범'?'열기':'진행 보기'}</button>`}</div></div>`;
+const edOn=()=>canEdit()&&st.hubEdit;
+const fmtUpd=u=>{const d=new Date(u.at);return `${d.getMonth()+1}/${d.getDate()} · ${(u.by||'').split('@')[0]}`};
 function home(){
  const T=allTools(),cnt=stages.map(s=>T.filter(t=>t[3]===s)),L=landed();
  $('#lineSum').textContent=`정착률 ${L.r}% · 정착 ${L.l} ÷ 결론 난 과제 ${L.l+L.f}`;
@@ -1370,7 +1434,7 @@ const toolTeams={
  '제품 지식 퀴즈·온보딩':['마케팅팀','연구개발팀',...SALES],
  'HACCP·품질 점검 디지털화':['품질경영팀','생산공무팀']};
 const grpTeams={마케팅:['마케팅팀'],영업:SALES,생산:['생산본부','생산공무팀'],품질:['품질경영팀'],'R&D':['연구개발팀'],경영지원:['경영기획팀','재무팀','구매팀','사업지원/법무팀','전산팀']};
-const teamsOf=t=>toolTeams[t[0]]||[...new Set(t[2].flatMap(g=>grpTeams[g]||[]))];
+const teamsOf=t=>(t[9]&&t[9].length&&t[9])||toolTeams[t[0]]||[...new Set(t[2].flatMap(g=>grpTeams[g]||[]))];
 const isAll=t=>teamsOf(t).includes(ALL);
 const teamTools=(tm,wAll)=>allTools().filter(t=>teamsOf(t).includes(tm)||(wAll&&isAll(t)));
 const stOrd=['정착','시범','PoC','아이디어'];
@@ -1391,11 +1455,18 @@ function orgV(){
   ${T.length?stBar(T).replace('stbar','stbar big'):''}
   <div class="tpl"><div class="legend" style="margin:0">${stOrd.map(s=>`<span><i style="background:${sCol[s]}"></i>${s}</span>`).join('')}<span class="pocn"><b>PoC</b> = Proof of Concept(개념 증명): 작게 만들어 실제 업무에 시험해 보는 단계</span></div>${tm!==ALL?`<label class="chk" style="font-size:14px"><input type="checkbox" id="hubAll"${wAll?' checked':''}>전사 공통 툴 함께 보기</label>`:''}</div>
   ${now.length?`<h3 class="tps">지금 쓸 수 있어요 <span>${now.length}</span></h3><div class="cards">${now.map(card).join('')}</div>`:''}
-  ${prep.length?`<h3 class="tps">준비 중 <span>${prep.length}</span></h3><div class="prep">${prep.map(t=>`<button type="button" class="pr1" data-open="${esc(t[0])}"><span class="tag s-${t[3]}">${t[3]}</span><b>${esc(t[0])}</b><span class="pd">${esc(t[1])}</span><span class="pb"><i style="width:${t[4]}%"></i></span><span class="pp">${t[4]}%</span></button>`).join('')}</div>`:''}
+  ${prep.length?`<h3 class="tps">준비 중 <span>${prep.length}</span></h3><div class="prep">${prep.map(t=>`<button type="button" class="pr1" ${edOn()&&t[10]?`data-tedit="${esc(t[10])}"`:`data-open="${esc(t[0])}"`}><span class="tag s-${t[3]}">${t[3]}</span><b>${esc(t[0])}</b><span class="pd">${esc(t[1])}</span><span class="pb"><i style="width:${t[4]}%"></i></span><span class="pp">${t[4]}%</span></button>`).join('')}</div>`:''}
   ${tm!==ALL&&own.length<2?`<div class="tcta"><div><b>${esc(tm)}의 AX 과제를 찾아보세요</b><span>${own.length?'이 팀만을 위한 툴이 아직 1개뿐입니다.':'이 팀만을 위한 툴이 아직 없습니다.'} 반복 업무를 쪼개 보면 첫 과제가 나옵니다.</span></div><a class="btn pri" href="#challenge" style="display:inline-flex;align-items:center;text-decoration:none">문제 정의하기</a></div>`:''}
   ${!T.length?'<div class="empty">찾는 툴이 없습니다.</div>':''}`;
 }
+function hubEditV(){
+ const u=st.auth&&st.auth.user;
+ $('#hubEdit').innerHTML=u?`<label class="chk hsw"><input type="checkbox" id="hubEd"${st.hubEdit?' checked':''}>편집 모드</label><button type="button" class="btn pri sm" data-tadd="1">새 툴 추가</button><span class="note">${AX.live()?'수정하면 전 직원 화면에 바로 반영되고, 누가 언제 고쳤는지 기록됩니다.':'회사 서버 연결 전 시연 모드입니다. 수정 내용은 이 브라우저에만 저장됩니다.'}</span>`
+  :`<span class="note">서부사료 임직원은 회사 이메일로 로그인하면 툴 허브를 직접 고치고 새 툴을 추가할 수 있습니다.</span><button type="button" class="btn sm" data-login="1">로그인</button>`;
+ document.querySelector('#v-tools').classList.toggle('editing',edOn());
+}
 function toolsV(){
+ hubEditV();
  const m=st.hubMode||'org';
  document.querySelectorAll('[data-hm]').forEach(b=>{b.classList.toggle('on',b.dataset.hm===m);b.setAttribute('aria-pressed',b.dataset.hm===m)});
  $('#hubOrg').hidden=m!=='org';$('#hubList').hidden=m==='org';
@@ -1772,7 +1843,7 @@ $('#regIdea').addEventListener('click',()=>{const x=painV();if(!x)return;st.idea
 $('#newChat').addEventListener('click',()=>{st.cur=null;save();if(location.hash==='#home'||!location.hash)route();else location.hash='home';setTimeout(()=>$('#askI').focus(),50)});
 $('#mypF').addEventListener('submit',e=>{e.preventDefault();const t=$('#mpt').value.trim(),b=$('#mpb').value.trim();if(!t||!b)return;st.myp.unshift([t,'나만의 프롬프트',b]);e.target.reset();st.pf='나만의 프롬프트';save();aiV();toast('나만의 프롬프트에 저장했습니다')});
 $('#saveF').addEventListener('submit',e=>{e.preventDefault();const h=+$('#sh').value;if(!(h>0))return;st.saved.push({h,w:$('#sw').value});save();home();toast(`${h}시간 기록했습니다`)});
-$('#toolF').addEventListener('submit',e=>{e.preventDefault();const n=$('#tn').value.trim(),x=$('#tx').value.trim();if(!n||!x)return;st.mytools.unshift({n,x,d:$('#td').value,m:$('#tm').value.trim()});e.target.reset();$('#td').value=st.dept;save();st.tf='전체';toolsV();toast('등록했습니다. 확산 전 체크리스트를 채워 주세요')});
+$('#toolF').addEventListener('submit',async e=>{e.preventDefault();const n=$('#tn').value.trim(),x=$('#tx').value.trim();if(!n||!x)return;if(!canEdit()){loginOpen('툴을 등록하려면 회사 이메일로 로그인해 주세요');return}try{const o=await AX.saveTool({n,x,g:[$('#td').value],s:'PoC',p:20,h:0,m:$('#tm').value.trim()||$('#td').value+' 직원',u:0,f:1,teams:null,url:'',_new:1,_chg:['신규']},'툴 등록');delete o._new;delete o._chg;if(toolsDB)toolsDB.unshift(o);e.target.reset();$('#td').value=st.dept;st.tf='전체';toolsV();toast('등록했습니다. 전 직원 툴 허브에 보입니다')}catch(err){toast(err.message)}return;st.mytools.unshift({n,x,d:$('#td').value,m:$('#tm').value.trim()});e.target.reset();$('#td').value=st.dept;save();st.tf='전체';toolsV();toast('등록했습니다. 확산 전 체크리스트를 채워 주세요')});
 $('#vf').addEventListener('submit',e=>{e.preventDefault();const t=$('#vt').value.trim();if(!t)return;const n=new Date();st.voices.unshift({id:Date.now(),c:$('#vc').value,t,a:$('#va').checked,n:st.dept+' 직원',d:String(n.getMonth()+1).padStart(2,'0')+'.'+String(n.getDate()).padStart(2,'0'),l:0,s:'접수'});$('#vt').value='';save();voiceV();toast('제안이 접수되었습니다')});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.gi===undefined)return;const k=$('#gt').value,g=st.gate[k]||(st.gate[k]=[]),i=+t.dataset.gi,j=g.indexOf(i);t.checked?j<0&&g.push(i):j>=0&&g.splice(j,1);save();rulesV()});
 document.addEventListener('click',e=>{
@@ -1786,7 +1857,7 @@ document.addEventListener('click',e=>{
  if(d.iv){const id=+d.iv,x=st.ideas.find(i=>i.id===id),j=st.vliked.indexOf(id);if(j<0){st.vliked.push(id);x.v++}else{st.vliked.splice(j,1);x.v--}save();challengeV()}
  if(d.like){const id=+d.like,v=st.voices.find(x=>x.id===id),i=st.liked.indexOf(id);if(i<0){st.liked.push(id);v.l++}else{st.liked.splice(i,1);v.l--}save();voiceV()}
  if(d.copy){const txt=prompts[+d.copy][2];navigator.clipboard?navigator.clipboard.writeText(txt).then(()=>toast('복사했습니다'),()=>toast('복사가 막혀 있어요. 직접 선택해 복사해 주세요')):toast('복사가 막혀 있어요. 직접 선택해 복사해 주세요')}
- if(d.open){const L={'신입직원 온보딩':'onboard','시간 분석':'time'}[d.open];if(L)location.hash=L;else toast(`${d.open}: 실제 배포 시 해당 툴 주소로 연결됩니다`)}
+ if(d.open){const L={'신입직원 온보딩':'onboard','시간 분석':'time'}[d.open],U=(toolsNow().find(o=>o.n===d.open)||{}).url;if(L)location.hash=L;else if(U&&/^https?:\/\//.test(U))window.open(U,'_blank','noopener');else toast(`${d.open}: 실제 배포 시 해당 툴 주소로 연결됩니다`)}
  if(d.apply){b.textContent='신청됨';b.disabled=true;toast('교육 신청이 접수되었습니다')}
 });
 // 허브·대화·내 AX폴더·튜닝룸 클릭
@@ -1832,7 +1903,7 @@ document.addEventListener('click',e=>{
  if(d.cpx)navigator.clipboard?.writeText($('#dlgF').dataset.txt).then(()=>toast('복사했습니다'),()=>toast('복사가 막혀 있어요. 직접 선택해 복사해 주세요'));
  if(d.remx){st.rem=st.rem.filter(r=>r.id!==+d.remx);save();$('#dlgF').innerHTML=remListHtml()}
  if(d.attx){const [i,j]=d.attx.split(':');atts[i].splice(+j,1);attV(i)}
- if(d.kb){km.hidden=true;if(d.kb==='theme'){const o=['','light','dark'];st.theme=o[(o.indexOf(st.theme)+1)%3];save();themeV();toast('테마: '+thName())}if(d.kb==='tune')location.hash='tune';if(d.kb==='out'){st.in=false;save();showLanding()}}
+ if(d.kb){km.hidden=true;if(d.kb==='theme'){const o=['','light','dark'];st.theme=o[(o.indexOf(st.theme)+1)%3];save();themeV();toast('테마: '+thName())}if(d.kb==='tune')location.hash='tune';if(d.kb==='out'){AX.logout();st.in=false;st.auth=null;st.hubEdit=false;save();meV();showLanding()}}
 });
 $('#dlg').addEventListener('close',()=>{const v=$('#dlg').returnValue;
  if(v==='yt'){const u=$('#ytU').value.trim();if(/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(u))ask(`이 유튜브 영상을 한국어로 요약해 줘. 형식: ${$('#ytH').value}\n${u}`,{yt:u});else toast('유튜브 주소가 아닙니다')}
@@ -1902,7 +1973,72 @@ const themeV=()=>{st.theme?document.documentElement.setAttribute('data-theme',st
 const topV=()=>{$('#mdlSel').innerHTML=models.map(m=>`<option value="${m[0]}"${st.model===m[0]?' selected':''}>${m[1]} · ${m[2]}${m[4]?' NEW':''}</option>`).join('')};
 $('#mdlSel').addEventListener('change',e=>{st.model=e.target.value;save();if(location.hash==='#home'||!location.hash)hubV();toast(`${(models.find(m=>m[0]===st.model))[2]}로 답합니다`)});
 $('#kbB').addEventListener('click',()=>{const m=$('#kbM');m.hidden=!m.hidden;$('#kbB').setAttribute('aria-expanded',String(!m.hidden))});
-$('#enter').addEventListener('click',()=>{$('#login').hidden=true;$('#firstPage').hidden=true;st.in=true;save();location.hash='home'});
+$('#enter').addEventListener('click',()=>{$('#login').hidden=true;$('#firstPage').hidden=true;st.in=true;save();if(!location.hash||location.hash==='#intro')location.hash='home';meV()});
+// ---- 로그인 (회사 이메일 + 인증 코드) ----
+$('#lgD').textContent='@'+CFG.emailDomain;
+let lgStep=1;
+const lgReset=()=>{lgStep=1;$('#lgCW').hidden=true;$('#lgC').value='';$('#lgBtn').textContent='인증 코드 받기';$('#lgE').disabled=false};
+const loginOpen=msg=>{lgReset();$('#lgMsg').textContent=msg||(AX.live()?'':'회사 서버 연결 전 시연 모드: 코드 받기 후 아무 6자리 숫자를 넣으면 됩니다.');$('#login').hidden=false;$('#lgE').focus()};
+$('#lgF').addEventListener('submit',async e=>{e.preventDefault();const id=$('#lgE').value.trim().replace(/@.*$/,'').toLowerCase(),email=id+'@'+CFG.emailDomain,m=$('#lgMsg'),b=$('#lgBtn');
+ if(!/^[a-z0-9._-]{2,40}$/.test(id)){m.textContent='회사 이메일 아이디를 정확히 입력해 주세요 (@ 앞부분).';$('#lgE').focus();return}
+ b.disabled=true;
+ try{if(lgStep===1){await AX.requestCode(email);lgStep=2;$('#lgCW').hidden=false;$('#lgE').disabled=true;b.textContent='로그인';m.textContent=AX.live()?email+' 로 인증 코드를 보냈습니다. 10분 안에 입력해 주세요.':'시연 모드: 아무 6자리 숫자를 넣으세요.';$('#lgC').focus()}
+  else{const c=$('#lgC').value.trim();if(!/^\d{6}$/.test(c)){m.textContent='인증 코드 6자리 숫자를 넣어 주세요.';return}
+   const r=await AX.verify(email,c);st.auth={token:r.token,user:r.user};st.in=true;save();$('#login').hidden=true;$('#firstPage').hidden=true;lgReset();meV();loadTools();if(!location.hash||location.hash==='#intro')location.hash='home';else route();toast((r.user.name||id)+'님, 로그인했습니다')}}
+ catch(err){m.textContent=err.message}finally{b.disabled=false}});
+function meV(){const u=st.auth&&st.auth.user,i=u?(u.name||u.email)[0].toUpperCase():'?',
+ html=u?`<i>${esc(i)}</i><div><b>${esc(u.name||u.email.split('@')[0])}</b><small>${esc(u.team||u.email)}</small></div><button type="button" class="melg" data-logout="1">로그아웃</button>`:`<i>?</i><div><b>둘러보기 중</b><small>읽기 전용</small></div><button type="button" class="melg" data-login="1">로그인</button>`;
+ $('#meBox').innerHTML=html;$('#meBox2').innerHTML=html;$('#mav').textContent=i}
+async function loadTools(){if(!AX.live())return;try{toolsDB=await AX.listTools();route()}catch(e){toast('툴 목록을 회사 서버에서 불러오지 못해 기본 목록을 보여 줍니다')}}
+async function logoutNow(){await AX.logout();st.auth=null;st.hubEdit=false;save();meV();if(location.hash==='#tools')toolsV();toast('로그아웃했습니다')}
+// ---- 툴 편집 ----
+const allTeams=()=>[ALL,...org.flatMap(o=>o.teams.map(x=>x[0]))];
+function toolDlg(o){const nw=!o;o=o||{n:'',x:'',g:[st.dept],s:'PoC',p:20,h:0,m:(st.auth.user.team||st.dept+' 직원'),u:0,f:1,teams:null,url:''};
+ const tm=o.teams||teamsOf([o.n,o.x,o.g]);
+ dlg(`<h2>${nw?'새 툴 추가':'툴 수정'}</h2><p class="note">${AX.live()?'저장하면 전 직원에게 바로 보이고 수정 이력이 남습니다.':'시연 모드: 이 브라우저에만 저장됩니다.'}</p>
+ <div class="tdf" data-tid="${esc(o.id||'')}">
+  <div class="two"><div class="fld"><label for="eN">툴 이름</label><input class="inp" id="eN" value="${esc(o.n)}" maxlength="40" required></div>
+  <div class="fld"><label for="eS">단계</label><select class="inp" id="eS">${stages.map(s=>`<option${s===o.s?' selected':''}>${s}</option>`).join('')}</select></div></div>
+  <div class="fld"><label for="eX">무엇을 해결하나요</label><textarea class="inp" id="eX" maxlength="200">${esc(o.x)}</textarea></div>
+  <div class="two"><div class="fld"><label for="eP">진척률 (%)</label><input class="inp" id="eP" type="number" min="0" max="100" value="${+o.p||0}"></div>
+  <div class="fld"><label for="eH">월 절감 시간 (추정)</label><input class="inp" id="eH" type="number" min="0" max="9999" value="${+o.h||0}"></div></div>
+  <div class="two"><div class="fld"><label for="eM">만든 곳</label><input class="inp" id="eM" value="${esc(o.m||'')}" maxlength="40"></div>
+  <div class="fld"><label for="eU">주간 사용자 (명)</label><input class="inp" id="eU" type="number" min="0" max="999" value="${+o.u||0}"></div></div>
+  <div class="fld"><label for="eL">툴 주소 (열기 버튼이 이동할 곳)</label><input class="inp" id="eL" type="url" value="${esc(o.url||'')}" placeholder="https://"></div>
+  <fieldset class="tdg"><legend>쓰는 부서</legend>${depts.map(d=>`<label class="chk"><input type="checkbox" name="eG" value="${esc(d)}"${(o.g||[]).includes(d)?' checked':''}>${esc(d)}</label>`).join('')}</fieldset>
+  <fieldset class="tdg"><legend>툴 허브에 보일 팀</legend>${allTeams().map(t=>`<label class="chk"><input type="checkbox" name="eT" value="${esc(t)}"${tm.includes(t)?' checked':''}>${t===ALL?'전사 공통':esc(t)}</label>`).join('')}</fieldset>
+  <label class="chk"><input type="checkbox" id="eF"${o.f?' checked':''}>현장 직원이 만든 툴</label>
+  <div class="fld"><label for="eNote">수정 메모 (선택)</label><input class="inp" id="eNote" maxlength="100" placeholder="예: 시범 운영 시작, 진척률 갱신"></div>
+  ${nw?'':'<div class="thist" id="eHist"><span class="note">수정 이력 불러오는 중…</span></div>'}
+  <p class="lmsg err" id="eMsg" role="alert"></p>
+ </div>
+ <div class="acts2">${!nw&&canDel(o)?'<button type="button" class="btn dng" data-tdel="1">삭제</button><span style="flex:1"></span>':''}<button class="btn" value="x" formnovalidate>취소</button><button type="button" class="btn pri" data-tsv="1">${nw?'추가':'저장'}</button></div>`);
+ if(!nw)AX.history(o.id).then(L=>{const b=$('#eHist');if(!b)return;b.innerHTML=L&&L.length?'<b>최근 수정 이력</b>'+L.map(x=>`<div><span>${esc(new Date(x.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}))}</span><span>${esc((x.by||'').split('@')[0])}</span><span>${esc(x.act)}${x.chg&&x.chg.length?' · '+esc(x.chg.join(', ')):''}${x.note?' · '+esc(x.note):''}</span></div>`).join(''):'<span class="note">아직 수정 이력이 없습니다.</span>'}).catch(()=>{const b=$('#eHist');if(b)b.innerHTML='<span class="note">이력을 불러오지 못했습니다.</span>'})}
+const FL={n:'이름',x:'설명',s:'단계',p:'진척률',h:'절감 시간',m:'만든 곳',u:'사용자',url:'주소',g:'부서',teams:'보일 팀',f:'현장 제작'};
+async function toolSave(){const w=$('.tdf'),id=w.dataset.tid,old=id?toolById(id):null,msg=$('#eMsg'),v=x=>$(x).value.trim(),cks=n=>[...document.querySelectorAll(`input[name="${n}"]:checked`)].map(x=>x.value);
+ const same=(x,y)=>JSON.stringify([...(x||[])].sort())===JSON.stringify([...(y||[])].sort()),keep=(nw,ol)=>ol&&same(nw,ol)?ol:nw;
+ const oT=old?(old.teams&&old.teams.length?old.teams:teamsOf([old.n,old.x,old.g||[]])):null;
+ const o={...(old||{}),n:v('#eN'),x:v('#eX'),s:v('#eS'),p:Math.max(0,Math.min(100,+v('#eP')||0)),h:Math.max(0,+v('#eH')||0),m:v('#eM'),u:Math.max(0,+v('#eU')||0),url:v('#eL'),g:keep(cks('eG'),old&&old.g),teams:keep(cks('eT'),oT),f:$('#eF').checked?1:0};
+ if(!o.n){msg.textContent='툴 이름을 넣어 주세요.';$('#eN').focus();return}
+ if(!o.x){msg.textContent='무엇을 해결하는지 한 문장으로 적어 주세요.';$('#eX').focus();return}
+ if(o.url&&!/^https?:\/\/[^\s]+$/.test(o.url)){msg.textContent='툴 주소는 https:// 로 시작해야 합니다.';$('#eL').focus();return}
+ if(!o.teams.length){msg.textContent='툴 허브에 보일 팀을 하나 이상 골라 주세요.';return}
+ if(toolsNow().some(t=>t.n===o.n&&t.id!==id)){msg.textContent='같은 이름의 툴이 이미 있습니다.';$('#eN').focus();return}
+ o._chg=old?Object.keys(FL).filter(k=>k==='teams'?!same(oT,o.teams):k==='g'?!same(old.g,o.g):String(old[k]??'')!==String(o[k]??'')).map(k=>FL[k]):['신규'];o._new=!old?1:0;
+ if(old&&!o._chg.length){$('#dlg').close();return}
+ const b=document.querySelector('[data-tsv]');b.disabled=true;
+ try{const sv=await AX.saveTool(o,v('#eNote'));delete sv._new;delete sv._chg;if(toolsDB){const i=toolsDB.findIndex(t=>t.id===sv.id);if(i>-1)toolsDB[i]=sv;else toolsDB.unshift(sv)}$('#dlg').close();toolsV();toast(old?'저장했습니다':'새 툴을 추가했습니다')}
+ catch(err){msg.textContent=err.message;b.disabled=false}}
+async function toolDel(){const id=$('.tdf').dataset.tid,o=toolById(id);if(!o)return;
+ if(!confirm(`"${o.n}" 툴을 툴 허브에서 삭제할까요? 삭제 기록은 남습니다.`))return;
+ try{await AX.deleteTool(o,$('#eNote').value.trim());if(toolsDB)toolsDB=toolsDB.filter(t=>t.id!==id);$('#dlg').close();toolsV();toast('삭제했습니다')}catch(err){$('#eMsg').textContent=err.message}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tedit],[data-tadd],[data-tsv],[data-tdel],[data-login],[data-logout]');if(!b)return;const d=b.dataset;
+ if(d.login){$('#allM')&&($('#allM').hidden=true);loginOpen()}
+ if(d.logout)logoutNow();
+ if(d.tadd&&canEdit())toolDlg(null);
+ if(d.tedit&&canEdit()){const o=toolById(d.tedit);if(o)toolDlg(o)}
+ if(d.tsv)toolSave();if(d.tdel)toolDel()});
+document.addEventListener('change',e=>{if(e.target.id==='hubEd'){st.hubEdit=e.target.checked;save();toolsV()}});
 $('#firstPage').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();if(a.dataset.ld){const t=$('#ld-'+a.dataset.ld);t&&$('#firstPage').scrollTo({top:t.offsetTop-10,behavior:'smooth'})}if(a.dataset.enter){if(st.in){$('#firstPage').hidden=true;location.hash='home'}else{$('#login').hidden=false;$('#enter').focus()}}});
 const showLanding=()=>{$('#firstPage').hidden=false;$('#firstPage').scrollTop=0};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#plusM').hidden=true;$('#kbM').hidden=true}});
@@ -1919,7 +2055,7 @@ $('#instBtn').addEventListener('click',async()=>{
  dlg(`<h2>서부AX 앱으로 설치하기</h2><div class="list">${ios?`<div class="row"><div class="d">1</div><div class="b"><b>Safari로 열기</b><span>sb-ax.vercel.app 을 Safari에서 엽니다.</span></div></div><div class="row"><div class="d">2</div><div class="b"><b>공유 버튼 누르기</b><span>아래쪽 가운데 네모와 위쪽 화살표 버튼</span></div></div><div class="row"><div class="d">3</div><div class="b"><b>"홈 화면에 추가"</b><span>홈 화면에 서부AX 아이콘이 생깁니다.</span></div></div>`:`<div class="row"><div class="d">PC</div><div class="b"><b>Chrome·Edge 주소창 오른쪽의 설치 아이콘</b><span>또는 메뉴(⋮) › "앱 설치" / "서부AX 설치"</span></div></div><div class="row"><div class="d">폰</div><div class="b"><b>Chrome 메뉴(⋮) › "홈 화면에 추가"</b><span>삼성 인터넷은 메뉴 › "현재 페이지 추가" › "홈 화면"</span></div></div>`}</div><p class="note">회사에 배포된 주소(sb-ax.vercel.app)에서 설치할 수 있습니다.</p><div class="acts2"><button class="btn" value="x">확인</button></div>`)});
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(()=>{})}catch(e){}
 instV();
-themeV();topV();
+themeV();topV();meV();loadTools();
 if(!st.in||location.hash==='#intro')showLanding();
 route();
 }

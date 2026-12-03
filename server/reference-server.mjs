@@ -1,0 +1,99 @@
+// 서부AX 회사 서버 참고 구현 (Node 18+, 외부 패키지 없음)
+// - 회사 서버 담당자가 API 모양과 권한 규칙을 확인하기 위한 예시입니다. 운영에는 사내 DB·메일 서버로 바꿔 쓰세요.
+// - 실행:  AX_ORIGIN=https://sb-ax.vercel.app AX_SECRET=아무긴문자열 node server/reference-server.mjs
+// - 인증 메일 대신 서버 콘솔에 코드를 출력합니다. 데이터는 server/data.json 에 저장됩니다.
+import http from 'node:http';
+import { createHash, randomBytes, randomInt } from 'node:crypto';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+
+const PORT = +process.env.PORT || 8787;
+const ORIGIN = process.env.AX_ORIGIN || 'http://localhost:5173';   // 서부AX 화면 주소만 허용
+const DOMAIN = process.env.AX_DOMAIN || 'sbfeed.co.kr';
+const SECRET = process.env.AX_SECRET || randomBytes(16).toString('hex');
+const FILE = new URL('./data.json', import.meta.url);
+const H = s => createHash('sha256').update(s + SECRET).digest('hex');
+
+// users: 로그인 허용 명단. 비어 있으면 회사 도메인 메일 누구나 editor 로 들어옵니다.
+let db = existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : { users: {}, codes: {}, sessions: {}, tools: [], log: [] };
+const SEED = new URL('./seed-tools.json', import.meta.url);
+if (!db.tools.length && existsSync(SEED)) db.tools = JSON.parse(readFileSync(SEED, 'utf8'));   // 처음 한 번: 지금 툴 허브 목록으로 시작
+const persist = () => writeFileSync(FILE, JSON.stringify(db, null, 1));
+
+const send = (res, code, body) => {
+  res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': ORIGIN,
+    'Access-Control-Allow-Credentials': 'true', 'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS', 'Vary': 'Origin' });
+  res.end(body === undefined ? '' : JSON.stringify(body));
+};
+const err = (res, code, message) => send(res, code, { message });
+const body = req => new Promise(r => { let s = ''; req.on('data', c => { s += c; if (s.length > 1e5) req.destroy(); }); req.on('end', () => { try { r(JSON.parse(s || '{}')); } catch { r({}); } }); });
+const who = req => { const t = (req.headers.authorization || '').replace(/^Bearer /, ''); const s = t && db.sessions[H(t)];
+  if (!s || s.exp < Date.now()) return null; const u = db.users[s.email]; return u && u.active !== false ? u : null; };
+
+const STAGES = ['아이디어', 'PoC', '시범', '정착'];
+const clean = t => ({ n: String(t.n || '').trim().slice(0, 40), x: String(t.x || '').trim().slice(0, 200),
+  g: (Array.isArray(t.g) ? t.g : []).map(String).slice(0, 10), s: STAGES.includes(t.s) ? t.s : 'PoC',
+  p: Math.max(0, Math.min(100, +t.p || 0)), h: Math.max(0, +t.h || 0), m: String(t.m || '').slice(0, 40),
+  u: Math.max(0, +t.u || 0), f: t.f ? 1 : 0, teams: (Array.isArray(t.teams) ? t.teams : []).map(String).slice(0, 30),
+  url: /^https?:\/\/\S+$/.test(t.url || '') ? t.url : '' });
+const FL = { n: '이름', x: '설명', s: '단계', p: '진척률', h: '절감 시간', m: '만든 곳', u: '사용자', url: '주소', g: '부서', teams: '보일 팀', f: '현장 제작' };
+const log = (tool, act, by, note, before) => db.log.push({ id: tool.id, n: tool.n, act, by, note: String(note || '').slice(0, 100), at: new Date().toISOString(),
+  chg: before ? Object.keys(FL).filter(k => JSON.stringify(before[k]) !== JSON.stringify(tool[k])).map(k => FL[k]) : [act] });
+const rate = {};   // 인증 코드 요청 제한: 이메일당 10분에 3번
+const limited = k => { const now = Date.now(); rate[k] = (rate[k] || []).filter(t => now - t < 6e5); if (rate[k].length >= 3) return true; rate[k].push(now); return false; };
+
+http.createServer(async (req, res) => {
+  if (req.method === 'OPTIONS') return send(res, 204);
+  const url = new URL(req.url, 'http://x'), p = url.pathname.replace(/^\/v1/, '');
+  try {
+    if (p === '/auth/code' && req.method === 'POST') {
+      const { email = '' } = await body(req), e = String(email).toLowerCase().trim();
+      if (!new RegExp(`^[a-z0-9._-]+@${DOMAIN.replace('.', '\\.')}$`).test(e)) return err(res, 400, `@${DOMAIN} 메일만 로그인할 수 있습니다`);
+      if (limited(e)) return err(res, 429, '잠시 후 다시 시도해 주세요');
+      if (Object.keys(db.users).length && !db.users[e]) return send(res, 200, { ok: true });   // 명단에 없어도 같은 응답 (계정 존재 여부 숨김)
+      if (!db.users[e]) db.users[e] = { email: e, name: e.split('@')[0], team: '', role: 'editor', active: true };
+      const code = String(randomInt(0, 1e6)).padStart(6, '0');
+      db.codes[e] = { h: H(code), exp: Date.now() + 6e5, tries: 0 }; persist();
+      console.log(`[인증 코드] ${e} → ${code}   (운영 시 사내 메일로 발송)`);
+      return send(res, 200, { ok: true });
+    }
+    if (p === '/auth/verify' && req.method === 'POST') {
+      const { email = '', code = '' } = await body(req), e = String(email).toLowerCase(), c = db.codes[e];
+      if (!c || c.exp < Date.now() || c.tries >= 5) return err(res, 400, '인증 코드가 만료되었습니다. 다시 받아 주세요');
+      if (c.h !== H(String(code))) { c.tries++; persist(); return err(res, 400, '인증 코드가 맞지 않습니다'); }
+      delete db.codes[e]; const token = randomBytes(32).toString('hex');
+      db.sessions[H(token)] = { email: e, exp: Date.now() + 12 * 36e5 }; persist();
+      const u = db.users[e]; return send(res, 200, { token, user: { email: u.email, name: u.name, team: u.team, role: u.role } });
+    }
+    if (p === '/auth/logout' && req.method === 'POST') { const t = (req.headers.authorization || '').replace(/^Bearer /, ''); delete db.sessions[H(t)]; persist(); return send(res, 204); }
+    if (p === '/auth/me') { const u = who(req); return u ? send(res, 200, { email: u.email, name: u.name, team: u.team, role: u.role }) : err(res, 401, '로그인이 필요합니다'); }
+
+    if (p === '/tools' && req.method === 'GET') return send(res, 200, db.tools.filter(t => !t.deleted).map(({ deleted, ...t }) => t));
+    const m = p.match(/^\/tools(?:\/([^/]+))?(\/history)?$/);
+    if (m) {
+      const u = who(req); if (!u) return err(res, 401, '로그인이 필요합니다');
+      const id = m[1] && decodeURIComponent(m[1]), cur = id && db.tools.find(t => t.id === id && !t.deleted);
+      if (m[2]) return cur ? send(res, 200, db.log.filter(l => l.id === id).slice(-10).reverse()) : err(res, 404, '없는 툴입니다');
+      if (u.role === 'viewer') return err(res, 403, '수정 권한이 없습니다');
+      const b = await body(req), stamp = { by: u.email, at: new Date().toISOString() };
+      if (req.method === 'POST' && !id) {
+        const t = { id: 't' + Date.now().toString(36), ...clean(b.tool || {}), createdBy: u.email, upd: stamp };
+        if (!t.n || !t.x) return err(res, 400, '이름과 설명은 꼭 넣어 주세요');
+        if (db.tools.some(x => !x.deleted && x.n === t.n)) return err(res, 409, '같은 이름의 툴이 이미 있습니다');
+        db.tools.unshift(t); log(t, '추가', u.email, b.note); persist(); return send(res, 201, t);
+      }
+      if (!cur) return err(res, 404, '없는 툴입니다');
+      if (req.method === 'PUT') {
+        const before = { ...cur }, nt = { ...cur, ...clean(b.tool || {}), upd: stamp };
+        if (!nt.n || !nt.x) return err(res, 400, '이름과 설명은 꼭 넣어 주세요');
+        if (db.tools.some(x => !x.deleted && x.n === nt.n && x.id !== id)) return err(res, 409, '같은 이름의 툴이 이미 있습니다');
+        Object.assign(cur, nt); log(cur, '수정', u.email, b.note, before); persist(); return send(res, 200, cur);
+      }
+      if (req.method === 'DELETE') {
+        if (u.role !== 'admin' && cur.createdBy !== u.email) return err(res, 403, '삭제는 관리자나 만든 사람만 할 수 있습니다');
+        cur.deleted = true; cur.upd = stamp; log(cur, '삭제', u.email, b.note); persist(); return send(res, 204);
+      }
+    }
+    err(res, 404, '없는 주소입니다');
+  } catch (e) { console.error(e); err(res, 500, '서버 오류'); }
+}).listen(PORT, () => console.log(`서부AX 참고 서버: http://localhost:${PORT}  (허용 화면 주소 ${ORIGIN})`));
