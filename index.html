@@ -1208,9 +1208,9 @@ body.kb .tabbar{display:none}
   </div>
  </section>
 
- <!-- 직원 목소리 -->
+ <!-- 열린 제안 -->
  <section class="view" id="v-voice">
-  <h1>직원 목소리</h1>
+  <h1>열린 제안</h1>
   <p class="sub">일하면서 막히는 점, AI로 바꾸고 싶은 업무, 회사에 하고 싶은 말을 남겨 주세요. 담당 부서가 검토하고 처리 상태를 공개합니다.</p>
   <div class="grid2" style="margin-top:0;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)">
    <div class="panel" style="align-self:start">
@@ -1402,9 +1402,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const ic={home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',challenge:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',tools:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',ai:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',progress:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',learn:'<path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v6c3 2.5 9 2.5 12 0v-6"/>',rules:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',voice:'<path d="M4 5h16v11H9l-5 4z"/>'};
 document.querySelectorAll('form.askbox').forEach(f=>{const i=f.dataset.i;f.innerHTML=`<div class="atts" data-atts="${i}"></div><div class="ar"><label for="${i}" class="sr">물어보세요</label><textarea id="${i}" rows="1" placeholder="${f.dataset.ph}"></textarea><button class="send" type="submit" aria-label="보내기"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 11.5L21 3l-6.5 18-3.2-7.3z"/></svg></button></div><div class="ab"><button type="button" class="ib" data-plus="${i}" aria-label="기능 더보기" aria-haspopup="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="ib" data-attach="${i}" aria-label="파일 첨부"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11.5l-8.3 8.3a5 5 0 01-7-7L13 4.5a3.3 3.3 0 014.7 4.7l-8.3 8.3a1.7 1.7 0 01-2.4-2.4l7.6-7.6"/></svg></button><button type="button" class="mac" data-mac="${i}"><kbd>Alt</kbd>매크로</button></div>`});
 ic.spirit='<path d="M12 3l9 16H3z"/><path d="M12 9.5l3.6 6.5H8.4z"/>';ic.time='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';ic.box='<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>';ic.search='<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>';
-const menu=[['home','홈'],['spirit','서부 Core-Value'],['box','내 AX폴더'],['search','검색'],['challenge','AX 챌린지'],['time','시간 분석'],['tools','AX 툴 허브'],['ai','AI 업무도구'],['progress','AX 추진현황'],['learn','배움·사례'],['rules','AX 원칙'],['voice','직원 목소리']];
+const menu=[['home','홈'],['spirit','서부 Core-Value'],['box','내 AX폴더'],['search','검색'],['challenge','AX 챌린지'],['time','시간 분석'],['tools','AX 툴 허브'],['ai','AI 업무도구'],['progress','AX 추진현황'],['learn','배움·사례'],['rules','AX 원칙'],['voice','열린 제안']];
 // 서부 가치관 기준 메뉴 구조: 기본 메뉴 + 5대 가치별 실천 메뉴
-const VG=[['정직','기본이다','#8cc0f5',0,['rules','progress']],['성실','자산이다','#5fd1ab',1,['learn']],['섬김','존중이다','#f59b9b',2,['voice']],['창의','미래이다','#f7b955',3,['challenge']],['도전','기회창출이다','#b0a8f5',4,['tools','ai']]];
+const VG=[['정직','기본이다','#8cc0f5',0,['rules','progress']],['성실','자산이다','#5fd1ab',1,['learn']],['창의','미래이다','#f7b955',3,['challenge']],['도전','기회창출이다','#b0a8f5',4,['tools','ai']],['섬김','존중이다','#f59b9b',2,['voice']]];
 const VTOP=['home','spirit','box','search'];
 const VMAP={rules:[0,1],progress:[0,0],time:[3,0],learn:[1,2],voice:[2,0],challenge:[3,0],tools:[4,1],ai:[4,1],onboard:[1,2]};
 const VWHY={rules:'AI를 쓸 때도 사실과 의견을 구분하고, 정보를 지키는 기준입니다.',progress:'정착률과 중단된 과제까지 숨기지 않고 공개합니다.',time:'내 시간을 정직하게 돌아보고, 더 좋은 방법을 찾을 곳을 고릅니다.',learn:'교육과 사례로 함께 배우고, 배운 것을 팀에 공유합니다.',voice:'직원의 목소리를 끝까지 듣고 응답합니다.',challenge:'더 좋은 방법을 고민해 문제로 정의하고 제안합니다.',tools:'AX 기반으로 일하는 방식을 바꾸는 도구를 함께 만듭니다.',ai:'반복업무는 AI 팀원에게 맡기고 더 가치 있는 일에 집중합니다.',onboard:'신입 직원이 교육에 적극 참여하고 빠르게 자리 잡도록 돕습니다.'};
@@ -2002,7 +2002,7 @@ const TMSTD={
 const tmSi=t=>{const [a,b]=t.split(':').map(Number);return (a*60+b-360)/30};
 function tmGhost(team){const B=TMSTD[team];if(!B)return {};const G={};for(let d=0;d<5;d++){[...B,...TMSTD_COMMON].forEach(([s,e,c,t])=>{for(let i=tmSi(s);i<tmSi(e);i++)G[d+'-'+i]={c,t}});if(d===0)G['0-'+tmSi('08:30')]={c:'o0',t:'월요모임'}}return G}
 const TMS=[...Array(36)].map((_,i)=>{const m=360+i*30,f=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');return [f(m),f(m+30)]});
-const tmAx={'이동시간':['방문일지 음성 보고서','이동 중 말로 남기면 보고서가 됩니다'],'일상업무':['AI 업무도구','메일·단순 문의 답변 초안을 AI로'],'영업행정업무':['영업 인센티브 정산 · 매출DB','정산과 집계를 자동으로'],'재고·출하관리':['벌크차 배차·사료빈 연계','재고·출하 정보를 미리 받기'],'인사업무':['사내 지식 Q&A','규정·절차 질문을 AI로'],'프로젝트발표':['문서 생성','발표 자료 초안을 AI로'],'컨설팅준비':['손익×생산성 통합관리','농장 진단 자료를 자동으로'],'무가치한 업무':['AX 챌린지','없앨 수 있는지부터 따져 보기'],'직접하지 않아도 되는 업무':['AX 챌린지','위임하거나 자동화할 후보'],'중복 업무':['매출DB 주간 업데이트','같은 데이터는 한 번만 입력'],'오류/시스템의 결함':['직원 목소리','전산팀에 개선 제안'],'불필요한 보고서':['주간보고 자동 취합','보고서를 자동으로 모으기'],'불필요한 회의':['회의록 자동 요약','결정과 할 일만 남기기'],'대기시간':['AX 챌린지','기다리게 만드는 원인 찾기']};
+const tmAx={'이동시간':['방문일지 음성 보고서','이동 중 말로 남기면 보고서가 됩니다'],'일상업무':['AI 업무도구','메일·단순 문의 답변 초안을 AI로'],'영업행정업무':['영업 인센티브 정산 · 매출DB','정산과 집계를 자동으로'],'재고·출하관리':['벌크차 배차·사료빈 연계','재고·출하 정보를 미리 받기'],'인사업무':['사내 지식 Q&A','규정·절차 질문을 AI로'],'프로젝트발표':['문서 생성','발표 자료 초안을 AI로'],'컨설팅준비':['손익×생산성 통합관리','농장 진단 자료를 자동으로'],'무가치한 업무':['AX 챌린지','없앨 수 있는지부터 따져 보기'],'직접하지 않아도 되는 업무':['AX 챌린지','위임하거나 자동화할 후보'],'중복 업무':['매출DB 주간 업데이트','같은 데이터는 한 번만 입력'],'오류/시스템의 결함':['열린 제안','전산팀에 개선 제안'],'불필요한 보고서':['주간보고 자동 취합','보고서를 자동으로 모으기'],'불필요한 회의':['회의록 자동 요약','결정과 할 일만 남기기'],'대기시간':['AX 챌린지','기다리게 만드는 원인 찾기']};
 const tmKeep=['조직문화','휴식'],tmSelf=['개인업무(관공서,은행,병원,흡연 등)','인터넷검색(업무外)','잡담','기타'];
 const tmQ=[['q1','Q1. 시간 분석을 하며 느낀 반성과 깨달음은?'],['q2','Q2. 공헌하는 시간을 위해 바꿔야 할 습관, 도움받거나 제안하고 싶은 것은?'],['q3','Q3. 내일부터 무엇이 바뀌고, 매달 무엇을 재서 점검할까요? (목표값)']];
 const tmTabs=[['log','기록'],['ana','분석'],['ax','AX로 줄이기'],['how','작성 방법']];
@@ -2095,7 +2095,7 @@ const SPV=[
   ['중간보고 결과 공유','업무 진행 시 **중간 보고를 철저히** 하며 **진행 결과를 관련자에게 공유**한다.',['진행상황 실시간 공유','공유 문서로 투명하게']],
   ['약속·마감 준수','**약속 시간, 마감 기한**을 **반드시 준수**한다.',['지연 땐 사전 알림','완료 기준을 먼저 합의']],
   ['행사·교육 적극 참여','공식 행사, 교육 프로그램 등에 **적극적으로 참여**한다.',['배운 것을 팀에 공유','AI·디지털 역량 꾸준히 학습']]]},
- {k:'섬김',s:'섬김은 존중이다!',d:'**진정성**을 가지고 **고객, 직원, 사회가 잘 되도록** 돕습니다.',c:['#F7C1C1','#FCEBEB','#A32D2D','#791F1F'],ax:['직원 목소리','voice','서로의 의견을 듣고 응답하기'],p:[
+ {k:'섬김',s:'섬김은 존중이다!',d:'**진정성**을 가지고 **고객, 직원, 사회가 잘 되도록** 돕습니다.',c:['#F7C1C1','#FCEBEB','#A32D2D','#791F1F'],ax:['열린 제안','voice','서로의 의견을 듣고 응답하기'],p:[
   ['예의와 알맞은 호칭','직원 간에 대화를 할 때는 **예의를 갖추고 알맞은 호칭**을 사용한다.',['메신저·메일도 존중 어투','회의에선 끝까지 경청']],
   ['밝게 먼저 인사','구성원, 고객에게 **밝은 목소리로 먼저 인사**한다.',['온·오프라인 먼저 인사','감사·칭찬을 자주 표현']],
   ['협력업체와 상생 실행','고객 및 협력업체와 **상생할 수 있는 방법**을 찾아 **실행**한다.',['협력사 의견 정기 청취','ESG·지역사회 함께 성장']]]},
