@@ -403,6 +403,44 @@ select.tb{font-size:14px;padding-right:8px}
 .sgrp{margin-bottom:22px}
 .sgrp h2{font-size:16px;color:var(--mut)}
 mark{background:var(--yt);color:inherit;border-radius:3px}
+/* 조직도 툴 허브 */
+.hubbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.hubbar .seg button{min-width:72px}
+.orgmap{display:grid;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.og{display:grid;grid-template-columns:150px minmax(0,1fr);border-bottom:1px solid var(--line)}
+.og:last-child{border-bottom:0}
+.ogt{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;padding:10px}
+.ogh{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:10px 14px;background:var(--pan);border-right:1px solid var(--line)}
+.ogh b{font-size:15px}.ogh span{font-size:12px;color:var(--mut);white-space:nowrap}
+.ogall .ogh{background:var(--gt)}
+.tm{display:grid;gap:4px;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px;cursor:pointer;text-align:left;color:var(--ink)}
+.tm:hover{border-color:var(--g)}
+.tm.ta{border-style:dashed}
+.tm.on{border:2px solid var(--gd);padding:7px 9px;background:var(--gt)}
+.tmn{font-weight:700;font-size:14px;display:flex;gap:6px;align-items:baseline}.tmn small{font-weight:400;font-size:12px;color:var(--mut)}
+.tmc{font-size:12px;color:var(--mut)}.tmc em{font-style:normal;font-weight:900;font-size:15px;color:var(--g);margin-right:3px}
+.stbar{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--line)}.stbar i{display:block;height:100%}
+.stbar.big{height:12px;border-radius:6px;margin:14px 0 8px}
+.tpanel{margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg);scroll-margin-top:70px}
+.tph{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
+.tph h2{margin:2px 0 0;font-size:26px;font-weight:900}
+.tpk{display:grid;grid-template-columns:repeat(4,minmax(0,auto));gap:20px}
+.tpk div{border-top:2px solid var(--ink);padding-top:6px;min-width:84px}
+.tpk b{display:block;font-size:24px;font-weight:900;white-space:nowrap}.tpk b small{font-size:13px;font-weight:700;margin-left:2px}
+.tpk span{font-size:12px;color:var(--mut)}
+.tpl{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.tps{font-size:16px;margin:22px 0 10px;display:flex;gap:6px;align-items:center}.tps span{font-size:13px;background:var(--pan);border-radius:10px;padding:0 8px;color:var(--mut)}
+.prep{display:grid;gap:6px}
+.pr1{display:grid;grid-template-columns:auto minmax(0,10em) minmax(0,1fr) 90px 3em;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px;cursor:pointer;text-align:left;color:var(--ink);font-size:14px}
+.pr1:hover{border-color:var(--g)}
+.pr1 b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pd{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.pb i{display:block;height:100%;background:var(--g)}
+.pp{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+.tcta{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px dashed var(--g);border-radius:12px;padding:14px 16px;background:var(--gt)}
+.tcta b{display:block}.tcta span{font-size:14px;color:var(--mut)}
+@media(max-width:760px){.og{grid-template-columns:minmax(0,1fr)}.ogh{flex-direction:row;justify-content:space-between;align-items:baseline;border-right:0;border-bottom:1px solid var(--line);padding:8px 12px}.ogt{grid-template-columns:repeat(2,minmax(0,1fr))}.tpk{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.pr1{grid-template-columns:auto minmax(0,1fr) 3em}.pr1 .pd,.pr1 .pb{display:none}}
+
 /* 앱 설치 배너 */
 .inst{margin-top:24px;display:flex;align-items:center;gap:14px;border:1px solid #cfe0fb;border-radius:16px;padding:14px 16px;background:linear-gradient(90deg,#f3f8ff,#eefbfd)}
 .inst[hidden]{display:none}
@@ -776,9 +814,12 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
     <button class="btn pri" type="submit">등록 (PoC 단계로 시작)</button>
    </form>
   </details>
-  <div class="filters"><input class="search" id="tq" placeholder="툴 이름·기능 검색" aria-label="툴 검색"></div>
-  <div class="filters" id="tf"></div>
-  <div class="cards" id="toolList"></div>
+  <div class="hubbar"><div class="seg" role="group" aria-label="보기 방식"><button type="button" data-hm="org">부서별</button><button type="button" data-hm="list">전체 목록</button></div><input class="search" id="tq" placeholder="툴 이름·기능 검색" aria-label="툴 검색"></div>
+  <div id="hubOrg">
+   <div class="orgmap" id="orgMap"></div>
+   <div class="tpanel" id="teamPanel"></div>
+  </div>
+  <div id="hubList"><div class="filters" id="tf"></div><div class="cards" id="toolList"></div></div>
  </section>
 
  <!-- AI 업무도구 -->
@@ -1156,7 +1197,7 @@ const landed=()=>{const T=allTools(),l=T.filter(t=>t[3]==='정착').length;retur
 $('#nav').innerHTML=menu.map(([k,n])=>`<a href="#${k}" data-k="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ic[k]}</svg>${n}</a>`).join('');
 const dOpts=d=>depts.map(x=>`<option${x===d?' selected':''}>${x}</option>`).join('');
 $('#dept').innerHTML=dOpts(st.dept);$('#cd').innerHTML=dOpts(st.dept);$('#td').innerHTML=dOpts(st.dept);
-const card=t=>`<div class="card"><div class="tags"><span class="tag s-${t[3]}">${t[3]}</span>${t[8]?'<span class="tag t-field">현장 제작</span>':''}${t[2].length>5?'<span class="tag">전사</span>':t[2].map(d=>`<span class="tag">${esc(d)}</span>`).join('')}</div><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p><div class="foot"><span>${esc(t[6])}${t[7]?` · 주간 ${t[7]}명`:''}</span><button class="btn sm${t[3]==='정착'||t[3]==='시범'?' pri':''}" data-open="${esc(t[0])}">${t[3]==='정착'||t[3]==='시범'?'열기':'진행 보기'}</button></div></div>`;
+const card=t=>`<div class="card"><div class="tags"><span class="tag s-${t[3]}">${t[3]}</span>${t[8]?'<span class="tag t-field">현장 제작</span>':''}${teamTags(t)}</div><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p><div class="foot"><span>${esc(t[6])}${t[7]?` · 주간 ${t[7]}명`:''}</span><button class="btn sm${t[3]==='정착'||t[3]==='시범'?' pri':''}" data-open="${esc(t[0])}">${t[3]==='정착'||t[3]==='시범'?'열기':'진행 보기'}</button></div></div>`;
 function home(){
  const T=allTools(),cnt=stages.map(s=>T.filter(t=>t[3]===s)),L=landed();
  $('#lineSum').textContent=`정착률 ${L.r}% · 정착 ${L.l} ÷ 결론 난 과제 ${L.l+L.f}`;
@@ -1189,7 +1230,74 @@ function challengeV(){
  $('#ideaSum').textContent=`${I.length}건 · 공감 많은 순`;
  $('#ideaList').innerHTML=I.map(x=>`<div class="row"><div class="d">${x.v}<small>공감</small></div><div class="b"><b>${esc(x.w)} · ${esc(x.s)}</b><span>${esc(x.d)} · 주 ${x.m}분 · ${esc(x.meth)} · 예상 ${x.r}% 절감</span></div><button class="btn sm${st.vliked.includes(x.id)?' pri':''}" data-iv="${x.id}">공감</button></div>`).join('');
 }
+// ---- 조직도 기반 툴 허브 (2026.11 조직 기준, 이름은 넣지 않음) ----
+const ALL='전사';
+const org=[
+ {g:'경영진·공통',lead:'',teams:[['경영진',3]]},
+ {g:'경영관리부문',lead:'이사',teams:[['경영기획팀',2],['재무팀',3],['구매팀',2],['사업지원/법무팀',4],['전산팀',2]]},
+ {g:'계열화사업',lead:'상무이사',teams:[['양돈사료판매팀',2],['FC사업본부',8,'1·2·3팀']]},
+ {g:'생산연구부문',lead:'상무이사',teams:[['생산본부',1],['생산공무팀',3],['연구개발팀',4],['마케팅팀',2]]},
+ {g:'품질경영',lead:'',teams:[['품질경영팀',3]]}];
+const SALES=['FC사업본부','양돈사료판매팀'];
+const toolTeams={
+ 'Farm-Link 익월 매출예측':[...SALES,'생산본부','마케팅팀','경영진'],
+ '영업 인센티브 정산':[...SALES,'재무팀'],
+ '거래처 RISK 관리':[...SALES,'재무팀','경영기획팀'],
+ '손익×생산성 통합관리':['마케팅팀',...SALES,'경영진'],
+ '사료가격 대시보드':['마케팅팀','경영기획팀','경영진'],
+ '매출DB 주간 업데이트':['마케팅팀','경영기획팀','전산팀'],
+ '서부 세일즈포스':[...SALES],
+ '방역 AX 통합패키지':[...SALES,'품질경영팀'],
+ '피드쏠 FEEDSOL':['마케팅팀',...SALES,'연구개발팀','전산팀'],
+ '양계 시황 리포트':[ALL],
+ '대리점 파트너 관리':[...SALES],
+ 'TCI 조직 분석':['경영기획팀','경영진'],
+ '원료 성적서 판독':['품질경영팀','구매팀'],
+ '배합 일일보고 자동화':['생산본부','생산공무팀'],
+ '사양시험 데이터 정리':['연구개발팀'],
+ '회의록 자동 요약':['경영기획팀','마케팅팀','경영진'],
+ '사내 지식 Q&A':[ALL],
+ '방문일지 음성 보고서':[...SALES],
+ '원료 시세·환율 모니터':['구매팀','재무팀','마케팅팀','경영진'],
+ '클레임·VOC 접수함':['품질경영팀',...SALES],
+ '가축질병 발생 알림':[...SALES,'품질경영팀'],
+ '주간보고 자동 취합':['경영기획팀','마케팅팀','경영진'],
+ '업계·경쟁사 아침 브리핑':['마케팅팀','경영기획팀','경영진'],
+ '벌크차 배차·사료빈 연계':['생산본부',...SALES],
+ '채권·여신 알림':['재무팀',...SALES],
+ '제품 지식 퀴즈·온보딩':['마케팅팀','연구개발팀',...SALES],
+ 'HACCP·품질 점검 디지털화':['품질경영팀','생산공무팀']};
+const grpTeams={마케팅:['마케팅팀'],영업:SALES,생산:['생산본부','생산공무팀'],품질:['품질경영팀'],'R&D':['연구개발팀'],경영지원:['경영기획팀','재무팀','구매팀','사업지원/법무팀','전산팀']};
+const teamsOf=t=>toolTeams[t[0]]||[...new Set(t[2].flatMap(g=>grpTeams[g]||[]))];
+const isAll=t=>teamsOf(t).includes(ALL);
+const teamTools=(tm,wAll)=>allTools().filter(t=>teamsOf(t).includes(tm)||(wAll&&isAll(t)));
+const stOrd=['정착','시범','PoC','아이디어'];
+const stBar=T=>`<span class="stbar">${stOrd.map(s=>{const n=T.filter(t=>t[3]===s).length;return n?`<i style="flex:${n};background:${sCol[s]}" title="${s} ${n}개"></i>`:''}).join('')}</span>`;
+const teamTags=t=>{const m=teamsOf(t);if(m.includes(ALL))return '<span class="tag">전사 공통</span>';const v=m.filter(x=>x!=='경영진');return v.slice(0,2).map(x=>`<span class="tag">${esc(x)}</span>`).join('')+(v.length>2?`<span class="tag">외 ${v.length-2}</span>`:'')};
+function orgV(){
+ const q=$('#tq').value.trim(),wAll=st.hubAll!==false;
+ if(!st.team)st.team=(grpTeams[st.dept]||['마케팅팀'])[0];
+ $('#orgMap').innerHTML=org.map(o=>{const ppl=o.teams.reduce((a,x)=>a+x[1],0)+(o.lead?1:0);
+  return `<div class="og"><div class="ogh"><b>${o.g}</b><span>${ppl}명${o.lead?` · 부문장 ${o.lead}`:''}</span></div><div class="ogt">${(o.g==='경영진·공통'?[...o.teams]:o.teams).map(([n,c,sub])=>{const T=teamTools(n,false);
+   return `<button type="button" class="tm${st.team===n?' on':''}" data-team="${esc(n)}" aria-pressed="${st.team===n}"><span class="tmn">${esc(n)}${sub?`<small>${sub}</small>`:''}</span><span class="tmc"><em>${T.length}</em>툴 · ${c}명</span>${stBar(T)}</button>`}).join('')}${o.g==='경영진·공통'?`<button type="button" class="tm ta${st.team===ALL?' on':''}" data-team="${ALL}"><span class="tmn">전사 공통 툴<small>모든 팀</small></span><span class="tmc"><em>${allTools().filter(isAll).length}</em>툴 · 42명</span>${stBar(allTools().filter(isAll))}</button>`:''}</div></div>`}).join('');
+ const tm=st.team,grp=(org.find(o=>o.teams.some(x=>x[0]===tm))||{g:'전사'}).g,ppl=(org.flatMap(o=>o.teams).find(x=>x[0]===tm)||[,42])[1];
+ let T=(tm===ALL?allTools().filter(isAll):teamTools(tm,wAll)).filter(t=>!q||(t[0]+t[1]).includes(q));
+ const own=T.filter(t=>!isAll(t)),now=T.filter(t=>t[3]==='정착'||t[3]==='시범'),prep=T.filter(t=>t[3]==='PoC'||t[3]==='아이디어');
+ const hrs=T.reduce((a,t)=>a+t[5],0);
+ $('#teamPanel').innerHTML=`<div class="tph"><div><span class="note">${grp}</span><h2>${esc(tm)}</h2></div>
+  <div class="tpk"><div><b>${now.length}</b><span>지금 쓸 수 있는 툴</span></div><div><b>${prep.length}</b><span>준비 중</span></div><div><b>${hrs}<small>시간</small></b><span>월 절감(추정)</span></div><div><b>${ppl}<small>명</small></b><span>구성원</span></div></div></div>
+  ${T.length?stBar(T).replace('stbar','stbar big'):''}
+  <div class="tpl"><div class="legend" style="margin:0">${stOrd.map(s=>`<span><i style="background:${sCol[s]}"></i>${s}</span>`).join('')}</div>${tm!==ALL?`<label class="chk" style="font-size:14px"><input type="checkbox" id="hubAll"${wAll?' checked':''}>전사 공통 툴 함께 보기</label>`:''}</div>
+  ${now.length?`<h3 class="tps">지금 쓸 수 있어요 <span>${now.length}</span></h3><div class="cards">${now.map(card).join('')}</div>`:''}
+  ${prep.length?`<h3 class="tps">준비 중 <span>${prep.length}</span></h3><div class="prep">${prep.map(t=>`<button type="button" class="pr1" data-open="${esc(t[0])}"><span class="tag s-${t[3]}">${t[3]}</span><b>${esc(t[0])}</b><span class="pd">${esc(t[1])}</span><span class="pb"><i style="width:${t[4]}%"></i></span><span class="pp">${t[4]}%</span></button>`).join('')}</div>`:''}
+  ${tm!==ALL&&own.length<2?`<div class="tcta"><div><b>${esc(tm)}의 AX 과제를 찾아보세요</b><span>${own.length?'이 팀만을 위한 툴이 아직 1개뿐입니다.':'이 팀만을 위한 툴이 아직 없습니다.'} 반복 업무를 쪼개 보면 첫 과제가 나옵니다.</span></div><a class="btn pri" href="#challenge" style="display:inline-flex;align-items:center;text-decoration:none">문제 정의하기</a></div>`:''}
+  ${!T.length?'<div class="empty">찾는 툴이 없습니다.</div>':''}`;
+}
 function toolsV(){
+ const m=st.hubMode||'org';
+ document.querySelectorAll('[data-hm]').forEach(b=>{b.classList.toggle('on',b.dataset.hm===m);b.setAttribute('aria-pressed',b.dataset.hm===m)});
+ $('#hubOrg').hidden=m!=='org';$('#hubList').hidden=m==='org';
+ if(m==='org'){orgV();return}
  const fs=['전체','내 부서','현장 제작',...stages];
  $('#tf').innerHTML=fs.map(f=>`<button class="chip${f===st.tf?' on':''}" data-tf="${f}">${f}</button>`).join('');
  const q=$('#tq').value.trim();
@@ -1355,6 +1463,7 @@ function route(){
 window.addEventListener('hashchange',route);
 $('#dept').addEventListener('change',e=>{st.dept=e.target.value;save();route()});
 $('#tq').addEventListener('input',toolsV);
+document.addEventListener('change',e=>{if(e.target.id==='hubAll'){st.hubAll=e.target.checked;save();orgV()}});
 $('#gt').addEventListener('change',rulesV);
 ['#cw','#cd','#cm','#cr'].forEach(s=>$(s).addEventListener('input',painV));
 $('#steps').addEventListener('input',e=>{const t=e.target,i=t.dataset.si;if(i===undefined)return;const f=+t.dataset.sf;st.steps[i][f]=f===0?t.value:+t.value;if(f===2)t.nextElementSibling.textContent=t.value;save();painV()});
@@ -1397,6 +1506,8 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#dlg a')&&$('#dlg').open)$('#dlg').close();
  const a=e.target.closest('a[data-cq]');if(a){navigator.clipboard?.writeText(a.dataset.cq).catch(()=>{});toast('질문을 복사했습니다. Gemini에 붙여 넣으세요')}
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.team){st.team=d.team;save();orgV();if(innerWidth<760)$('#teamPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+ if(d.hm){st.hubMode=d.hm;save();toolsV()}
  if(d.gt){st.gtab=st.gtab||{};st.gtab[st.mode]=+d.gt;save();guideV()}
  if(d.mode){st.mode=d.mode;save();if(location.hash==='#chat'){st.cur=null;location.hash='home'}else hubV()}
  if(d.model){st.model=d.model;save();hubV();topV()}
