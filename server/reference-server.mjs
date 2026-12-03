@@ -111,6 +111,22 @@ http.createServer(async (req, res) => {
         return send(res, 200, t);
       }
     }
+    // 양돈·양계 산지 시세 (담당자 매일 입력). 읽기는 누구나, 쓰기는 editor 이상
+    if (p === '/indicators/manual') {
+      db.ind = db.ind || {};
+      if (req.method === 'GET') return send(res, 200, db.ind);
+      if (req.method === 'POST') {
+        const u = who(req); if (!u) return err(res, 401, '로그인이 필요합니다'); if (u.role === 'viewer') return err(res, 403, '입력 권한이 없습니다');
+        const b = await body(req), d = String(b.d || ''), ok = ['pig', 'egg_l', 'broiler', 'spent'];
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return err(res, 400, '기준일을 확인해 주세요');
+        for (const [k, v] of Object.entries(b.values || {})) {
+          if (!ok.includes(k) || !(+v > 0 && +v < 1e7)) continue;
+          db.ind[k] = (db.ind[k] || []).filter(x => x.d !== d); db.ind[k].push({ d, v: +v, src: String(b.src || '').slice(0, 60), by: u.email });
+          db.ind[k].sort((a, c) => a.d.localeCompare(c.d)); db.ind[k] = db.ind[k].slice(-400);
+        }
+        persist(); return send(res, 200, db.ind);
+      }
+    }
     if (p === '/tools' && req.method === 'GET') return send(res, 200, db.tools.filter(t => !t.deleted).map(({ deleted, ...t }) => t));
     const m = p.match(/^\/tools(?:\/([^/]+))?(\/history)?$/);
     if (m) {
