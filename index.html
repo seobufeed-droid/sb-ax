@@ -440,9 +440,18 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
 .spchip b{font-size:17px;font-weight:800;color:var(--s)}.spchip span{font-size:12px;color:var(--mut)}
 .spchip:hover{border-color:var(--s)}
 .spchip.on{background:var(--a);border-color:var(--s);box-shadow:0 4px 14px -6px var(--s)}.spchip.on b,.spchip.on span{color:var(--b)}
-.spv{display:grid;grid-template-columns:minmax(0,min(38vw,calc(100vh - 300px),480px)) minmax(0,1fr);gap:20px;align-items:start}
+.spv{display:grid;grid-template-columns:minmax(0,min(44vw,calc(100vh - 250px),580px)) minmax(0,1fr);gap:20px;align-items:start}
 .spl{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 8px 4px;position:sticky;top:12px}
 .sph2{text-align:center;margin:2px 0 4px;font-size:12px}
+.splh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px 2px}.splh b{display:block;font-size:15px;color:#12358f}.splh span{font-size:12px;color:#5b6680}.splh .btn{flex:none}
+.dlg.wide{width:min(940px,96vw);padding:14px}
+.spdlgh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.spdlgh h2{margin:0;font-size:18px}.spdlgh div{display:flex;gap:6px}
+.spow{overflow:auto;max-height:78vh;border-radius:12px}.spow.z .spo{width:880px}
+.spo{background:#EEF2FA;padding:24px;border-radius:12px;display:flex;flex-direction:column;gap:12px;color:#14213D;box-sizing:border-box}
+.spoh{background:#1565C0;color:#fff;border-radius:16px;padding:12px 0;text-align:center}.spoh b{display:block;font-size:clamp(20px,4vw,32px);font-weight:800}.spoh span{font-size:14px}
+.spo .spc{background:transparent}
+.spol{background:#fff;border:1px solid #D8DEEA;border-radius:14px;padding:12px 16px;display:grid;gap:6px}.spol div{display:flex;gap:10px;align-items:center}.spol span{flex:none;width:52px;text-align:center;padding:3px 0;border-radius:8px;font-weight:800;font-size:14px}.spol p{margin:0;font-size:14px}
+.spof{text-align:center;font-size:14px;font-weight:700}
 .spc{width:100%;height:auto;display:block}.spg{cursor:pointer;transition:opacity .2s}.spg:focus{outline:none}.spg:focus-visible path{stroke:#111;stroke-width:3}
 .spd{border-radius:18px;border:1.5px solid var(--s);background:linear-gradient(180deg,var(--l),var(--bg) 120px);padding:14px 18px}
 .spdh{display:flex;gap:12px;align-items:center;margin-bottom:10px}
@@ -480,7 +489,7 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
 @media(max-width:900px){
  .sph{margin-bottom:10px}.sph .gtabs{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.sph .gt{padding:0 6px;display:flex;align-items:center;justify-content:center}.sph .gt .lg{display:none}.sph .gt .sm{display:inline}
  .spchips{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;margin:0 0 10px;gap:5px}.spchip{min-height:44px;border-radius:12px;padding:4px 2px}.spchip b{font-size:16px}.spchip span{display:none}
- .spv{grid-template-columns:minmax(0,1fr);gap:14px}.spd{order:1;padding:14px}.spl{order:2;position:static;max-width:340px;margin:0 auto;width:100%;box-sizing:border-box}
+ .spv{grid-template-columns:minmax(0,1fr);gap:14px}.spd{order:1;padding:14px}.spl{order:2;position:static;max-width:420px;margin:0 auto;width:100%;box-sizing:border-box}
  .spk{width:46px;height:46px;font-size:16px;border-radius:13px}.spd h2{font-size:20px}.spdd{font-size:14px}
  .spp li{padding:10px;grid-template-columns:24px minmax(0,1fr);gap:8px}.spn{width:24px;height:24px;font-size:13px}.spp p{font-size:15px}
  .spnav{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.spnav button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:800;color:var(--ink);font-size:15px}.spnav span{font-size:13px;color:var(--mut)}
@@ -1910,20 +1919,24 @@ const SPS={i:'서부사료㈜은 근로자의 **안전과 건강을 경영의 �
  g:['산업재해 제로(Zero)화 및 안전한 작업환경 조성','근로자의 안전과 생명 보호','안전경영 중심의 체계 구축','안전보건 예산 확보 및 안전보건개선 활동 실시','위험을 책임지는 원·하청 상호 협력시스템 실현','안전관리시스템(SMS) 정착']};
 const spTabs=[['val','가치관 행동약속','가치관'],['mgmt','2026 경영방침','경영방침'],['safe','안전보건경영방침','안전보건']];
 const bx=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
-function spChart(sel){const C=300,pt=(r,a)=>{const t=(a-90)*Math.PI/180;return [(C+r*Math.cos(t)).toFixed(1),(C+r*Math.sin(t)).toFixed(1)]},
- arc=(r1,r2,a1,a2)=>{const [x1,y1]=pt(r2,a1),[x2,y2]=pt(r2,a2),[x3,y3]=pt(r1,a2),[x4,y4]=pt(r1,a1),l=a2-a1>180?1:0;return `M${x1} ${y1}A${r2} ${r2} 0 ${l} 1 ${x2} ${y2}L${x3} ${y3}A${r1} ${r1} 0 ${l} 0 ${x4} ${y4}Z`};
- let s='';SPV.forEach((v,i)=>{const a0=i*72-36,on=sel===i,dim=sel!=null&&!on?' opacity=".32"':'';
-  s+=`<g class="spg" data-spv="${i}" role="button" tabindex="0" aria-label="${v.s} 자세히"${dim}><path d="${arc(66,150,a0,a0+72)}" fill="${v.c[0]}" stroke="${v.c[2]}" stroke-width="${on?3:1.5}"/>`;
-  v.p.forEach((q,j)=>{const b=a0+j*24;s+=`<path d="${arc(154,292,b,b+24)}" fill="${v.c[1]}" stroke="${v.c[2]}" stroke-width="1.2"/>`;const [x,y]=pt(224,b+12),w=q[0].split(' ');let L=[q[0]];if(w.length>1){let best=1,bm=1e9;for(let k=1;k<w.length;k++){const m=Math.max(w.slice(0,k).join(' ').length,w.slice(k).join(' ').length);if(m<bm){bm=m;best=k}}L=[w.slice(0,best).join(' '),w.slice(best).join(' ')]}
-   s+=L.map((t,k)=>`<text x="${x}" y="${(+y+(k-(L.length-1)/2)*17).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="${v.c[3]}">${esc(t)}</text>`).join('')});
-  const [x,y]=pt(108,a0+36);s+=`<text x="${x}" y="${+y-9}" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="800" fill="${v.c[3]}">${v.k}</text><text x="${x}" y="${+y+16}" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="700" fill="${v.c[3]}">${v.s.replace(/^.. ?[은는] ?/,'').replace('!','')}</text></g>`});
- return `<svg viewBox="0 0 600 600" class="spc" role="img" aria-label="서부그룹 경영방침: 가운데 경영방침, 핵심가치 5개와 행동약속 15개">${s}<circle cx="300" cy="300" r="62" fill="#1565C0"/><text x="300" y="289" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="800" fill="#fff">서부그룹</text><text x="300" y="313" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#fff">가치관</text></svg>`}
+function spChart(sel,full){const C=400,pt=(r,a)=>{const t=(a-90)*Math.PI/180;return [+(C+r*Math.cos(t)).toFixed(1),+(C+r*Math.sin(t)).toFixed(1)]},
+ arc=(r1,r2,a1,a2)=>{const [x1,y1]=pt(r2,a1),[x2,y2]=pt(r2,a2),[x3,y3]=pt(r1,a2),[x4,y4]=pt(r1,a1);return `M${x1} ${y1}A${r2} ${r2} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${r1} ${r1} 0 0 0 ${x4} ${y4}Z`},
+ split=t=>{const w=t.split(' ');if(w.length<2)return [t];let best=1,bm=1e9;for(let k=1;k<w.length;k++){const m=Math.max(w.slice(0,k).join(' ').length,w.slice(k).join(' ').length);if(m<bm){bm=m;best=k}}return [w.slice(0,best).join(' '),w.slice(best).join(' ')]},
+ tx=(x,y,L,fs,fill,rot)=>{const g=L.map((t,k)=>`<text x="0" y="${((k-(L.length-1)/2)*(fs+3)).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${fs}" font-weight="700" fill="${fill}">${esc(t)}</text>`).join('');return `<g transform="translate(${x} ${y})${rot?` rotate(${rot})`:''}">${g}</g>`};
+ let s='';SPV.forEach((v,i)=>{const a0=i*72-36,on=sel===i,dim=!full&&sel!=null&&!on?' opacity=".3"':'';
+  s+=`<g class="spg" data-spv="${i}"${full?'':` role="button" tabindex="0" aria-label="${v.s} 자세히"`}${dim}><path d="${arc(70,150,a0,a0+72)}" fill="${v.c[0]}" stroke="${v.c[2]}" stroke-width="${on&&!full?3:1.5}"/>`;
+  v.p.forEach((q,j)=>{const b=a0+j*24;s+=`<path d="${arc(154,246,b,b+24)}" fill="${v.c[1]}" stroke="${v.c[2]}" stroke-width="1.5"/>`;const [x,y]=pt(200,b+12);s+=tx(x,y,split(q[0]),14,v.c[3]);
+   q[2].forEach((t,m)=>{const c=b+m*12;s+=`<path d="${arc(250,392,c,c+12)}" fill="#fff" stroke="${v.c[2]}" stroke-width="1"/>`;const mid=((c+6)%360+360)%360,[x2,y2]=pt(321,c+6),rot=mid<180?mid-90:mid-270;s+=tx(x2,y2,split(t),12.5,v.c[3],rot.toFixed(1))})});
+  const [x,y]=pt(110,a0+36);s+=`<text x="${x}" y="${y-11}" text-anchor="middle" dominant-baseline="central" font-size="28" font-weight="800" fill="${v.c[3]}">${v.k}</text><text x="${x}" y="${y+16}" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="${v.c[3]}">${v.s.replace(/^.. ?[은는] ?/,'').replace('!','')}</text></g>`});
+ return `<svg viewBox="0 0 800 800" class="spc" role="img" aria-label="서부그룹 경영방침 동심원 차트: 가운데 경영방침, 핵심가치 5개, 핵심 문구 15개, 현대적 해석 30개">${s}<circle cx="400" cy="400" r="66" fill="#1565C0"/><text x="400" y="389" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="800" fill="#fff">서부그룹</text><text x="400" y="413" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="700" fill="#fff">경영방침</text></svg>`}
+function spPoster(){return `<div class="spo"><div class="spoh"><b>서부그룹 경영방침</b><span>가치관 행동약속의 현대적 해석</span></div>${spChart(null,1)}
+ <div class="spol">${SPV.map(v=>`<div><span style="background:${v.c[0]};color:${v.c[3]}">${v.k}</span><p><b>${v.s}</b> ${bx(v.d).replace(/<\/?b>/g,'')}</p></div>`).join('')}</div><div class="spof">서부그룹 SEOBU GROUP</div></div>`}
 function spiritV(){const tab=st.spTab||'val';
  $('#spTabs').innerHTML=spTabs.map(([k,n,m])=>`<button type="button" role="tab" aria-selected="${k===tab}" class="gt${k===tab?' on':''}" data-spt="${k}"><span class="lg">${n}</span><span class="sm">${m}</span></button>`).join('');
  let b='';
  if(tab==='val'){const i=st.spv??0,v=SPV[i],pv=SPV[(i+4)%5],nx=SPV[(i+1)%5];
   b=`<div class="spchips" role="tablist" aria-label="핵심가치">${SPV.map((x,j)=>`<button type="button" role="tab" aria-selected="${j===i}" class="spchip${j===i?' on':''}" data-spv="${j}" style="--a:${x.c[0]};--b:${x.c[3]};--s:${x.c[2]}"><b>${x.k}</b><span>${x.s.replace(/^.. ?[은는] ?/,'').replace('!','')}</span></button>`).join('')}</div>
-  <div class="spv"><div class="spl">${spChart(i)}<p class="note sph2">가치를 누르면 행동약속과 지금 방식의 실천법이 나옵니다</p></div>
+  <div class="spv"><div class="spl"><div class="splh"><div><b>서부그룹 경영방침</b><span>가치관 행동약속의 현대적 해석</span></div><button type="button" class="btn sm" data-spposter="1">포스터 크게 보기</button></div>${spChart(i)}<p class="note sph2">가운데부터 경영방침 → 핵심가치 5 → 행동약속 15 → 현대적 해석 30 · 가치를 누르면 자세히 나옵니다</p></div>
   <div class="spd" style="--a:${v.c[0]};--l:${v.c[1]};--b:${v.c[3]};--s:${v.c[2]}">
    <div class="spdh"><span class="spk">${v.k}</span><div><h2>${v.s}</h2><p class="spdd">${bx(v.d)}</p></div></div>
    <ol class="spp">${v.p.map((q,j)=>`<li><span class="spn">${j+1}</span><div><span class="spt">${esc(q[0])}</span><p>${bx(q[1])}</p><div class="spi"><em>지금은 이렇게</em>${q[2].map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></li>`).join('')}</ol>
@@ -1934,7 +1947,7 @@ function spiritV(){const tab=st.spTab||'val';
  if(tab==='safe')b=`<div class="sps"><div class="spsl"><p class="spsi">${bx(SPS.i)}</p><ol class="spsp">${SPS.p.map((x,i)=>`<li><span>${i+1}</span><p>${bx(x)}</p></li>`).join('')}</ol></div>
   <div class="spsr"><div class="spzero"><small>추진목표 1순위</small><b>산업재해 ZERO</b><span>안전한 작업환경 조성</span></div><h2>추진목표</h2><ol class="spgl">${SPS.g.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p class="spsc"><b>전 임직원</b>은 안전경영방침을 정확히 이해하고 <b>추진목표 달성을 위해 최선</b>을 다하여야 한다.</p><p class="spsig">2026년 3월 24일 · 서부사료㈜ 대표이사</p></div></div>`;
  $('#spBody').innerHTML=b}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-spt],[data-spv]');if(!t||!t.closest('#v-spirit'))return;if(t.dataset.spt)st.spTab=t.dataset.spt;else st.spv=+t.dataset.spv;save();spiritV()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-spposter]')){dlg(`<div class="spdlg"><div class="spdlgh"><h2>서부그룹 가치관 포스터</h2><div><button type="button" class="btn sm" data-spzoom="1">원본 크기</button><button class="btn sm" value="x">닫기</button></div></div><div class="spow" id="spow">${spPoster()}</div></div>`);$('#dlg').classList.add('wide');return}if(e.target.closest('[data-spzoom]')){const w=$('#spow');w.classList.toggle('z');e.target.textContent=w.classList.contains('z')?'화면에 맞추기':'원본 크기';return}const t=e.target.closest('[data-spt],[data-spv]');if(!t||!t.closest('#v-spirit'))return;if(t.dataset.spt)st.spTab=t.dataset.spt;else st.spv=+t.dataset.spv;save();spiritV()});
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.spg');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();st.spv=+t.dataset.spv;save();spiritV();const g=document.querySelector(`.spg[data-spv="${st.spv}"]`);g&&g.focus()}});
 const views={home,spirit:spiritV,time:timeV,onboard:onboardV,box:boxV,search:searchV,tune:tuneV,chat:chatV,challenge:challengeV,tools:toolsV,ai:aiV,progress:progV,learn:learnV,rules:rulesV,voice:voiceV};
 function route(){
@@ -2026,7 +2039,7 @@ document.addEventListener('click',e=>{
  if(d.attx){const [i,j]=d.attx.split(':');atts[i].splice(+j,1);attV(i)}
  if(d.kb){km.hidden=true;if(d.kb==='theme'){const o=['','light','dark'];st.theme=o[(o.indexOf(st.theme)+1)%3];save();themeV();toast('테마: '+thName())}if(d.kb==='tune')location.hash='tune';if(d.kb==='out'){AX.logout();st.in=false;st.auth=null;st.hubEdit=false;save();meV();showLanding()}}
 });
-$('#dlg').addEventListener('close',()=>{const v=$('#dlg').returnValue;
+$('#dlg').addEventListener('close',()=>{$('#dlg').classList.remove('wide');const v=$('#dlg').returnValue;
  if(v==='yt'){const u=$('#ytU').value.trim();if(/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(u))ask(`이 유튜브 영상을 한국어로 요약해 줘. 형식: ${$('#ytH').value}\n${u}`,{yt:u});else toast('유튜브 주소가 아닙니다')}
  if(v==='rem'){const t=$('#rmT').value.trim(),at=new Date($('#rmA').value).getTime();if(t&&at>Date.now()){st.rem.push({id:Date.now(),t,at});save();toast('예약했습니다');if(window.Notification&&Notification.permission==='default')try{Notification.requestPermission().catch(()=>{})}catch(e){}}else toast('지금보다 뒤 시간을 골라 주세요')}
  $('#dlg').returnValue='';
