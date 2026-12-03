@@ -389,7 +389,7 @@ select.tb{font-size:14px;padding-right:8px}
 .me i{width:34px;height:34px;border-radius:50%;background:#7fb6e8;color:#fff;font-style:normal;font-weight:700;display:grid;place-items:center;flex:none}
 .me b{display:block;font-size:15px;color:#fff}
 .me small{color:#b3c6ea}
-/* 생성함 */
+/* 내 AX폴더 */
 .gi{border:1px solid var(--line);border-radius:14px;background:var(--pan);overflow:hidden;display:flex;flex-direction:column}
 .gi .th{aspect-ratio:2/1;display:block;width:100%}
 .gi .bd{padding:12px 14px;display:grid;gap:2px;flex:1}
@@ -734,9 +734,9 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
   </div>
  </section>
 
- <!-- 생성함 -->
+ <!-- 내 AX폴더 -->
  <section class="view" id="v-box">
-  <h1>생성함</h1>
+  <h1>내 AX폴더</h1>
   <p class="sub">AI가 만든 문서·이미지·차트와 다시 고칠 수 있는 원본을 모아 둡니다.</p>
   <div class="filters" id="bf"></div>
   <div class="cards" id="boxList" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))"></div>
@@ -746,7 +746,7 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
  <!-- 검색 -->
  <section class="view" id="v-search">
   <h1>검색</h1>
-  <p class="sub">대화, 생성함, AX 툴, 프롬프트를 한 번에 찾습니다.</p>
+  <p class="sub">대화, 내 AX폴더, AX 툴, 프롬프트를 한 번에 찾습니다.</p>
   <label for="sq" class="sr">검색어</label><input class="inp" id="sq" placeholder="예: 휴가, 회의록, 방역" style="min-height:52px;margin-bottom:18px" autocomplete="off">
   <div id="sres"></div>
  </section>
@@ -1081,7 +1081,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const ic={home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',challenge:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',tools:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',ai:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',progress:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',learn:'<path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v6c3 2.5 9 2.5 12 0v-6"/>',rules:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',voice:'<path d="M4 5h16v11H9l-5 4z"/>'};
 document.querySelectorAll('form.askbox').forEach(f=>{const i=f.dataset.i;f.innerHTML=`<div class="atts" data-atts="${i}"></div><div class="ar"><label for="${i}" class="sr">물어보세요</label><textarea id="${i}" rows="1" placeholder="${f.dataset.ph}"></textarea><button class="send" type="submit" aria-label="보내기"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 11.5L21 3l-6.5 18-3.2-7.3z"/></svg></button></div><div class="ab"><button type="button" class="ib" data-plus="${i}" aria-label="기능 더보기" aria-haspopup="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="ib" data-attach="${i}" aria-label="파일 첨부"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11.5l-8.3 8.3a5 5 0 01-7-7L13 4.5a3.3 3.3 0 014.7 4.7l-8.3 8.3a1.7 1.7 0 01-2.4-2.4l7.6-7.6"/></svg></button><button type="button" class="mac" data-mac="${i}"><kbd>Alt</kbd>매크로</button></div>`});
 ic.box='<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>';ic.search='<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>';
-const menu=[['home','홈'],['box','생성함'],['search','검색'],['challenge','AX 챌린지'],['tools','AX 툴 허브'],['ai','AI 업무도구'],['progress','AX 추진현황'],['learn','배움·사례'],['rules','AX 원칙'],['voice','직원 목소리']];
+const menu=[['home','홈'],['box','내 AX폴더'],['search','검색'],['challenge','AX 챌린지'],['tools','AX 툴 허브'],['ai','AI 업무도구'],['progress','AX 추진현황'],['learn','배움·사례'],['rules','AX 원칙'],['voice','직원 목소리']];
 const depts=['마케팅','영업','생산','품질','R&D','경영지원'];
 const stages=['아이디어','PoC','시범','정착'];
 const sCol={'아이디어':'#b8c4dc','PoC':'#3b82f6','시범':'#6cb4ff','정착':'#12358f','중단':'#e5533d'};
@@ -1379,7 +1379,7 @@ function chatV(){
  if(!c){location.hash='home';return}
  $('#modeT2').innerHTML=modeHtml();
  $('#chatModel').textContent=`${c.mode} · ${(models.find(m=>m[0]===st.model)||models[0])[2]}`;
- $('#msgs').innerHTML=c.msgs.map((m,i)=>m.r==='u'?`<div class="msg u">${esc(m.t)}</div>`:m.r==='w'?'<div class="msg a wait">답변을 만드는 중</div>':`<div class="msg a">${m.html?m.t:md(m.t)}${m.acts||''}${i===c.msgs.length-1&&m.r==='a'?`<div class="acts"><button type="button" data-savep="${c.id}">질문을 나만의 프롬프트로 저장</button>${m.html?'':`<button type="button" data-tobox="${c.id}">생성함에 저장</button><button type="button" data-cpa="${c.id}">답변 복사</button>`}</div>`:''}</div>`).join('');
+ $('#msgs').innerHTML=c.msgs.map((m,i)=>m.r==='u'?`<div class="msg u">${esc(m.t)}</div>`:m.r==='w'?'<div class="msg a wait">답변을 만드는 중</div>':`<div class="msg a">${m.html?m.t:md(m.t)}${m.acts||''}${i===c.msgs.length-1&&m.r==='a'?`<div class="acts"><button type="button" data-savep="${c.id}">질문을 나만의 프롬프트로 저장</button>${m.html?'':`<button type="button" data-tobox="${c.id}">내 AX폴더에 저장</button><button type="button" data-cpa="${c.id}">답변 복사</button>`}</div>`:''}</div>`).join('');
  const last=$('#msgs').lastElementChild;last&&last.scrollIntoView({block:'nearest'});
 }
 async function ask(q,ex={}){
@@ -1406,7 +1406,7 @@ async function ask(q,ex={}){
  c.msgs.pop();c.msgs.push(reply);save();notify('답변 완료',c.title);
  if(location.hash==='#chat')chatV();
 }
-// ---- 생성함 ----
+// ---- 내 AX폴더 ----
 const thumb=(k,id)=>{let s=id%997+3;const r=()=>(s=s*16807%2147483647)/2147483647;const c=boxIc[k]||'#12358f';let g='';for(let i=0;i<9;i++)g+=`<rect x="${(r()*360)|0}" y="${(r()*150)|0}" width="${40+r()*90|0}" height="${20+r()*50|0}" rx="8" fill="#fff" opacity="${(.25+r()*.5).toFixed(2)}"/>`;return `<svg class="th" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".9"/><stop offset="1" stop-color="${c}" stop-opacity=".45"/></linearGradient></defs><rect width="400" height="200" fill="url(#g${id})"/>${g}<text x="20" y="182" fill="#fff" font-size="22" font-weight="700" style="paint-order:normal;stroke:none">${k}</text></svg>`};
 function boxV(){
  const fs=['전체','문서','PPT','이미지','다이어그램','차트'];
@@ -1420,7 +1420,7 @@ function searchV(){
  if(!q){$('#sres').innerHTML='<div class="empty">찾을 말을 입력하세요.</div>';return}
  const C=st.chats.filter(c=>c.msgs.some(m=>m.r!=='w'&&!m.html&&m.t.includes(q))||c.title.includes(q)),B=st.box.filter(b=>b.t.includes(q)||(b.body||'').includes(q)),T=allTools().filter(t=>(t[0]+t[1]).includes(q)),P=[...st.myp,...prompts].filter(p=>(p[0]+p[2]).includes(q));
  const grp=(n,a,f)=>a.length?`<div class="sgrp"><h2>${n} ${a.length}</h2><div class="list">${a.map(f).join('')}</div></div>`:'';
- $('#sres').innerHTML=(grp('대화',C,c=>`<button type="button" class="rc" data-chat="${c.id}"><span>${hl(c.title)}</span><small>${c.mode}</small></button>`)+grp('생성함',B,b=>`<div class="row"><div class="b"><b>${hl(b.t)}</b><span>${b.k} · ${esc(b.d)}</span></div></div>`)+grp('AX 툴',T,t=>`<div class="row"><div class="b"><b>${hl(t[0])}</b><span>${hl(t[1])}</span></div><button class="btn sm" data-open="${esc(t[0])}">열기</button></div>`)+grp('프롬프트',P,p=>`<div class="row"><div class="b"><b>${hl(p[0])}</b><span>${esc(p[1])}</span></div><button class="btn sm" data-ins="${esc(p[2])}">입력창에 넣기</button></div>`))||'<div class="empty">찾는 결과가 없습니다.</div>';
+ $('#sres').innerHTML=(grp('대화',C,c=>`<button type="button" class="rc" data-chat="${c.id}"><span>${hl(c.title)}</span><small>${c.mode}</small></button>`)+grp('내 AX폴더',B,b=>`<div class="row"><div class="b"><b>${hl(b.t)}</b><span>${b.k} · ${esc(b.d)}</span></div></div>`)+grp('AX 툴',T,t=>`<div class="row"><div class="b"><b>${hl(t[0])}</b><span>${hl(t[1])}</span></div><button class="btn sm" data-open="${esc(t[0])}">열기</button></div>`)+grp('프롬프트',P,p=>`<div class="row"><div class="b"><b>${hl(p[0])}</b><span>${esc(p[1])}</span></div><button class="btn sm" data-ins="${esc(p[2])}">입력창에 넣기</button></div>`))||'<div class="empty">찾는 결과가 없습니다.</div>';
 }
 // ---- 튜닝룸 ----
 function tuneV(){
@@ -1446,7 +1446,7 @@ function remListHtml(){const R=[...st.rem].sort((a,b)=>a.at-b.at);return `<h2>�
 function notify(title,body){if(!st.noti&&title!=='예약 알림')return;if(title==='답변 완료'&&!document.hidden&&location.hash==='#chat')return;toast(`${title}: ${body}`.slice(0,80));if(document.hidden){try{if(window.Notification&&Notification.permission==='granted')new Notification(title,{body})}catch(e){}const o=document.title;document.title='● '+title;setTimeout(()=>document.title=o,6000)}}
 setInterval(()=>{let ch=0;for(const r of st.rem)if(!r.done&&r.at<=Date.now()){r.done=1;ch=1;notify('예약 알림',r.t)}if(ch)save()},20000);
 // ---- 모바일 탭바·전체 메뉴 ----
-const tabs=[['home','홈'],['box','생성함'],['challenge','챌린지'],['tools','툴 허브']];
+const tabs=[['home','홈'],['box','AX폴더'],['challenge','챌린지'],['tools','툴 허브']];
 function tabV(k){$('#tabbar').innerHTML=tabs.map(([t,n])=>`<a href="#${t}" class="${k===t?'on':''}"${k===t?' aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ic[t]}</svg>${n}</a>`).join('')+`<button type="button" data-allm="1" class="${tabs.some(t=>t[0]===k)?'':'on'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>전체</button>`}
 function allV(){$('#allL').innerHTML=menu.map(([k,n])=>`<a href="#${k}" data-shx="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ic[k]}</svg>${n}</a>`).join('')+`<button type="button" data-shnew="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>새 대화</button><a href="#ai-mine" data-shx="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/></svg>나만의 프롬프트</a><a href="#tune" data-shx="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>AI 튜닝룸</a><button type="button" data-kb="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>테마 변경</button><button type="button" data-kb="out" data-shx="1"><svg viewBox="0 0 24 24" fill="none" stroke="#e5533d" stroke-width="2" stroke-linecap="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>로그아웃</button>`;$('#dept2').innerHTML=dOpts(st.dept)}
 const openAll=()=>{allV();$('#allM').hidden=false};
@@ -1499,7 +1499,7 @@ document.addEventListener('click',e=>{
  if(d.open)toast(`${d.open}: 실제 배포 시 해당 툴 주소로 연결됩니다`);
  if(d.apply){b.textContent='신청됨';b.disabled=true;toast('교육 신청이 접수되었습니다')}
 });
-// 허브·대화·생성함·튜닝룸 클릭
+// 허브·대화·내 AX폴더·튜닝룸 클릭
 const curChat=()=>st.chats.find(x=>x.id===st.cur);
 const actBox=()=>location.hash==='#chat'?'askI2':'askI';
 document.addEventListener('click',e=>{
@@ -1520,7 +1520,7 @@ document.addEventListener('click',e=>{
  if(d.mk){if(d.mk==='tool'){st.tf='전체';$('#tq').value=d.mn;location.hash==='#tools'?toolsV():location.hash='tools'}else insert(actBox(),prompts[+d.mi][2])}
  if(d.ins){location.hash='home';setTimeout(()=>insert('askI',d.ins),60)}
  if(d.savep){const c=st.chats.find(x=>x.id===+d.savep),u=[...c.msgs].reverse().find(m=>m.r==='u');if(u){st.myp.unshift([c.title,'나만의 프롬프트',u.t.replace(/\n📎.*$/,'')]);save();toast('나만의 프롬프트에 저장했습니다')}}
- if(d.tobox||d.cpa){const c=st.chats.find(x=>x.id===+(d.tobox||d.cpa)),m=c.msgs[c.msgs.length-1];if(d.cpa){navigator.clipboard?.writeText(m.t).then(()=>toast('복사했습니다'),()=>toast('복사가 막혀 있어요'))}else{const n=new Date();st.box.unshift({id:Date.now(),k:'문서',t:c.title,d:n.toLocaleDateString('sv')+' '+n.toTimeString().slice(0,5),body:m.t,chat:c.id});save();toast('생성함에 저장했습니다')}}
+ if(d.tobox||d.cpa){const c=st.chats.find(x=>x.id===+(d.tobox||d.cpa)),m=c.msgs[c.msgs.length-1];if(d.cpa){navigator.clipboard?.writeText(m.t).then(()=>toast('복사했습니다'),()=>toast('복사가 막혀 있어요'))}else{const n=new Date();st.box.unshift({id:Date.now(),k:'문서',t:c.title,d:n.toLocaleDateString('sv')+' '+n.toTimeString().slice(0,5),body:m.t,chat:c.id});save();toast('내 AX폴더에 저장했습니다')}}
  if(d.bf){st.bf=d.bf;boxV()}
  if(d.reuse){const x=st.box.find(y=>y.id===+d.reuse);location.hash='home';setTimeout(()=>insert('askI',x.t),60)}
  if(d.bcopy){const x=st.box.find(y=>y.id===+d.bcopy);navigator.clipboard?.writeText(x.body).then(()=>toast('복사했습니다'),()=>toast('복사가 막혀 있어요'))}
