@@ -403,6 +403,41 @@ select.tb{font-size:14px;padding-right:8px}
 .sgrp{margin-bottom:22px}
 .sgrp h2{font-size:16px;color:var(--mut)}
 mark{background:var(--yt);color:inherit;border-radius:3px}
+/* 신입직원 온보딩 */
+.obh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.obk{display:grid;grid-template-columns:repeat(4,minmax(0,auto));gap:18px}
+.obk div{border-top:2px solid var(--ink);padding-top:6px;min-width:72px}.obk b{display:block;font-size:24px;font-weight:900;white-space:nowrap}.obk span{font-size:12px;color:var(--mut)}
+.obov{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.obd{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:12px 14px;cursor:pointer;text-align:left;display:grid;gap:2px;color:var(--ink)}
+.obd:hover{border-color:var(--g)}
+.obd.on{border:2px solid var(--gd);padding:11px 13px;background:var(--gt)}
+.obd.td .obk1:after{content:" · 오늘";color:var(--c)}
+.obk1{font-family:Inter,sans-serif;font-weight:800;font-size:12px;color:var(--g)}
+.obd b{font-size:18px}.obd small{font-size:13px;color:var(--mut)}
+.obmix{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:8px;background:var(--line)}.obmix i{display:block}
+.obt{border-bottom:0;padding:0 0 12px}
+.oblg{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-bottom:10px}.oblg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.obtl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.obs{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px}
+.obtm{font-family:Inter,sans-serif;font-weight:800;font-size:17px;padding-top:12px;text-align:right;white-space:nowrap}.obtm small{display:block;font-weight:600;font-size:12px;color:var(--mut)}
+.obc{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:10px 14px;background:var(--bg)}
+.obs.ml .obc{border-left-color:var(--line);background:var(--pan);display:flex;justify-content:space-between;align-items:center;padding:6px 14px}.obs.ml .obtm{padding-top:6px;font-size:14px;color:var(--mut)}.obs.ml b{font-size:14px;color:var(--mut)}
+.obs.now .obc{box-shadow:0 0 0 2px var(--c)}
+.obct{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.obdur{margin-left:auto;font-size:12px;color:var(--mut);white-space:nowrap}
+.obnow{background:var(--c)!important;color:#fff;border-color:transparent}.obnx{border-color:var(--g);color:var(--g)}.obwarn{background:#fff4e5;border-color:#f5c27a;color:#8a4b00}
+.obti{display:block;font-size:16px;margin:6px 0 2px}
+.obc ul{margin:4px 0 0;padding-left:18px;font-size:14px;color:var(--mut);line-height:1.6}
+.obm{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink);margin-top:8px}.obm em{font-style:normal;color:var(--mut);margin-right:5px}
+.obp{display:grid;gap:4px;margin-bottom:14px}
+.obcg{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:10px}.obcg h3{font-size:15px;margin:0 0 4px}
+.obck{min-height:40px;border-top:1px solid var(--line)}
+.obrd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.obrd .fld:nth-child(n+4){grid-column:span 1}
+.obrd textarea{min-height:110px}
+.obnote{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--mut);margin:0 0 14px}
+.obev input{width:20px;height:20px;accent-color:var(--gd)}
+.obtot{display:flex;justify-content:flex-end;align-items:baseline;gap:10px;margin:10px 0 14px}.obtot b{font-size:30px;font-weight:900}.obtot small{font-size:14px;color:var(--mut)}
+@media(max-width:760px){.obov{grid-template-columns:repeat(2,minmax(0,1fr))}.obk{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.obs{grid-template-columns:56px minmax(0,1fr);gap:8px}.obtm{font-size:15px}.obrd{grid-template-columns:minmax(0,1fr)}}
 /* 조직도 툴 허브 */
 .hubbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
 .hubbar .seg button{min-width:72px}
@@ -858,6 +893,17 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
   </div>
  </section>
 
+ <!-- 신입직원 온보딩 (경영기획팀) -->
+ <section class="view" id="v-onboard">
+  <div class="obh">
+   <div><span class="note">경영기획팀 운영 · AX 툴</span><h1>신입직원 온보딩</h1><p class="sub" style="margin:0">신규입사자 입문교육 · 2026.12.07(월) ~ 12.10(목) · 4일</p></div>
+   <div class="obk" id="obKpi"></div>
+  </div>
+  <div class="obov" id="obOv"></div>
+  <div class="gtabs obt" role="tablist" aria-label="온보딩 메뉴" id="obTabs"></div>
+  <div id="obBody"></div>
+ </section>
+
  <!-- 배움·사례 -->
  <section class="view" id="v-learn">
   <h1>배움·사례</h1>
@@ -1103,6 +1149,7 @@ const tools0=[
 ['배합 일일보고 자동화','생산량·배합 실적을 모아 일일보고를 자동 작성합니다.',['생산'],'아이디어',10,0,'생산팀 직원',0,1],
 ['사양시험 데이터 정리','사양시험 원자료를 표준 양식으로 정리하고 그래프를 그립니다.',['R&D'],'PoC',30,0,'R&D 직원',0,1],
 ['회의록 자동 요약','회의 녹음을 요약해 결정사항·담당자·기한을 뽑습니다.',['경영지원','마케팅'],'시범',80,20,'경영지원 직원',22,1],
+['신입직원 온보딩','입문교육 4일 일정, 신입 체크리스트, 90일 로드맵, 강사 평가표를 한곳에서 운영합니다.',['경영지원'],'시범',60,0,'경영기획팀',0,0],
 ['사내 지식 Q&A','취업규칙·복지·경비·업무 매뉴얼을 학습해 근거 조항과 함께 답합니다.',['마케팅','영업','생산','품질','R&D','경영지원'],'아이디어',10,0,'마케팅팀',0,0],
 ['방문일지 음성 보고서','농장 방문 후 말로 녹음하면 보고서를 작성하고 서부 세일즈포스에 저장합니다.',['영업'],'아이디어',10,0,'마케팅팀',0,0],
 ['원료 시세·환율 모니터','옥수수·대두박 시세, 환율, 운임 변동이 사료 원가에 주는 영향을 매일 알립니다.',['경영지원','마케팅','생산'],'아이디어',10,0,'마케팅팀',0,0],
@@ -1149,6 +1196,7 @@ const sugg={사내:[['취업규칙','취업규칙의 주요 내용을 알려주�
 // 회사 일정: s·e가 없으면 종일, to가 있으면 여러 날
 const calEv=[
  {d:'2026-12-09',s:'14:00',e:'15:00',t:'AI 첫걸음: 업무에 바로 쓰는 프롬프트',p:'본사 대회의실',ax:1},
+ {d:'2026-12-07',to:'2026-12-10',t:'신규입사자 입문교육',p:'경영기획팀 주관'},
  {d:'2026-12-11',s:'07:00',e:'08:00',t:'리더스포럼',p:''},
  {d:'2026-12-11',s:'09:00',e:'19:00',t:'경영전략발표회',p:''},
  {d:'2026-12-16',to:'2026-12-18',t:'계열화사업부문 워크숍',p:''},
@@ -1254,6 +1302,7 @@ const toolTeams={
  '양계 시황 리포트':[ALL],
  '대리점 파트너 관리':[...SALES],
  'TCI 조직 분석':['경영기획팀','경영진'],
+ '신입직원 온보딩':['경영기획팀'],
  '원료 성적서 판독':['품질경영팀','구매팀'],
  '배합 일일보고 자동화':['생산본부','생산공무팀'],
  '사양시험 데이터 정리':['연구개발팀'],
@@ -1454,11 +1503,99 @@ $('#mav').addEventListener('click',openAll);
 $('#logoBtn').addEventListener('click',()=>showLanding());
 $('#dept2').addEventListener('change',e=>{st.dept=e.target.value;$('#dept').value=st.dept;save();$('#allM').hidden=true;route()});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-allm],[data-shx],[data-shnew]');if(!t)return;if(t.dataset.allm)openAll();if(t.dataset.shx)$('#allM').hidden=true;if(t.dataset.shnew){$('#allM').hidden=true;$('#newChat').click()}});
-const views={home,box:boxV,search:searchV,tune:tuneV,chat:chatV,challenge:challengeV,tools:toolsV,ai:aiV,progress:progV,learn:learnV,rules:rulesV,voice:voiceV};
+// ---- 신입직원 온보딩 (2026.12 입문교육 기준, 개인 이름 대신 직책으로 표기) ----
+const obCat={co:['회사 행사','#8792ad'],mp:['경영기획 교육','#12358f'],tm:['부서 소개·실무','#3b82f6'],ex:['임원·경영진','#4f46e5'],fd:['현장·발령','#0e7490'],rp:['정리·보고서','#b8c4dc'],ml:['식사','#e1e7f2']};
+const obDays=[
+ {d:'2026-12-07',k:'DAY 1',w:'월',th:'회사 이해',s:[
+  ['08:00','12:00','co','월요 예배, 서부타운포럼',[],'','지하 세미나실'],
+  ['12:00','13:00','ml','중식',[],'',''],
+  ['13:00','13:50','mp','경영기획팀 기본교육 1차 · 기본사항 안내',['근로계약서 작성','전산 소속 프로세스(아이디·패스워드·결재도장)','기본 지급품 수령','기본 예절·소양 교육','사내 교육 프로그램 안내'],'경영기획팀','지하 세미나실'],
+  ['14:00','16:00','mp','경영기획팀 기본교육 2차 · 그룹사 현황과 성과관리 체계',['서부그룹 소개(역사·조직·인사와 복지)','가치관·경영방침·경영목표, 서부 HR시스템(SSI·셀프모니터링·역량평가)','경영계획 수립·실적관리·사업부제 운영','신규입사자의 역할과 자세, 효과적인 프레젠테이션','사내 탐방'],'경영기획팀장','지하 세미나실'],
+  ['16:10','16:40','ex','임원 면담 · FC사업부문의 역할과 방향성',[],'FC사업부문장','2층 중회의실'],
+  ['16:50','17:20','ex','임원 면담 · 계열화사업부문의 역할과 방향성',[],'계열화사업부문장','상무이사실'],
+  ['17:20','17:30','rp','내용 정리 & 교육보고서 작성',[],'','']]},
+ {d:'2026-12-08',k:'DAY 2',w:'화',th:'부서 순회',s:[
+  ['08:00','08:50','tm','필수 전산 교육',['전산팀 소개','업무에 필요한 필수 전산 교육과 프로세스','기업 전산의 역할과 방향(디지털 전환·빅데이터·AI)'],'전산팀장','2층 중회의실'],
+  ['09:00','09:50','tm','재무회계팀 소개 및 실무 이해',['재무회계팀 소개와 역할','필수 재무회계 교육 및 실습(전산)'],'재무회계팀장','2층 중회의실'],
+  ['10:00','10:50','tm','사업지원팀 소개 및 실무 이해',['사업지원팀 소개','파트별 핵심업무와 역할','서비스 우수 사례와 성과에 미치는 영향','채권 및 거래 평가 관리'],'사업지원팀장','2층 중회의실'],
+  ['10:00','10:50','tm','구매팀 소개 및 실무 이해',['구매팀 소개','구매 업무의 핵심 역할과 수출입 프로세스','전략 구매 우수사례와 중요성'],'구매팀장','2층 중회의실',1],
+  ['12:00','13:00','ml','중식',[],'',''],
+  ['13:00','13:50','tm','마케팅팀 소개 및 실무 이해',['마케팅팀 소개와 역할','회사의 마케팅 방향성과 신규입사자의 역할'],'마케팅팀장','2층 중회의실'],
+  ['14:00','14:50','tm','품질경영팀 소개 및 실무 이해',['품질경영의 핵심 역할과 업무 프로세스','사료 기초교육(품질관리)'],'품질경영팀장','2층 중회의실'],
+  ['15:00','15:50','tm','연구개발팀 소개 및 실무 이해',['연구개발의 핵심 역할과 업무 프로세스','사료 기초교육(사료 영양학)'],'연구개발팀장','2층 중회의실'],
+  ['16:00','16:30','ex','임원 면담 · 경영관리부문의 역할과 방향성',[],'경영관리부문장','2층 중회의실'],
+  ['16:30','17:00','ex','임원 면담 · 생산연구부문의 역할과 방향성',[],'생산연구부문장','2층 중회의실'],
+  ['17:00','17:30','rp','내용 정리 & 교육보고서 작성',[],'','']]},
+ {d:'2026-12-09',k:'DAY 3',w:'수',th:'생산·현장',s:[
+  ['08:00','08:50','tm','생산본부 소개 및 실무 이해',['생산본부 소개와 역할','안전관리의 중요성과 안전사고 사례','친환경 공장 운영 현황과 본부의 역할'],'생산본부장','2층 중회의실'],
+  ['09:00','09:50','tm','생산공무팀 소개 및 실무 이해',['생산공무팀 소개와 역할','제품 생산 A to Z, 공장 내부 견학','제조 핵심 설비와 관리 프로세스'],'생산공무팀장','2층 중회의실'],
+  ['10:00','10:50','mp','입사 후 90일 로드맵',['90일 로드맵 작성','기대 vs 경험 발표 제안과 코칭'],'경영기획팀장','2층 중회의실'],
+  ['11:00','11:50','mp','기대 vs 실제 경험 면담',['직무·조직문화·가치관·관계·HR시스템','1:1 면담 위주'],'경영기획팀장','2층 중회의실'],
+  ['12:00','13:00','ml','중식',[],'',''],
+  ['13:00','17:00','fd','관계사 방문 및 체험',['화성 GMG 이동','GMG 양돈 농장 방문','일산사업장 이동','유형자산의 가치와 활용'],'경영기획팀장','GMG, 일산 풍동'],
+  ['17:00','17:30','rp','내용 정리 & 교육보고서 작성',[],'','']]},
+ {d:'2026-12-10',k:'DAY 4',w:'목',th:'발령·경영진',s:[
+  ['08:00','12:00','fd','발령 · 현업 배치 및 실무 교육',[],'해당 부서','-'],
+  ['12:00','13:00','ml','중식',[],'',''],
+  ['13:00','14:00','mp','입사 후 90일 로드맵 발표회 (핵심역량발표 맛보기)',['1인 약 10분 내외 발표','배석: 부사장, 해당 부문장, 경영기획팀 (피드백 포함)'],'경영기획팀장','지하 세미나실'],
+  ['14:30','15:20','ex','회사의 가치관과 목표',['가치관의 이해와 내재화','2026년 회사의 목표·경영방침, 신규입사자의 역할'],'부사장','부사장실'],
+  ['15:30','16:20','ex','경영진 세션 (사장)',['회사의 방향성과 경영철학','개인과 회사의 상호 역할'],'사장','사장실'],
+  ['16:30','17:20','ex','경영진 세션 (회장)',['비전·미션·가치관 확립과 사훈의 의미','서부그룹 인재상과 성장'],'회장','회장실'],
+  ['17:20','17:30','rp','내용 정리 & 교육보고서 작성',[],'','']]}];
+const obCheck=[['DAY 1','근로계약서 작성'],['DAY 1','전산 아이디·패스워드 받기, 결재도장 등록'],['DAY 1','기본 지급품 수령'],['DAY 1','교육보고서 작성'],['DAY 2','필수 전산 교육 이수'],['DAY 2','교육보고서 작성'],['DAY 3','공장 안전 수칙 확인'],['DAY 3','90일 로드맵 초안 작성'],['DAY 3','교육보고서 작성'],['DAY 4','90일 로드맵 발표 (10분)'],['DAY 4','배치 부서 확인, 현업 첫 인사'],['DAY 4','교육보고서 작성']];
+const obNotes=['강의 장소는 당일 일정에 따라 바뀔 수 있으며, 미리 공유합니다.','경영진(부사장·사장·회장) 면담은 경영기획팀에서 안내하니 대기해 주세요.','경영진 면담은 일정과 현황에 따라 바뀔 수 있습니다.','장소는 상황에 따라 2층 중회의실 또는 지하 1층 세미나실로 바뀔 수 있습니다.'];
+const obCrit=[['적극적 참여','강의에 대한 집중도와 참여 의지'],['흥미도','직무 관련 내용에 대한 관심과 흥미'],['이해도','설명 내용의 이해 정도'],['소통능력','강사와의 질의응답 및 의사소통 능력']];
+const obTabs=[['plan','일정'],['check','체크리스트'],['road','90일 로드맵'],['eval','강사 평가표'],['info','운영 안내']];
+let obEval={};
+const obMin=t=>mins(t);
+function onboardV(){
+ const S=obDays.flatMap(d=>d.s.filter(s=>s[2]!=='ml'&&s[2]!=='rp'));
+ $('#obKpi').innerHTML=[['4일','교육 기간'],[S.length+'개','세션'],[S.filter(s=>s[2]==='tm').length+'개','부서 소개'],[S.filter(s=>s[2]==='ex').length+'회','임원·경영진']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ const today=ymd(day0()),cur=st.obDay??Math.max(0,obDays.findIndex(d=>d.d===today));
+ $('#obOv').innerHTML=obDays.map((d,i)=>{const dd=pd(d.d),c={};d.s.forEach(s=>{if(s[2]!=='ml'&&s[2]!=='rp')c[s[2]]=(c[s[2]]||0)+obMin(s[1])-obMin(s[0])});const tot=Object.values(c).reduce((a,b)=>a+b,0);
+  return `<button type="button" class="obd${i===cur&&st.obTab!=='check'&&st.obTab!=='road'&&st.obTab!=='eval'&&st.obTab!=='info'?' on':''}${d.d===today?' td':''}" data-obd="${i}"><span class="obk1">${d.k}</span><b>${d.th}</b><small>${dd.getMonth()+1}/${dd.getDate()}(${d.w})</small><span class="obmix">${Object.entries(c).map(([k,v])=>`<i style="flex:${v};background:${obCat[k][1]}" title="${obCat[k][0]} ${v}분"></i>`).join('')}</span></button>`}).join('');
+ const tab=st.obTab||'plan';
+ $('#obTabs').innerHTML=obTabs.map(([k,n])=>`<button type="button" role="tab" aria-selected="${k===tab}" class="gt${k===tab?' on':''}" data-obt="${k}">${n}</button>`).join('');
+ let b='';
+ if(tab==='plan'){const d=obDays[cur],now=new Date(),nm=now.getHours()*60+now.getMinutes(),isT=d.d===today;
+  const nextI=isT?d.s.findIndex(s=>obMin(s[1])>nm):-1;
+  b=`<div class="oblg">${Object.entries(obCat).filter(([k])=>k!=='ml').map(([k,v])=>`<span><i style="background:${v[1]}"></i>${v[0]}</span>`).join('')}</div><ol class="obtl">${d.s.map((s,i)=>{const dur=obMin(s[1])-obMin(s[0]),now=isT&&nm>=obMin(s[0])&&nm<obMin(s[1]),nx=!now&&i===nextI;
+   if(s[2]==='ml')return `<li class="obs ml"><span class="obtm">${s[0]}</span><div class="obc"><b>${s[3]}</b><span class="obdur">${dur}분</span></div></li>`;
+   return `<li class="obs${now?' now':''}${nx?' nx':''}" style="--c:${obCat[s[2]][1]}"><span class="obtm">${s[0]}<small>~${s[1]}</small></span><div class="obc"><div class="obct"><span class="tag" style="border-color:transparent;background:color-mix(in srgb,var(--c) 16%,transparent)">${obCat[s[2]][0]}</span>${now?'<span class="tag obnow">진행 중</span>':''}${nx?'<span class="tag obnx">다음</span>':''}${s[7]?'<span class="tag obwarn" title="원본 일정표에서 사업지원팀과 같은 10:00~10:50으로 되어 있습니다">시간 겹침 확인 필요</span>':''}<span class="obdur">${dur}분</span></div><b class="obti">${esc(s[3])}</b>${s[4].length?`<ul>${s[4].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${s[5]||s[6]?`<div class="obm">${s[5]?`<span><em>강의</em>${esc(s[5])}</span>`:''}${s[6]?`<span><em>장소</em>${esc(s[6])}</span>`:''}</div>`:''}</div></li>`}).join('')}</ol>`;}
+ if(tab==='check'){const C=st.obChk||[],n=C.length;
+  b=`<div class="obp"><div class="meter" style="height:12px"><i style="width:${Math.round(n/obCheck.length*100)}%"></i></div><span class="note">${obCheck.length}개 중 ${n}개 완료 · 이 브라우저에만 저장됩니다</span></div>`+obDays.map(d=>`<div class="obcg"><h3>${d.k} · ${d.th}</h3>${obCheck.map((c,i)=>[c,i]).filter(([c])=>c[0]===d.k).map(([c,i])=>`<label class="chk obck"><input type="checkbox" data-obc="${i}"${C.includes(i)?' checked':''}>${esc(c[1])}</label>`).join('')}</div>`).join('');}
+ if(tab==='road'){const R=st.obRoad||{};const F=[['d30','입사 후 30일','업무·사람·시스템 익히기'],['d60','입사 후 60일','맡은 업무를 혼자 해내기'],['d90','입사 후 90일','내 강점으로 성과 하나 만들기'],['exp','기대했던 것','입사 전 기대한 직무·조직문화'],['real','실제로 경험한 것','4일 교육에서 느낀 점']];
+  b=`<p class="note" style="margin:0 0 12px">DAY 3에 작성하고 DAY 4에 10분 내외로 발표합니다. 이 브라우저에만 저장됩니다.</p><div class="obrd">${F.map(f=>`<div class="fld"><label for="ob_${f[0]}"><b>${f[1]}</b> · ${f[2]}</label><textarea class="inp" id="ob_${f[0]}" data-obr="${f[0]}" placeholder="${f[2]}">${esc(R[f[0]]||'')}</textarea></div>`).join('')}</div><div class="filters" style="margin-top:12px"><button type="button" class="btn pri" data-obai="1">AI로 발표 초안 만들기</button><button type="button" class="btn" data-obcp="road">내용 복사</button></div>`;}
+ if(tab==='eval'){const E=obEval,tot=obCrit.reduce((a,c)=>a+(+E[c[0]]||0),0),sess=obDays.flatMap(d=>d.s.filter(s=>s[5]&&s[2]!=='rp'&&s[2]!=='co').map(s=>`${d.k} ${s[0]} ${s[3]}`));
+  b=`<p class="obnote">이 평가표는 신규입사자의 수강 태도와 역량을 관찰해 작성하며, 인사 평가 외에는 활용하지 않습니다. 화면에 저장하지 않으니 작성 후 "결과 복사"로 경영기획팀에 전달해 주세요.</p>
+  <div class="two"><div class="fld"><label for="obes">강의 내용(주제)</label><select class="inp" id="obes">${sess.map(s=>`<option${E.s===s?' selected':''}>${esc(s)}</option>`).join('')}</select></div><div class="fld"><label for="oben">피평가자</label><input class="inp" id="oben" value="${esc(E.n||'')}" placeholder="신규입사자 이름"></div></div>
+  <div class="scroll" style="margin-top:12px"><table class="obev"><thead><tr><th>평가 항목</th><th>평가 기준</th>${[5,4,3,2,1].map(n=>`<th style="text-align:center">${n}점</th>`).join('')}</tr></thead><tbody>${obCrit.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td>${[5,4,3,2,1].map(n=>`<td style="text-align:center"><input type="radio" name="obe_${c[0]}" data-obe="${c[0]}" value="${n}" aria-label="${c[0]} ${n}점"${+E[c[0]]===n?' checked':''}></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <div class="obtot"><span>총점</span><b>${tot}<small> / 20</small></b></div>
+  <div class="fld"><label for="obef">강사 피드백 (참여도, 태도, 발전 가능성, 권고사항)</label><textarea class="inp" id="obef">${esc(E.f||'')}</textarea></div>
+  <div class="filters" style="margin-top:12px"><button type="button" class="btn pri" data-obcp="eval">결과 복사</button><button type="button" class="btn" data-obrs="1">새로 쓰기</button></div>`;}
+ if(tab==='info'){b=`<div class="list">${obNotes.map(n=>`<div class="row"><div class="b"><span style="color:var(--ink);font-size:15px">${n}</span></div></div>`).join('')}</div><div class="obnote" style="margin-top:14px">매일 마지막 10~30분은 <b>내용 정리 & 교육보고서 작성</b> 시간입니다. 서부AX의 문서 생성 도구로 보고서 초안을 만들 수 있습니다.</div>`;}
+ $('#obBody').innerHTML=b;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-obd],[data-obt],[data-obai],[data-obcp],[data-obrs]');if(!b||!b.closest('#v-onboard'))return;const d=b.dataset;
+ if(d.obd){st.obDay=+d.obd;st.obTab='plan';save();onboardV()}
+ if(d.obt){st.obTab=d.obt;save();onboardV()}
+ if(d.obrs){obEval={};onboardV()}
+ if(d.obcp){let t='';if(d.obcp==='road'){const R=st.obRoad||{};t=`[입사 후 90일 로드맵]\n30일: ${R.d30||''}\n60일: ${R.d60||''}\n90일: ${R.d90||''}\n기대: ${R.exp||''}\n실제: ${R.real||''}`}else{const E=obEval;t=`[신규입사자 평가표(입문교육)]\n강의: ${E.s||$('#obes').value}\n피평가자: ${E.n||''}\n`+obCrit.map(c=>`${c[0]}: ${E[c[0]]||'-'}점`).join('\n')+`\n총점: ${obCrit.reduce((a,c)=>a+(+E[c[0]]||0),0)}/20\n피드백: ${E.f||''}`}
+  navigator.clipboard?navigator.clipboard.writeText(t).then(()=>toast('복사했습니다'),()=>toast('복사가 막혀 있어요')):toast('복사가 막혀 있어요')}
+ if(d.obai){const R=st.obRoad||{};location.hash='home';setTimeout(()=>{st.cur=null;ask(`신입사원 입문교육 마지막 날 10분 발표용 "입사 후 90일 로드맵" 초안을 써 줘. 슬라이드 5장 구성(제목, 30/60/90일 목표, 기대 vs 실제, 다짐)으로, 각 장에 말할 내용을 3줄씩.\n30일: ${R.d30||'____'}\n60일: ${R.d60||'____'}\n90일: ${R.d90||'____'}\n기대: ${R.exp||'____'}\n실제: ${R.real||'____'}`)},60)}
+});
+document.addEventListener('input',e=>{const t=e.target;if(!t.closest||!t.closest('#v-onboard'))return;
+ if(t.dataset.obr){st.obRoad=st.obRoad||{};st.obRoad[t.dataset.obr]=t.value;save()}
+ if(t.id==='oben')obEval.n=t.value;if(t.id==='obef')obEval.f=t.value;if(t.id==='obes')obEval.s=t.value;});
+document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closest('#v-onboard'))return;
+ if(t.dataset.obc!==undefined){const i=+t.dataset.obc,C=st.obChk||(st.obChk=[]),j=C.indexOf(i);t.checked?j<0&&C.push(i):j>=0&&C.splice(j,1);save();onboardV()}
+ if(t.dataset.obe){obEval[t.dataset.obe]=+t.value;const n=$('#obev_keep');onboardV()}
+ if(t.id==='obes')obEval.s=t.value;});
+const views={home,onboard:onboardV,box:boxV,search:searchV,tune:tuneV,chat:chatV,challenge:challengeV,tools:toolsV,ai:aiV,progress:progV,learn:learnV,rules:rulesV,voice:voiceV};
 function route(){
  let k=location.hash.slice(1);if(k==='ai-mine'){st.pf='나만의 프롬프트';k='ai'}if(!views[k])k='home';
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));
- const nk=k==='chat'?'home':k;
+ const nk=k==='chat'?'home':k==='onboard'?'tools':k;
  document.querySelectorAll('#nav a').forEach(a=>{const on=a.dataset.k===nk;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  views[k]();prevV();tabV(nk);window.scrollTo(0,0);
 }
@@ -1496,7 +1633,7 @@ document.addEventListener('click',e=>{
  if(d.iv){const id=+d.iv,x=st.ideas.find(i=>i.id===id),j=st.vliked.indexOf(id);if(j<0){st.vliked.push(id);x.v++}else{st.vliked.splice(j,1);x.v--}save();challengeV()}
  if(d.like){const id=+d.like,v=st.voices.find(x=>x.id===id),i=st.liked.indexOf(id);if(i<0){st.liked.push(id);v.l++}else{st.liked.splice(i,1);v.l--}save();voiceV()}
  if(d.copy){const txt=prompts[+d.copy][2];navigator.clipboard?navigator.clipboard.writeText(txt).then(()=>toast('복사했습니다'),()=>toast('복사가 막혀 있어요. 직접 선택해 복사해 주세요')):toast('복사가 막혀 있어요. 직접 선택해 복사해 주세요')}
- if(d.open)toast(`${d.open}: 실제 배포 시 해당 툴 주소로 연결됩니다`);
+ if(d.open){const L={'신입직원 온보딩':'onboard'}[d.open];if(L)location.hash=L;else toast(`${d.open}: 실제 배포 시 해당 툴 주소로 연결됩니다`)}
  if(d.apply){b.textContent='신청됨';b.disabled=true;toast('교육 신청이 접수되었습니다')}
 });
 // 허브·대화·내 AX폴더·튜닝룸 클릭
