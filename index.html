@@ -431,6 +431,40 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
 .btn.dng{color:#c2412d;border-color:#f3c4bb}
 .dlg{max-height:92vh;overflow:auto}
 @media(max-width:760px){.thist div{grid-template-columns:1fr 1fr}.thist div span:last-child{grid-column:1/-1}}
+/* 서부 SPIRIT */
+.sph{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}.sph h1{margin:2px 0 0}.sph .gtabs{margin:0}
+.spv{display:grid;grid-template-columns:minmax(0,min(44vw,calc(100vh - 210px),540px)) minmax(0,1fr);gap:22px;align-items:start}
+.spl{background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px}
+.spc{width:100%;height:auto;display:block}.spg{cursor:pointer;transition:opacity .2s}.spg:focus{outline:none}.spg:focus-visible path{stroke:#111;stroke-width:3}
+.spchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.spchip{min-height:38px;padding:0 16px;border-radius:19px;border:1.5px solid var(--s);background:var(--bg);color:var(--ink);font-weight:800;font-size:15px;cursor:pointer}
+.spchip.on{background:var(--a);color:var(--b)}
+.spd{border-radius:18px;border:1.5px solid var(--s);background:linear-gradient(180deg,var(--l),var(--bg) 140px);padding:16px 20px}
+.spd h2{margin:0;font-size:23px;color:var(--b)}:root[data-theme=dark] .spd h2{color:var(--a)}
+.spdd{margin:2px 0 12px;font-weight:700;font-size:15px}
+.spp{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.spp li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+.spn{width:30px;height:30px;border-radius:50%;background:var(--a);color:var(--b);font-weight:800;display:grid;place-items:center}
+.spp b{font-size:15px;line-height:1.5;display:block}
+.spi{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.spi span{font-size:13px;line-height:1.3;background:var(--bg);border:1px solid var(--s);color:var(--ink);border-radius:8px;padding:4px 10px}
+.spi span::before{content:"지금은 ";color:var(--mut)}
+.spax{display:grid;grid-template-columns:auto 1fr;gap:0 10px;margin-top:12px;padding:9px 14px;border-radius:12px;background:var(--pan);text-decoration:none;color:var(--ink);border:1px solid var(--line)}
+.spax span{grid-column:1/-1;font-size:12px;color:var(--mut)}.spax b{color:var(--g)}.spax small{color:var(--mut);font-size:14px}
+.spax:hover{border-color:var(--g)}
+.spm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.spmc{border:1px solid var(--line);border-top:5px solid var(--m);border-radius:14px;padding:14px 18px;background:var(--bg)}
+.spmc h2{font-size:17px;margin:0 0 8px;display:flex;gap:8px;align-items:flex-start;line-height:1.4}
+.spmc h2 span{flex:none;width:24px;height:24px;border-radius:6px;background:var(--m);color:#fff;font-size:14px;display:grid;place-items:center;margin-top:1px}
+.spmc ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.spaxl{display:inline-block;margin-top:8px;font-size:14px;font-weight:700;color:var(--g)}
+.sps{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+.spsl,.spsr{border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:var(--bg)}
+.spsi{margin:0 0 12px;font-weight:700;line-height:1.6;color:var(--g)}
+.spsp{list-style:none;margin:0;padding:0;display:grid;gap:9px}.spsp li{display:grid;grid-template-columns:28px 1fr;gap:8px;font-size:14.5px;line-height:1.55}
+.spsp span{font:800 22px/1 Inter,sans-serif;color:#2f6fc0}
+.spsr h2{margin:0 0 8px;font-size:18px;color:var(--g)}.spsr ul{margin:0 0 12px;padding-left:18px;display:grid;gap:6px;font-size:14.5px}
+.spsig{font-weight:700;margin:8px 0 0}
+@media(max-width:900px){.spv,.sps,.spm{grid-template-columns:minmax(0,1fr)}.spl{max-width:340px;margin:0 auto;width:100%;box-sizing:border-box}}
 /* 시간 분석 */
 .t-v{--t:#12358f}.t-o{--t:#0e7490}.t-w{--t:#dc2626}
 .tmwk{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.tmwk b{font-size:16px;padding:0 6px;white-space:nowrap}
@@ -991,6 +1025,12 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
  </section>
 
  <!-- AX 원칙 -->
+ <section class="view" id="v-spirit">
+  <div class="sph"><div><span class="note">서부그룹 SEOBU GROUP · 기업문화와 SPIRIT</span><h1>서부 SPIRIT</h1></div>
+  <div class="gtabs" role="tablist" aria-label="서부 SPIRIT 메뉴" id="spTabs"></div></div>
+  <div id="spBody"></div>
+ </section>
+
  <section class="view" id="v-rules">
   <h1>AX 원칙</h1>
   <p class="sub">확산과 통제를 함께 설계합니다. AI를 자유롭게 쓰되, 회사와 고객의 정보를 지키는 선을 분명히 합니다.</p>
@@ -1209,8 +1249,8 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic={home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',challenge:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',tools:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',ai:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',progress:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',learn:'<path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v6c3 2.5 9 2.5 12 0v-6"/>',rules:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',voice:'<path d="M4 5h16v11H9l-5 4z"/>'};
 document.querySelectorAll('form.askbox').forEach(f=>{const i=f.dataset.i;f.innerHTML=`<div class="atts" data-atts="${i}"></div><div class="ar"><label for="${i}" class="sr">물어보세요</label><textarea id="${i}" rows="1" placeholder="${f.dataset.ph}"></textarea><button class="send" type="submit" aria-label="보내기"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 11.5L21 3l-6.5 18-3.2-7.3z"/></svg></button></div><div class="ab"><button type="button" class="ib" data-plus="${i}" aria-label="기능 더보기" aria-haspopup="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="ib" data-attach="${i}" aria-label="파일 첨부"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11.5l-8.3 8.3a5 5 0 01-7-7L13 4.5a3.3 3.3 0 014.7 4.7l-8.3 8.3a1.7 1.7 0 01-2.4-2.4l7.6-7.6"/></svg></button><button type="button" class="mac" data-mac="${i}"><kbd>Alt</kbd>매크로</button></div>`});
-ic.time='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';ic.box='<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>';ic.search='<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>';
-const menu=[['home','홈'],['box','내 AX폴더'],['search','검색'],['challenge','AX 챌린지'],['time','시간 분석'],['tools','AX 툴 허브'],['ai','AI 업무도구'],['progress','AX 추진현황'],['learn','배움·사례'],['rules','AX 원칙'],['voice','직원 목소리']];
+ic.spirit='<path d="M12 3l9 16H3z"/><path d="M12 9.5l3.6 6.5H8.4z"/>';ic.time='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';ic.box='<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>';ic.search='<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>';
+const menu=[['home','홈'],['spirit','서부 SPIRIT'],['box','내 AX폴더'],['search','검색'],['challenge','AX 챌린지'],['time','시간 분석'],['tools','AX 툴 허브'],['ai','AI 업무도구'],['progress','AX 추진현황'],['learn','배움·사례'],['rules','AX 원칙'],['voice','직원 목소리']];
 const depts=['마케팅','영업','생산','품질','R&D','경영지원'];
 const stages=['아이디어','PoC','시범','정착'];
 const sCol={'아이디어':'#b8c4dc','PoC':'#3b82f6','시범':'#6cb4ff','정착':'#12358f','중단':'#e5533d'};
@@ -1815,7 +1855,61 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closes
 document.addEventListener('input',e=>{const t=e.target;if(!t.closest||!t.closest('#v-time'))return;
  if(t.dataset.tmn||t.dataset.tmi){st.tmNote=st.tmNote||{};const N=st.tmNote[tmWk]||(st.tmNote[tmWk]={}),c=t.dataset.tmn||t.dataset.tmi;N[c]=N[c]||{};N[c][t.dataset.tmn?'n':'i']=t.value;save()}
  if(t.dataset.tmq){st.tmQ=st.tmQ||{};(st.tmQ[tmWk]||(st.tmQ[tmWk]={}))[t.dataset.tmq]=t.value;save()}});
-const views={home,time:timeV,onboard:onboardV,box:boxV,search:searchV,tune:tuneV,chat:chatV,challenge:challengeV,tools:toolsV,ai:aiV,progress:progV,learn:learnV,rules:rulesV,voice:voiceV};
+// ---- 서부 SPIRIT: 가치관 행동약속 · 2026 경영방침 · 안전보건경영방침 ----
+const SPV=[
+ {k:'정직',s:'정직은 기본이다!',d:'말과 행동을 일치시켜 약속을 지킵니다.',c:['#B5D4F4','#E6F1FB','#185FA5','#0C447C'],ax:['배움·사례','learn','실패도 먼저 공개하는 실패노트'],p:[
+  ['책임 회피 금지','업무과실에 대해 책임을 회피하지 않는다.',['실수 즉시 먼저 공개','탓하기 대신 원인·해결 제시']],
+  ['거짓 없는 보고','사실과 의견을 구분하여 거짓없이 보고한다.',['데이터·근거 함께 제시','나쁜 소식 먼저 빠르게 공유']],
+  ['오류엔 조언','구성원의 오류를 방관하지 않고 조언한다.',['지적 아닌 건설적 피드백','공개 비난 말고 1:1로 조언']]]},
+ {k:'성실',s:'성실은 자산이다!',d:'권리보다 의무를 먼저 생각하며 책임을 다합니다.',c:['#9FE1CB','#E1F5EE','#0F6E56','#085041'],ax:['시간 분석','time','내 시간을 정직하게 기록하고 돌아보기'],p:[
+  ['중간보고 결과 공유','업무 진행 시 중간 보고를 철저히 하며 진행 결과를 관련자에게 공유한다.',['진행상황 실시간 공유','공유 문서로 투명하게']],
+  ['약속·마감 준수','약속 시간, 마감 기한을 반드시 준수한다.',['지연 땐 사전 알림','완료 기준을 먼저 합의']],
+  ['행사·교육 적극 참여','공식 행사, 교육 프로그램 등에 적극적으로 참여한다.',['배운 것을 팀에 공유','AI·디지털 역량 꾸준히 학습']]]},
+ {k:'섬김',s:'섬김은 존중이다!',d:'진정성을 가지고 고객, 직원, 사회가 잘 되도록 돕습니다.',c:['#F7C1C1','#FCEBEB','#A32D2D','#791F1F'],ax:['직원 목소리','voice','서로의 의견을 듣고 응답하기'],p:[
+  ['예의와 알맞은 호칭','직원 간에 대화를 할 때는 예의를 갖추고 알맞은 호칭을 사용한다.',['메신저·메일도 존중 어투','회의에선 끝까지 경청']],
+  ['밝게 먼저 인사','구성원, 고객에게 밝은 목소리로 먼저 인사한다.',['온·오프라인 먼저 인사','감사·칭찬을 자주 표현']],
+  ['협력업체와 상생 실행','고객 및 협력업체와 상생할 수 있는 방법을 찾아 실행한다.',['협력사 의견 정기 청취','ESG·지역사회 함께 성장']]]},
+ {k:'창의',s:'창의는 미래이다!',d:'새로운 관점으로 바라보고 개선할 방법을 찾습니다.',c:['#FAC775','#FAEEDA','#854F0B','#633806'],ax:['AX 챌린지','challenge','더 좋은 방법을 문제로 정의해 제안하기'],p:[
+  ['더 좋은 방법 제안','기존의 업무 방식을 점검하고 더 좋은 방법을 고민하여 제안한다.',['AI·자동화로 업무 개선','작게 시도해 빠르게 검증']],
+  ["긍정의 말 '해보자'","상대방의 아이디어에 대해 '같이 고민해보자', '한번 해보자'처럼 긍정의 말을 사용한다.",['긍정 반응 먼저, 판단은 그다음','비판 전에 장점 먼저']],
+  ['성공·실패 사례 공유','성공/실패 사례를 기록, 공유하고 교훈을 나의 업무에 적용한다.',['실패 회고를 문화로','사례를 문서화해 재활용']]]},
+ {k:'도전',s:'도전은 기회창출이다!',d:'변화와 혁신으로 끊임없이 새로운 길을 열어갑니다.',c:['#CECBF6','#EEEDFE','#534AB7','#3C3489'],ax:['AI 업무도구','ai','반복업무를 AI 팀원에게 맡기기'],p:[
+  ['초격차 제품 개발','경쟁사를 압도하는 초격차 경쟁력을 갖춘 제품을 개발/공급한다.',['고객 문제를 끝까지 파고들기','데이터로 경쟁사 분석']],
+  ['AX 기반 업무 혁신','AX 기반으로 프로세스의 변화/혁신을 통해 업무효율을 극대화한다.',['반복업무 AI에게 위임','전 직원이 AI 팀원 활용']],
+  ['신기술 적용 모색','신기술, 새로운 지식에 대해 업무 적용 방안을 모색한다.',['새 기술 작게 테스트','외부 사례 벤치마킹']]]}];
+const SPM=[
+ {t:'업의 본질과 기본에 충실함을 통한 업계 1등 추구',c:'#9a6b4f',b:['탁월한 제품 개발 시스템과 영업 시스템의 구축을 위한 인재를 육성하고 영입한다.','시장 트렌드를 선도하고, 선제적 원가 경쟁력과 생산 유연성을 확보하여 초격차 경쟁력(Absolute Advantage)을 갖춘 맞춤 제품을 개발, 공급한다.','내실화된 산란계 피드쏠 플랫폼(Feed-Solution Platform)을 기반으로 고객 가치와 고객 감동을 주는 최고의 영업 서비스(Best Service)를 제공하며, 각 축종 프로그램 개발을 위한 사전 작업에 착수한다.']},
+ {t:'AX 기반으로 프로세스의 변화와 혁신을 통한 업무효율 극대화',c:'#1f8a85',ax:1,b:['고객 데이터(Feed-Sol 성적을 통한 경영 분석 등)와 연동한 체계적인 채권, 여신 사전 예방 관리 시스템을 구축한다.','생산 현장의 환경 개선 및 DATA의 디지털화, 표준화를 통해 생산 업무 프로세스를 혁신한다.','통합 생산시스템 구축을 통해 생산 및 서비스(High-Leverage Area)의 효율을 극대화하여, 지능형 공정(AX) 구현을 위한 데이터 기반을 마련한다.']},
+ {t:'협업시스템 구축',c:'#4b9a3a',b:["수직, 수평적 협업을 통해 도출한 '최선의 결정(Best Solution)'에 동의하고, 고객 가치(Customer Value) 창출이라는 하나의 목표로 정렬한다.","고객사와 정기적인 '협업 미팅'을 통해 현장의 니즈를 파악하고, 공동 프로젝트(Collaboration PJ) 기회를 발굴하여 상생의 결과를 만들어낸다.",'신기술(Innovative Technology), 새로운 지식에 대해 외부 전문가 및 업체와의 개방적인 교류를 통해 업무에 접목할 수 있는 방안을 모색한다.']},
+ {t:'투명경영, 정도경영의 기업문화 구축',c:'#a8324a',b:['회사의 규율, 기본과 원칙을 준수하고, 1등 조직(World-Class)의 품격과 탁월함을 갖춘다.','경영진과 임원을 포함한 모든 구성원은 직무수행에 따른 정당한 보상 외 사적인 보상을 추구하지 않으며, 비용 집행의 명분과 정당성을 추구한다.','교육 프로그램의 내실을 기하여 업무 전문성과 역량 향상을 위한 교육 프로그램을 개발하고, 적극적인 참여를 통해 개인과 조직의 지속적인 성장과 발전을 추구한다.','AX기반 HRD(코칭, 멘토링, 평가, 교육시스템) 업무 체계의 변화와 혁신을 추구한다.']}];
+const SPS={i:'서부사료㈜은 근로자의 안전과 건강을 경영의 최우선 가치로 두고 안전관리 대상 사업 시설의 안전사고 예방 및 대응을 위한 자율적인 안전관리체계를 구축하여 지속적인 예방활동으로 생명과 안전을 확보하기 위한 최선의 노력을 한다.',
+ p:['안전보건을 경영의 최우선으로 하며 체계적인 안전관리를 통한 사고성 산업재해예방을 위해 지속적인 예방활동을 전개한다.','안전보건교육 및 훈련을 통하여 임직원의 안전의식을 함양하고 잠재위험발굴, 개선 등 위험요인 제거에 적극 노력한다.','안전보건법규를 준수하며, 이해관계자로부터 안전보건에 관한 견해를 수렴하여 이를 안전경영방침에 반영하고 실행한다.','모든 임직원은 안전경영방침 준수에 적극 참여하며 안전보건활동에 대한 책임과 의무를 성실히 준수토록 한다.','모든 공급자와 계약자가 우리의 안전보건 방침과 안전 요구사항을 준수토록 한다.'],
+ g:['산업재해 제로(Zero)화 및 안전한 작업환경 조성','근로자의 안전과 생명 보호','안전경영 중심의 체계 구축','안전보건 예산 확보 및 안전보건개선 활동 실시','위험을 책임지는 원·하청 상호 협력시스템 실현','안전관리시스템(SMS) 정착']};
+const spTabs=[['val','가치관 행동약속'],['mgmt','2026 경영방침'],['safe','안전보건경영방침']];
+function spChart(sel){const C=300,pt=(r,a)=>{const t=(a-90)*Math.PI/180;return [(C+r*Math.cos(t)).toFixed(1),(C+r*Math.sin(t)).toFixed(1)]},
+ arc=(r1,r2,a1,a2)=>{const [x1,y1]=pt(r2,a1),[x2,y2]=pt(r2,a2),[x3,y3]=pt(r1,a2),[x4,y4]=pt(r1,a1),l=a2-a1>180?1:0;return `M${x1} ${y1}A${r2} ${r2} 0 ${l} 1 ${x2} ${y2}L${x3} ${y3}A${r1} ${r1} 0 ${l} 0 ${x4} ${y4}Z`};
+ let s='';SPV.forEach((v,i)=>{const a0=i*72-36,on=sel===i,dim=sel!=null&&!on?' opacity=".32"':'';
+  s+=`<g class="spg" data-spv="${i}" role="button" tabindex="0" aria-label="${v.s} 자세히"${dim}><path d="${arc(66,150,a0,a0+72)}" fill="${v.c[0]}" stroke="${v.c[2]}" stroke-width="${on?3:1.5}"/>`;
+  v.p.forEach((q,j)=>{const b=a0+j*24;s+=`<path d="${arc(154,292,b,b+24)}" fill="${v.c[1]}" stroke="${v.c[2]}" stroke-width="1.2"/>`;const [x,y]=pt(224,b+12),w=q[0].split(' ');let L=[q[0]];if(w.length>1){let best=1,bm=1e9;for(let k=1;k<w.length;k++){const m=Math.max(w.slice(0,k).join(' ').length,w.slice(k).join(' ').length);if(m<bm){bm=m;best=k}}L=[w.slice(0,best).join(' '),w.slice(best).join(' ')]}
+   s+=L.map((t,k)=>`<text x="${x}" y="${(+y+(k-(L.length-1)/2)*17).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="${v.c[3]}">${esc(t)}</text>`).join('')});
+  const [x,y]=pt(108,a0+36);s+=`<text x="${x}" y="${+y-9}" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="800" fill="${v.c[3]}">${v.k}</text><text x="${x}" y="${+y+16}" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="700" fill="${v.c[3]}">${v.s.replace(/^.. ?[은는] ?/,'').replace('!','')}</text></g>`});
+ return `<svg viewBox="0 0 600 600" class="spc" role="img" aria-label="서부그룹 경영방침: 가운데 경영방침, 핵심가치 5개와 행동약속 15개">${s}<circle cx="300" cy="300" r="62" fill="#1565C0"/><text x="300" y="289" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="800" fill="#fff">서부그룹</text><text x="300" y="313" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#fff">가치관</text></svg>`}
+function spiritV(){const tab=st.spTab||'val';
+ $('#spTabs').innerHTML=spTabs.map(([k,n])=>`<button type="button" role="tab" aria-selected="${k===tab}" class="gt${k===tab?' on':''}" data-spt="${k}">${n}</button>`).join('');
+ let b='';
+ if(tab==='val'){const i=st.spv??0,v=SPV[i];
+  b=`<div class="spv"><div class="spl">${spChart(i)}<p class="note" style="text-align:center;margin:4px 0 0">가치를 누르면 행동약속과 지금 방식의 실천법이 나옵니다.</p></div>
+  <div class="spr"><div class="spchips" role="tablist" aria-label="핵심가치">${SPV.map((x,j)=>`<button type="button" role="tab" aria-selected="${j===i}" class="spchip${j===i?' on':''}" data-spv="${j}" style="--a:${x.c[0]};--b:${x.c[3]};--s:${x.c[2]}">${x.k}</button>`).join('')}</div>
+   <div class="spd" style="--a:${v.c[0]};--l:${v.c[1]};--b:${v.c[3]};--s:${v.c[2]}"><h2>${v.s}</h2><p class="spdd">${v.d}</p>
+    <ol class="spp">${v.p.map((q,j)=>`<li><span class="spn">${j+1}</span><div><b>${esc(q[1])}</b><div class="spi">${q[2].map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></li>`).join('')}</ol>
+    <a class="spax" href="#${v.ax[1]}"><span>서부AX에서 실천하기</span><b>${v.ax[0]}</b><small>${v.ax[2]}</small></a></div></div></div>`}
+ if(tab==='mgmt')b=`<div class="spm">${SPM.map((m,i)=>`<div class="spmc" style="--m:${m.c}"><h2><span>${i+1}</span>${esc(m.t)}</h2><ul>${m.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${m.ax?'<a class="spaxl" href="#tools">서부AX 툴 허브에서 진행 중인 AX 과제 보기 →</a>':''}</div>`).join('')}</div>`;
+ if(tab==='safe')b=`<div class="sps"><div class="spsl"><p class="spsi">${esc(SPS.i)}</p><ol class="spsp">${SPS.p.map((x,i)=>`<li><span>${i+1}</span>${esc(x)}</li>`).join('')}</ol></div>
+  <div class="spsr"><h2>추진목표</h2><ul>${SPS.g.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="note">전 임직원은 위와 같은 안전경영방침을 정확히 이해하고 추진목표 달성을 위해 최선을 다하여야 한다.</p><p class="spsig">2026년 3월 24일 · 서부사료㈜ 대표이사</p></div></div>`;
+ $('#spBody').innerHTML=b}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-spt],[data-spv]');if(!t||!t.closest('#v-spirit'))return;if(t.dataset.spt)st.spTab=t.dataset.spt;else st.spv=+t.dataset.spv;save();spiritV()});
+document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.spg');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();st.spv=+t.dataset.spv;save();spiritV();const g=document.querySelector(`.spg[data-spv="${st.spv}"]`);g&&g.focus()}});
+const views={home,spirit:spiritV,time:timeV,onboard:onboardV,box:boxV,search:searchV,tune:tuneV,chat:chatV,challenge:challengeV,tools:toolsV,ai:aiV,progress:progV,learn:learnV,rules:rulesV,voice:voiceV};
 function route(){
  let k=location.hash.slice(1);if(k==='ai-mine'){st.pf='나만의 프롬프트';k='ai'}if(!views[k])k='home';
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));
