@@ -786,6 +786,20 @@ a.chs:hover{border-color:var(--g)}
 .inst{margin-top:24px;display:flex;align-items:center;gap:14px;border:1px solid #cfe0fb;border-radius:16px;padding:14px 16px;background:linear-gradient(90deg,#f3f8ff,#eefbfd)}
 .inst[hidden]{display:none}
 :root[data-theme=dark] .inst{background:var(--pan);border-color:var(--line)}
+.pcinst{position:fixed;right:24px;bottom:24px;z-index:60;width:360px;max-width:calc(100vw - 48px);background:#fff;border:1px solid #dbe4f5;border-radius:18px;box-shadow:0 18px 48px rgba(14,30,80,.18),0 2px 6px rgba(14,30,80,.06);padding:18px 18px 16px;color:#0e1630;animation:pcin .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes pcin{from{opacity:0;transform:translateY(16px)}}
+.pcinst .ph{display:flex;align-items:center;gap:12px;margin-bottom:10px}.pcinst .ph img{width:44px;height:44px;border-radius:12px;flex:none;box-shadow:0 2px 8px rgba(18,53,143,.18)}
+.pcinst h2{font-size:17px;margin:0;letter-spacing:-.01em}.pcinst .ph small{display:block;font-size:12.5px;color:#5b6478;margin-top:1px}
+.pcinst ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}.pcinst li{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:#2c3550}
+.pcinst li svg{flex:none;width:18px;height:18px;margin-top:1px;color:#1f4fd8}
+.pcinst .pa{display:flex;gap:8px}.pcinst .pa button{flex:1;min-height:44px;border-radius:12px;font:700 14.5px inherit;cursor:pointer;border:0;transition:transform .12s,background .15s}
+.pcinst .pa .go{background:#12358f;color:#fff}.pcinst .pa .go:hover{background:#0e2b78}.pcinst .pa .no{background:#eef2f9;color:#3a4560}.pcinst .pa .no:hover{background:#e3e9f5}
+.pcinst .pa button:active{transform:scale(.97)}.pcinst .pa button:focus-visible,.pcinst a:focus-visible,.pcinst .px:focus-visible{outline:2px solid #1f4fd8;outline-offset:2px}
+.pcinst .px{position:absolute;top:10px;right:10px;width:32px;height:32px;border:0;background:none;border-radius:8px;color:#7a8296;cursor:pointer;font-size:18px;line-height:1}.pcinst .px:hover{background:#f1f4fa}
+.pcinst .pe{display:block;text-align:center;font-size:12.5px;color:#5b6478;margin-top:10px;text-decoration:none}.pcinst .pe:hover{color:#12358f;text-decoration:underline}
+:root[data-theme=dark] .pcinst{background:var(--pan);border-color:var(--line);color:var(--ink)}:root[data-theme=dark] .pcinst li,:root[data-theme=dark] .pcinst .ph small,:root[data-theme=dark] .pcinst .pe{color:var(--mut)}:root[data-theme=dark] .pcinst .pa .no{background:var(--line);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.pcinst{animation:none}.pcinst .pa button{transition:none}}
+@media print{.pcinst{display:none!important}}
 .inst img{width:44px;height:44px;flex:none}
 .inst .it{flex:1;display:grid;gap:2px}
 .inst .it b{color:#1d4ed8;font-size:16px}
@@ -1507,6 +1521,13 @@ body.kb .tabbar{display:none}
 <div class="sheet" id="allM" hidden><div class="shb" data-shx="1"></div><div class="shp" role="dialog" aria-label="전체 메뉴"><div class="shh"><div class="me2" id="meBox2"></div><button type="button" class="ib" data-shx="1" aria-label="닫기">✕</button></div><div class="shg" id="allL"></div><div class="fld" style="margin-top:14px"><label for="dept2">부서별 화면 보기</label><select class="inp" id="dept2"></select></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 <script src="config.js"></script>
+<aside class="pcinst" id="pcInst" hidden role="dialog" aria-labelledby="pcInstH" aria-describedby="pcInstD">
+ <button type="button" class="px" id="pcInstX" aria-label="닫기 (7일 동안 숨기기)">×</button>
+ <div class="ph"><img src="icons/icon-192.png" alt=""><div><h2 id="pcInstH">PC 앱으로 설치해 보세요</h2><small>서부AX · 서부사료 사내 AI·업무 플랫폼</small></div></div>
+ <ul id="pcInstD"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>바탕화면·작업 표시줄 아이콘</b>으로 바로 실행</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>브라우저 없이 <b>자기 창</b>에서 열림</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>설치 1초 · <b>항상 최신 버전</b></span></li></ul>
+ <div class="pa"><button type="button" class="go" id="pcInstGo">⬇ 설치하기</button><button type="button" class="no" id="pcInstLater">나중에</button></div>
+ <a class="pe" href="/download/SeobuAX-Setup.exe" download>Windows 설치 파일(exe)로 받기</a>
+</aside>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -2730,10 +2751,30 @@ let instEvt=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const instV=()=>{$('#inst').hidden=standalone()||st.instX===1};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e});
-addEventListener('appinstalled',()=>{instEvt=null;$('#inst').hidden=true;toast('서부AX가 설치되었습니다')});
+addEventListener('appinstalled',()=>{instEvt=null;$('#inst').hidden=true;$('#pcInst').hidden=true;toast('서부AX가 설치되었습니다')});
+// ---- PC 설치 카드 (오른쪽 아래) ----
+const isPC=()=>!/android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1&&/macintosh/i.test(navigator.userAgent))&&matchMedia('(pointer:fine)').matches&&innerWidth>=900;
+const pcInstV=()=>{const el=$('#pcInst');el.hidden=standalone()||!isPC()||(st.pcInstX||0)>Date.now()};
+const pcLater=()=>{st.pcInstX=Date.now()+7*864e5;save();$('#pcInst').hidden=true};
+const EXE='/download/SeobuAX-Setup.exe';
+const pcGuide=()=>{const ua=navigator.userAgent,edge=/edg\//i.test(ua),chrome=!edge&&/chrome|crios/i.test(ua)&&!/opr\//i.test(ua),safari=/safari/i.test(ua)&&!/chrome|chromium|edg/i.test(ua),mac=/macintosh/i.test(ua);
+ const R=(n,t,d)=>`<div class="row"><div class="d">${n}</div><div class="b"><b>${t}</b><span>${d}</span></div></div>`;
+ let rows;
+ if(safari&&mac)rows=R(1,'Safari 메뉴의 "파일"','화면 맨 위 메뉴 막대에서 파일을 엽니다.')+R(2,'"Dock에 추가" 선택','이름을 확인하고 추가를 누르면 Dock과 응용 프로그램 폴더에 서부AX가 생깁니다.');
+ else if(edge)rows=R(1,'오른쪽 위 … 메뉴','Edge 주소창 오른쪽의 점 세 개 버튼을 누릅니다.')+R(2,'앱 → "이 사이트를 앱으로 설치"','이름을 확인하고 설치를 누르면 시작 메뉴·바탕화면에 아이콘이 생깁니다.')+R(3,'주소창 아이콘으로도 가능','주소창 오른쪽에 앱 설치 아이콘(⊕)이 보이면 눌러도 됩니다.');
+ else if(chrome)rows=R(1,'주소창 오른쪽 설치 아이콘','모니터에 아래 화살표가 있는 아이콘을 누릅니다.')+R(2,'안 보이면 ⋮ 메뉴','전송·공유·저장 → "페이지를 앱으로 설치"(또는 "서부AX 설치")를 누릅니다.')+R(3,'설치 확인','바탕화면·시작 메뉴에 서부AX 아이콘이 생기고 자기 창에서 열립니다.');
+ else rows=R(1,'Edge나 Chrome으로 열기','이 브라우저는 웹 앱 설치를 지원하지 않습니다. sb-ax.vercel.app 을 Edge 또는 Chrome에서 열어 주세요.')+R(2,'또는 설치 파일 받기','아래 Windows 설치 파일로도 설치할 수 있습니다.');
+ dlg(`<h2>PC에 앱 설치</h2><p class="note">${standalone()?'이미 앱으로 실행 중입니다.':'이미 설치했다면 시작 메뉴나 바탕화면의 서부AX 아이콘으로 열면 됩니다.'}</p><div class="list">${rows}</div>${mac?'':`<p class="note" style="margin-top:12px">Windows 설치 파일(exe, 약 2MB)은 바탕화면·시작 메뉴 아이콘을 만들고 Edge 앱 창으로 서부AX를 엽니다. 처음 실행할 때 "Windows의 PC 보호" 창이 뜨면 <b>추가 정보 → 실행</b>을 누르세요.</p>`}<div class="acts2">${mac?'':`<a class="btn pri" href="${EXE}" download style="text-decoration:none;display:inline-flex;align-items:center">⬇ Windows 설치 파일 받기</a>`}<button class="btn" value="x">닫기</button></div>`)};
+$('#pcInstGo').addEventListener('click',async()=>{
+ if(instEvt){const e=instEvt;instEvt=null;e.prompt();try{const c=await e.userChoice;if(c.outcome==='accepted'){$('#pcInst').hidden=true;toast('설치를 시작합니다')}}catch(x){}return}
+ pcGuide()});
+$('#pcInstLater').addEventListener('click',pcLater);$('#pcInstX').addEventListener('click',pcLater);
+$('#pcInst').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();pcLater()}});
+setTimeout(pcInstV,1200);
 $('#instX').addEventListener('click',()=>{st.instX=1;save();instV()});
 $('#instBtn').addEventListener('click',async()=>{
  if(instEvt){instEvt.prompt();try{const c=await instEvt.userChoice;if(c.outcome==='accepted')toast('설치를 시작합니다')}catch(e){}instEvt=null;return}
+ if(isPC()){pcGuide();return}
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
  dlg(`<h2>서부AX 앱으로 설치하기</h2><div class="list">${ios?`<div class="row"><div class="d">1</div><div class="b"><b>Safari로 열기</b><span>sb-ax.vercel.app 을 Safari에서 엽니다.</span></div></div><div class="row"><div class="d">2</div><div class="b"><b>공유 버튼 누르기</b><span>아래쪽 가운데 네모와 위쪽 화살표 버튼</span></div></div><div class="row"><div class="d">3</div><div class="b"><b>"홈 화면에 추가"</b><span>홈 화면에 서부AX 아이콘이 생깁니다.</span></div></div>`:`<div class="row"><div class="d">PC</div><div class="b"><b>Chrome·Edge 주소창 오른쪽의 설치 아이콘</b><span>또는 메뉴(⋮) › "앱 설치" / "서부AX 설치"</span></div></div><div class="row"><div class="d">폰</div><div class="b"><b>Chrome 메뉴(⋮) › "홈 화면에 추가"</b><span>삼성 인터넷은 메뉴 › "현재 페이지 추가" › "홈 화면"</span></div></div>`}</div><p class="note">회사에 배포된 주소(sb-ax.vercel.app)에서 설치할 수 있습니다.</p><div class="acts2"><button class="btn" value="x">확인</button></div>`)});
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(()=>{})}catch(e){}
