@@ -963,7 +963,7 @@ body.kb .tabbar{display:none}
  <!-- 사내 AI 튜닝룸 -->
  <section class="view" id="v-tune">
   <h1>사내 AI 튜닝룸</h1>
-  <p class="sub">사내 모드에서 Gemini가 어떻게 답할지 정합니다. AX 사무국(마케팅팀)과 정보보호 담당만 바꾸는 화면입니다.</p>
+  <p class="sub">사내 모드에서 Gemini가 어떻게 답할지 정합니다. AX 추진팀(마케팅팀)과 정보보호 담당만 바꾸는 화면입니다.</p>
   <div class="grid2" style="margin-top:0">
    <div class="panel">
     <h2>답변 지침</h2>
@@ -1345,7 +1345,7 @@ body.kb .tabbar{display:none}
 <footer style="background: #ffffff; color: #0e1630; padding: 56px 40px">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; gap: 48px; flex-wrap: wrap; align-items: flex-start">
 <div style="display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 900"><img src="icons/logo.png" alt="" style="width: 36px; height: 36px"><span class="wm lt" style="color: #0f2a87">서부<b>AX</b></span></div>
-<div style="flex: 1 1 420px; font-size: 15px; line-height: 1.8; color: #3a4560"><b style="color: #0e1630">서부사료(주) 마케팅팀 AX 사무국</b><br>인천광역시 부평구 부평북로 325(갈산동) · Since 1969</div>
+<div style="flex: 1 1 420px; font-size: 15px; line-height: 1.8; color: #3a4560"><b style="color: #0e1630">서부사료(주) 마케팅팀 AX 추진팀</b><br>인천광역시 부평구 부평북로 325(갈산동) · Since 1969</div>
 <div style="display: flex; gap: 28px; font-size: 15px"><a href="#" style="color: #0e1630">AX 원칙</a><a href="#" style="color: #0e1630">개인정보 처리 안내</a><a href="#" style="color: #0e1630">문의</a></div>
 </div>
 </footer>
@@ -1476,7 +1476,7 @@ const bench=[
 ['신한은행','1부서 1에이전트','연 120만 시간+','줄인 업무 시간','회장이 AX를 생존 과제로 선언했습니다. 부서마다 분기에 최소 1개 에이전트를 도입하게 했고, 준법·정보보호·소비자보호·리스크 임원이 참여하는 협의체로 AI 정책을 조율했습니다. 대출 심사 연 10만 건 이상을 자동화했습니다.','1팀 1툴 분기 목표 그리드, AX 원칙과 확산 전 체크리스트, AX 협의체','https://maily.so/yihyunai/posts/32z8dv94rn4'],
 ['LG전자','실패를 공개하고 배우기','절반 이상','지난해 만든 에이전트 중 현장에 안착 못 함','사내 플랫폼 엘지니는 월 사용자 약 3만 명, 에이전트 125개 수준입니다. 기술부터 만든 접근을 실패 원인으로 꼽았고, 이후 2,100여 명이 참여한 해커톤에서 700건 넘는 아이디어를 받아 PoC를 거쳐 단계적으로 확산합니다.','실패·학습 노트, 정착률 KPI, 아이디어→PoC→시범→정착 단계 심사','https://v.daum.net/v/20260527175602742'],
 ['JP모건','강제하지 않고 자발적으로','8개월 20만 명','지시 없이 가입한 직원','사내 AI 플랫폼 LLM Suite 사용을 강제하지 않았는데도 빠르게 퍼졌습니다. 매주 약 15만 명이 쓰고 사용자는 주당 약 4시간을 아낀다고 추정합니다. 다만 이를 측정 가능한 이익으로 바꾸는 건 여전히 어렵다는 평가도 있습니다.','홈의 \'이번 주 아낀 시간\' 자기 기록, 주간 사용자 수 공개','https://www.cio.com/article/4208197/what-jpmorgan-does-differently-with-ai-that-any-company-can-apply.html']];
-const council=[['의장','경영진 1인','AX 방향과 분기 목표 승인'],['사무국','마케팅팀','서부AX 운영, 챌린지·교육 진행, 성과 집계'],['정보보호','경영지원','외부 AI 사용 범위, 개인정보·인사정보 보호'],['품질·안전','품질팀','사료 안전·규정 관련 판단은 사람이 최종 확인'],['고객 데이터','영업부','거래처·농장 데이터 사용 기준'],['기술정보','R&D','배합·기술 자료 보안 등급 관리']];
+const council=[['의장','경영진 1인','AX 방향과 분기 목표 승인'],['AX 추진팀','마케팅팀','서부AX 운영, 챌린지·교육 진행, 성과 집계'],['정보보호','경영지원','외부 AI 사용 범위, 개인정보·인사정보 보호'],['품질·안전','품질팀','사료 안전·규정 관련 판단은 사람이 최종 확인'],['고객 데이터','영업부','거래처·농장 데이터 사용 기준'],['기술정보','R&D','배합·기술 자료 보안 등급 관리']];
 const gateItems=['문제 정의서가 있다 (어떤 단계의 어떤 불편인지)','책임자(오너)가 정해져 있다','데이터 출처와 갱신 주기가 정해져 있다','정보보호 검토를 받았다 (넣지 말 정보 없음)','절감 시간 측정 방법이 정해져 있다','시범 사용자 의견 3건 이상을 받았다','중단 기준이 정해져 있다 (언제 접을지)'];
 const voice0=[{id:1,c:'AX 아이디어',t:'거래처 방문 후 보고서를 손으로 쓰는 데 30분씩 걸립니다. 음성으로 말하면 정리되면 좋겠어요.',a:true,d:'11.28',l:14,s:'검토중'},{id:2,c:'업무 불편',t:'매출 자료가 부서마다 달라서 숫자를 맞추느라 시간이 듭니다. 기준 파일을 하나로 정해 주세요.',a:true,d:'11.25',l:22,s:'반영완료'},{id:3,c:'조직·제도',t:'새 프로젝트를 시작할 때 실무자 의견을 먼저 들어 주는 자리가 있었으면 합니다.',a:true,d:'11.21',l:31,s:'검토중'},{id:4,c:'칭찬·감사',t:'인센티브 정산표가 자동으로 나와서 월말이 훨씬 편해졌습니다. 감사합니다.',a:false,n:'영업부 직원',d:'11.18',l:9,s:'접수'}];
 const steps0=[['방문 메모 다시 읽고 정리',60,3],['농장 사진 정리',20,2],['보고서 양식에 옮겨 쓰기',90,5],['생산성 수치 찾아 붙이기',40,4],['팀장 보고·수정',30,2]];
@@ -2016,7 +2016,7 @@ function timeV(){
   ${self.length?`<p class="note">스스로 관리할 시간 (AX 대상 아님): ${self.map(x=>`${esc(x.f.n.replace(/\(.*\)/,''))} ${hm(x.m)}`).join(', ')}</p>`:''}`;}
  if(tab==='how'){b=`<div class="obnote"><b>시간 분석은 자기성장의 도구입니다.</b> 평가 대상이 아니니 실제로 쓴 시간만 정직하게 기록하세요. 기록은 이 브라우저에만 저장되고 다른 사람에게 보이지 않습니다.</div>
   <ol class="tmhow"><li><b>STEP 1 · 기록</b><span>항목(가치업무·오버헤드·낭비)과 세부업무를 고르고 30분 칸을 칠합니다. 농장·거래처 현장에 나가 있었던 시간은 "현장방문"을 체크합니다.</span></li><li><b>STEP 2 · 공헌 기록</b><span>가치업무는 더 질문이 필요 없을 만큼 구체적인 결과물을, 이동시간은 이동 중 한 일을, 낭비는 세부 내용을 적습니다.</span></li><li><b>STEP 3 · 분석</b><span>분석 탭에서 비율을 확인하고, 가치업무는 수치나 시스템으로 표현되는 공헌을, 낭비는 제거 아이디어를 적습니다. 수치도 시스템도 없으면 공헌이 없는 것입니다.</span></li><li><b>STEP 4 · AX로 줄이기</b><span>오버헤드·낭비 시간을 AX 챌린지로 보내 업무 쪼개기와 문제 정의를 시작합니다.</span></li></ol>
-  <p class="note">세부업무는 가장 가치가 높은 것, 그다음 가장 빈도가 높은 것 순서로 고릅니다. 항목 목록을 바꾸고 싶으면 AX 사무국(마케팅팀)에 제안해 주세요.</p>`;}
+  <p class="note">세부업무는 가장 가치가 높은 것, 그다음 가장 빈도가 높은 것 순서로 고릅니다. 항목 목록을 바꾸고 싶으면 AX 추진팀(마케팅팀)에 제안해 주세요.</p>`;}
  $('#tmBody').innerHTML=b;
  const g=$('#tmGrid');if(g){const ch=(g.querySelector('.tmc')||{}).offsetHeight||26;if(!timeV.sc){g.scrollTop=4*ch;timeV.sc=1}else if(osc!=null)g.scrollTop=osc;if(ofk){const f=g.querySelector(`[data-tmc="${ofk}"]`);f&&f.focus({preventScroll:true})}}
 }
