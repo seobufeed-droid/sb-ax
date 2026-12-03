@@ -445,7 +445,7 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
 .tdg{font-size:24px;color:var(--s)}
 #allL .nsep,#allL .vd{display:none}
 @media(max-width:760px){.vbw{display:none}.vbadge{grid-template-columns:auto minmax(0,1fr)}.vbk{grid-row:auto;width:32px;height:32px;font-size:12px}.today{margin:4px 0 12px}.tdb span{white-space:normal}}
-/* 서부 SPIRIT */
+/* 서부 Core-Value */
 #v-spirit{--sp-ink:#14213d}
 .sph{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}.sph h1{margin:2px 0 0}.sph .gtabs{margin:0}
 .sph .gt .sm{display:none}
@@ -1073,8 +1073,8 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
 
  <!-- AX 원칙 -->
  <section class="view" id="v-spirit">
-  <div class="sph"><div><span class="note">서부그룹 SEOBU GROUP · 기업문화와 SPIRIT</span><h1>서부 SPIRIT</h1></div>
-  <div class="gtabs" role="tablist" aria-label="서부 SPIRIT 메뉴" id="spTabs"></div></div>
+  <div class="sph"><div><span class="note">서부그룹 SEOBU GROUP · 기업문화와 Core-Value</span><h1>서부 Core-Value</h1></div>
+  <div class="gtabs" role="tablist" aria-label="서부 Core-Value 메뉴" id="spTabs"></div></div>
   <div id="spBody"></div>
  </section>
 
@@ -1297,7 +1297,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const ic={home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',challenge:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',tools:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',ai:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',progress:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',learn:'<path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v6c3 2.5 9 2.5 12 0v-6"/>',rules:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',voice:'<path d="M4 5h16v11H9l-5 4z"/>'};
 document.querySelectorAll('form.askbox').forEach(f=>{const i=f.dataset.i;f.innerHTML=`<div class="atts" data-atts="${i}"></div><div class="ar"><label for="${i}" class="sr">물어보세요</label><textarea id="${i}" rows="1" placeholder="${f.dataset.ph}"></textarea><button class="send" type="submit" aria-label="보내기"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 11.5L21 3l-6.5 18-3.2-7.3z"/></svg></button></div><div class="ab"><button type="button" class="ib" data-plus="${i}" aria-label="기능 더보기" aria-haspopup="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="ib" data-attach="${i}" aria-label="파일 첨부"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11.5l-8.3 8.3a5 5 0 01-7-7L13 4.5a3.3 3.3 0 014.7 4.7l-8.3 8.3a1.7 1.7 0 01-2.4-2.4l7.6-7.6"/></svg></button><button type="button" class="mac" data-mac="${i}"><kbd>Alt</kbd>매크로</button></div>`});
 ic.spirit='<path d="M12 3l9 16H3z"/><path d="M12 9.5l3.6 6.5H8.4z"/>';ic.time='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';ic.box='<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>';ic.search='<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>';
-const menu=[['home','홈'],['spirit','서부 SPIRIT'],['box','내 AX폴더'],['search','검색'],['challenge','AX 챌린지'],['time','시간 분석'],['tools','AX 툴 허브'],['ai','AI 업무도구'],['progress','AX 추진현황'],['learn','배움·사례'],['rules','AX 원칙'],['voice','직원 목소리']];
+const menu=[['home','홈'],['spirit','서부 Core-Value'],['box','내 AX폴더'],['search','검색'],['challenge','AX 챌린지'],['time','시간 분석'],['tools','AX 툴 허브'],['ai','AI 업무도구'],['progress','AX 추진현황'],['learn','배움·사례'],['rules','AX 원칙'],['voice','직원 목소리']];
 // 서부 가치관 기준 메뉴 구조: 기본 메뉴 + 5대 가치별 실천 메뉴
 const VG=[['정직','기본이다','#8cc0f5',0,['rules','progress']],['성실','자산이다','#5fd1ab',1,['time','learn']],['섬김','존중이다','#f59b9b',2,['voice']],['창의','미래이다','#f7b955',3,['challenge']],['도전','기회창출이다','#b0a8f5',4,['tools','ai']]];
 const VTOP=['home','spirit','box','search'];
@@ -1459,7 +1459,7 @@ const edOn=()=>canEdit()&&st.hubEdit;
 const fmtUpd=u=>{const d=new Date(u.at);return `${d.getMonth()+1}/${d.getDate()} · ${(u.by||'').split('@')[0]}`};
 function todayV(){const u=st.auth&&st.auth.user;$('#hello').innerHTML=u?`안녕하세요, <span>${esc(u.name||u.email.split('@')[0])}</span>님`:'안녕하세요';const d=Math.floor((day0()-new Date(2026,0,1))/864e5),n=((d%30)+30)%30,vi=Math.floor(n/6),v=SPV[vi],q=v.p[Math.floor(n%6/2)],t=q[2][n%2],el=$('#todaySp');if(!el)return;
  el.dataset.vgo=vi;el.style.cssText=`--a:${v.c[0]};--b:${v.c[3]};--s:${v.c[2]};--l:${v.c[1]}`;
- el.innerHTML=`<span class="tdk">${v.k}</span><span class="tdb"><small>오늘의 SPIRIT · ${esc(v.s)}</small><b>${esc(t)}</b><span>${bx(q[1])}</span></span><span class="tdg">›</span>`}
+ el.innerHTML=`<span class="tdk">${v.k}</span><span class="tdb"><small>오늘의 Core-Value · ${esc(v.s)}</small><b>${esc(t)}</b><span>${bx(q[1])}</span></span><span class="tdg">›</span>`}
 function home(){
  const T=allTools(),cnt=stages.map(s=>T.filter(t=>t[3]===s)),L=landed();
  $('#lineSum').textContent=`정착률 ${L.r}% · 정착 ${L.l} ÷ 결론 난 과제 ${L.l+L.f}`;
@@ -1913,7 +1913,7 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closes
 document.addEventListener('input',e=>{const t=e.target;if(!t.closest||!t.closest('#v-time'))return;
  if(t.dataset.tmn||t.dataset.tmi){st.tmNote=st.tmNote||{};const N=st.tmNote[tmWk]||(st.tmNote[tmWk]={}),c=t.dataset.tmn||t.dataset.tmi;N[c]=N[c]||{};N[c][t.dataset.tmn?'n':'i']=t.value;save()}
  if(t.dataset.tmq){st.tmQ=st.tmQ||{};(st.tmQ[tmWk]||(st.tmQ[tmWk]={}))[t.dataset.tmq]=t.value;save()}});
-// ---- 서부 SPIRIT: 가치관 행동약속 · 2026 경영방침 · 안전보건경영방침 ----
+// ---- 서부 Core-Value: 가치관 행동약속 · 2026 경영방침 · 안전보건경영방침 ----
 const SPV=[
  {k:'정직',s:'정직은 기본이다!',d:'**말과 행동을 일치**시켜 약속을 지킵니다.',c:['#B5D4F4','#E6F1FB','#185FA5','#0C447C'],ax:['배움·사례','learn','실패도 먼저 공개하는 실패노트'],p:[
   ['책임 회피 금지','업무과실에 대해 **책임을 회피하지 않는다.**',['실수 즉시 먼저 공개','탓하기 대신 원인·해결 제시']],
