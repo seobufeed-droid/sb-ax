@@ -431,6 +431,20 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
 .btn.dng{color:#c2412d;border-color:#f3c4bb}
 .dlg{max-height:92vh;overflow:auto}
 @media(max-width:760px){.thist div{grid-template-columns:1fr 1fr}.thist div span:last-child{grid-column:1/-1}}
+/* 가치관 기반 메뉴 · 배지 */
+.ng{display:flex;align-items:center;gap:6px;margin:10px 12px 2px;font-size:12px;color:#b3c6ea;letter-spacing:.02em}.ng i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}.ng b{color:#fff;font-weight:800}.ng span{opacity:.8}
+.nav a{min-height:40px}
+.vbadge{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center;margin:0 0 10px;padding:8px 12px;border-radius:12px;border:1px solid var(--s);background:linear-gradient(90deg,var(--a) 0,var(--bg) 70%);text-decoration:none;color:var(--ink);max-width:760px}
+.vbk{grid-row:1/3;width:40px;height:40px;border-radius:11px;background:var(--bg);color:var(--b);border:1.5px solid var(--s);display:grid;place-items:center;font-weight:900;font-size:14px}
+.vbt{font-size:13px}.vbt b{color:var(--b);font-weight:900}.vbw{font-size:13px;color:var(--mut)}
+:root[data-theme=dark] .vbt b{color:var(--a)}:root[data-theme=dark] .vbk{color:var(--a)}
+.today{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;max-width:720px;margin:6px auto 14px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--s);background:linear-gradient(90deg,var(--l),var(--bg));text-decoration:none;color:var(--ink);text-align:left}
+.tdk{width:46px;height:46px;border-radius:13px;background:var(--a);color:var(--b);display:grid;place-items:center;font-weight:900;border:1.5px solid var(--s)}
+.tdb small{display:block;font-size:12px;color:var(--mut)}.tdb b{display:block;font-size:16px;font-weight:900;color:var(--b)}.tdb span{display:block;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tdb span b{display:inline;font-size:13px;color:var(--ink);font-weight:700}
+:root[data-theme=dark] .tdb b{color:var(--a)}
+.tdg{font-size:24px;color:var(--s)}
+#allL .ng{grid-column:1/-1;color:var(--mut);margin:8px 2px 0}#allL .ng b{color:var(--ink)}
+@media(max-width:760px){.vbw{display:none}.vbadge{grid-template-columns:auto minmax(0,1fr)}.vbk{grid-row:auto;width:32px;height:32px;font-size:12px}.today{margin:4px 0 12px}.tdb span{white-space:normal}}
 /* 서부 SPIRIT */
 #v-spirit{--sp-ink:#14213d}
 .sph{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}.sph h1{margin:2px 0 0}.sph .gtabs{margin:0}
@@ -758,7 +772,7 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
  .logo{padding:0 6px 0 0;font-size:19px}
  .who{margin:0 0 0 auto;padding:0;background:none}.who label{display:none}.who select{height:40px;width:auto}
  .nav{order:3;width:100%;display:flex;overflow-x:auto;gap:4px;scrollbar-width:none}
- .nav a{min-height:40px;flex:none}
+ .nav a{min-height:40px;flex:none} .nav .ng{display:none}
  .newc{margin:0;min-height:40px;padding:0 10px}
  .prev,.me,.who label{display:none}
  main{padding-top:20px}
@@ -812,8 +826,9 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
  <section class="view" id="v-home">
   <div class="hub">
    <div class="mode" id="modeT" role="group" aria-label="질문 범위"></div>
-   <h1 id="hello" class="hello">안녕하세요, <span>이재용</span>님</h1>
+   <h1 id="hello" class="hello">안녕하세요</h1>
    <p class="hsub" id="hsub">사내 규정/업무를 빠르게 찾아보세요.</p>
+   <a class="today" id="todaySp" href="#spirit"></a>
    <form class="askbox" id="askF" data-i="askI" data-ph="무엇이든 물어보세요..."></form>
    <div class="models" id="models"></div>
    <div class="hint" id="askHint"></div>
@@ -1283,6 +1298,14 @@ const ic={home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"
 document.querySelectorAll('form.askbox').forEach(f=>{const i=f.dataset.i;f.innerHTML=`<div class="atts" data-atts="${i}"></div><div class="ar"><label for="${i}" class="sr">물어보세요</label><textarea id="${i}" rows="1" placeholder="${f.dataset.ph}"></textarea><button class="send" type="submit" aria-label="보내기"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 11.5L21 3l-6.5 18-3.2-7.3z"/></svg></button></div><div class="ab"><button type="button" class="ib" data-plus="${i}" aria-label="기능 더보기" aria-haspopup="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="ib" data-attach="${i}" aria-label="파일 첨부"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11.5l-8.3 8.3a5 5 0 01-7-7L13 4.5a3.3 3.3 0 014.7 4.7l-8.3 8.3a1.7 1.7 0 01-2.4-2.4l7.6-7.6"/></svg></button><button type="button" class="mac" data-mac="${i}"><kbd>Alt</kbd>매크로</button></div>`});
 ic.spirit='<path d="M12 3l9 16H3z"/><path d="M12 9.5l3.6 6.5H8.4z"/>';ic.time='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';ic.box='<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>';ic.search='<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>';
 const menu=[['home','홈'],['spirit','서부 SPIRIT'],['box','내 AX폴더'],['search','검색'],['challenge','AX 챌린지'],['time','시간 분석'],['tools','AX 툴 허브'],['ai','AI 업무도구'],['progress','AX 추진현황'],['learn','배움·사례'],['rules','AX 원칙'],['voice','직원 목소리']];
+// 서부 가치관 기준 메뉴 구조: 기본 메뉴 + 5대 가치별 실천 메뉴
+const VG=[['정직','기본이다','#8cc0f5',0,['rules','progress']],['성실','자산이다','#5fd1ab',1,['time','learn']],['섬김','존중이다','#f59b9b',2,['voice']],['창의','미래이다','#f7b955',3,['challenge']],['도전','기회창출이다','#b0a8f5',4,['tools','ai']]];
+const VTOP=['home','spirit','box','search'];
+const VMAP={rules:[0,1],progress:[0,0],time:[1,1],learn:[1,2],voice:[2,0],challenge:[3,0],tools:[4,1],ai:[4,1],onboard:[1,2]};
+const VWHY={rules:'AI를 쓸 때도 사실과 의견을 구분하고, 정보를 지키는 기준입니다.',progress:'정착률과 중단된 과제까지 숨기지 않고 공개합니다.',time:'약속과 마감을 지키기 위해 내 시간을 정직하게 돌아봅니다.',learn:'교육과 사례로 함께 배우고, 배운 것을 팀에 공유합니다.',voice:'직원의 목소리를 끝까지 듣고 응답합니다.',challenge:'더 좋은 방법을 고민해 문제로 정의하고 제안합니다.',tools:'AX 기반으로 일하는 방식을 바꾸는 도구를 함께 만듭니다.',ai:'반복업무는 AI 팀원에게 맡기고 더 가치 있는 일에 집중합니다.',onboard:'신입 직원이 교육에 적극 참여하고 빠르게 자리 잡도록 돕습니다.'};
+const mName=k=>(menu.find(m=>m[0]===k)||[,k])[1];
+const navA=(k,x='')=>`<a href="#${k}" data-k="${k}"${x}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ic[k]}</svg>${mName(k)}</a>`;
+const navHtml=x=>VTOP.map(k=>navA(k,x)).join('')+VG.map(g=>`<div class="ng" style="--c:${g[2]}"><i></i><b>${g[0]}</b><span>${g[1]}</span></div>`+g[4].map(k=>navA(k,x)).join('')).join('');
 const depts=['마케팅','영업','생산','품질','R&D','경영지원'];
 const stages=['아이디어','PoC','시범','정착'];
 const sCol={'아이디어':'#b8c4dc','PoC':'#3b82f6','시범':'#6cb4ff','정착':'#12358f','중단':'#e5533d'};
@@ -1428,12 +1451,15 @@ const allTools=()=>[...toolsNow().map(o=>[o.n,o.x,o.g||[],o.s,+o.p||0,+o.h||0,o.
 const sumHrs=()=>allTools().reduce((a,t)=>a+t[5],0);
 const selfHrs=()=>st.saved.reduce((a,s)=>a+ +s.h,0);
 const landed=()=>{const T=allTools(),l=T.filter(t=>t[3]==='정착').length;return{l,f:fails.length,r:Math.round(l/(l+fails.length)*100)}};
-$('#nav').innerHTML=menu.map(([k,n])=>`<a href="#${k}" data-k="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ic[k]}</svg>${n}</a>`).join('');
+$('#nav').innerHTML=navHtml('');
 const dOpts=d=>depts.map(x=>`<option${x===d?' selected':''}>${x}</option>`).join('');
 $('#dept').innerHTML=dOpts(st.dept);$('#cd').innerHTML=dOpts(st.dept);$('#td').innerHTML=dOpts(st.dept);
 const card=t=>`<div class="card"><div class="tags"><span class="tag s-${t[3]}">${t[3]}</span>${t[8]?'<span class="tag t-field">현장 제작</span>':''}${teamTags(t)}</div><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p><div class="foot"><span>${esc(t[6])}${t[7]?` · 주간 ${t[7]}명`:''}${edOn()&&t[12]?`<small class="upd">수정 ${esc(fmtUpd(t[12]))}</small>`:''}</span>${edOn()&&t[10]?`<button class="btn sm" data-tedit="${esc(t[10])}">수정</button>`:`<button class="btn sm${t[3]==='정착'||t[3]==='시범'?' pri':''}" data-open="${esc(t[0])}">${t[3]==='정착'||t[3]==='시범'?'열기':'진행 보기'}</button>`}</div></div>`;
 const edOn=()=>canEdit()&&st.hubEdit;
 const fmtUpd=u=>{const d=new Date(u.at);return `${d.getMonth()+1}/${d.getDate()} · ${(u.by||'').split('@')[0]}`};
+function todayV(){const u=st.auth&&st.auth.user;$('#hello').innerHTML=u?`안녕하세요, <span>${esc(u.name||u.email.split('@')[0])}</span>님`:'안녕하세요';const d=Math.floor((day0()-new Date(2026,0,1))/864e5),n=((d%30)+30)%30,vi=Math.floor(n/6),v=SPV[vi],q=v.p[Math.floor(n%6/2)],t=q[2][n%2],el=$('#todaySp');if(!el)return;
+ el.dataset.vgo=vi;el.style.cssText=`--a:${v.c[0]};--b:${v.c[3]};--s:${v.c[2]};--l:${v.c[1]}`;
+ el.innerHTML=`<span class="tdk">${v.k}</span><span class="tdb"><small>오늘의 SPIRIT · ${esc(v.s)}</small><b>${esc(t)}</b><span>${bx(q[1])}</span></span><span class="tdg">›</span>`}
 function home(){
  const T=allTools(),cnt=stages.map(s=>T.filter(t=>t[3]===s)),L=landed();
  $('#lineSum').textContent=`정착률 ${L.r}% · 정착 ${L.l} ÷ 결론 난 과제 ${L.l+L.f}`;
@@ -1442,7 +1468,7 @@ function home(){
  $('#kpis').innerHTML=[[`${sumHrs()+selfHrs()*4}시간`,'월 절감 (툴 + 직원 기록)'],[`${L.r}%`,'정착률'],[`${users}명`,'주간 사용자 (툴 합계)'],[`${qd} / ${depts.length}팀`,'1팀 1툴 1분기 정착']].map(x=>`<div class="kpi"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
  const mine=T.filter(t=>t[2].includes(st.dept)).sort((a,b)=>stages.indexOf(b[3])-stages.indexOf(a[3])).slice(0,4);
  $('#myTools').innerHTML=mine.length?mine.map(card).join(''):'<div class="empty">아직 이 부서 툴이 없습니다. AX 챌린지에서 첫 문제를 정의해 보세요.</div>';
- hubV();
+ hubV();todayV();
  $('#saveSum').textContent=`이번 주 전사 기록 ${selfHrs()}시간 · ${st.saved.length}건. 강제가 아니라, 아낀 시간이 모이면 다음 과제를 고르는 근거가 됩니다.`;
 }
 function stepsV(){
@@ -1691,7 +1717,7 @@ setInterval(()=>{let ch=0;for(const r of st.rem)if(!r.done&&r.at<=Date.now()){r.
 // ---- 모바일 탭바·전체 메뉴 ----
 const tabs=[['home','홈'],['box','AX폴더'],['challenge','챌린지'],['tools','툴 허브']];
 function tabV(k){$('#tabbar').innerHTML=tabs.map(([t,n])=>`<a href="#${t}" class="${k===t?'on':''}"${k===t?' aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ic[t]}</svg>${n}</a>`).join('')+`<button type="button" data-allm="1" class="${tabs.some(t=>t[0]===k)?'':'on'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>전체</button>`}
-function allV(){$('#allL').innerHTML=menu.map(([k,n])=>`<a href="#${k}" data-shx="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ic[k]}</svg>${n}</a>`).join('')+`<button type="button" data-shnew="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>새 대화</button><a href="#ai-mine" data-shx="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/></svg>나만의 프롬프트</a><a href="#tune" data-shx="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>AI 튜닝룸</a><button type="button" data-kb="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>테마 변경</button><button type="button" data-kb="out" data-shx="1"><svg viewBox="0 0 24 24" fill="none" stroke="#e5533d" stroke-width="2" stroke-linecap="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>로그아웃</button>`;$('#dept2').innerHTML=dOpts(st.dept)}
+function allV(){$('#allL').innerHTML=navHtml(' data-shx="1"')+'<div class="ng" style="--c:#9aa8c2"><i></i><b>더보기</b></div>'+`<button type="button" data-shnew="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>새 대화</button><a href="#ai-mine" data-shx="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/></svg>나만의 프롬프트</a><a href="#tune" data-shx="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>AI 튜닝룸</a><button type="button" data-kb="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>테마 변경</button><button type="button" data-kb="out" data-shx="1"><svg viewBox="0 0 24 24" fill="none" stroke="#e5533d" stroke-width="2" stroke-linecap="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>로그아웃</button>`;$('#dept2').innerHTML=dOpts(st.dept)}
 const openAll=()=>{allV();$('#allM').hidden=false};
 $('#mav').addEventListener('click',openAll);
 $('#logoBtn').addEventListener('click',()=>showLanding());
@@ -1950,12 +1976,17 @@ function spiritV(){const tab=st.spTab||'val';
 document.addEventListener('click',e=>{if(e.target.closest('[data-spposter]')){dlg(`<div class="spdlg"><div class="spdlgh"><h2>서부그룹 가치관 포스터</h2><div><button type="button" class="btn sm" data-spzoom="1">원본 크기</button><button class="btn sm" value="x">닫기</button></div></div><div class="spow" id="spow">${spPoster()}</div></div>`);$('#dlg').classList.add('wide');return}if(e.target.closest('[data-spzoom]')){const w=$('#spow');w.classList.toggle('z');e.target.textContent=w.classList.contains('z')?'화면에 맞추기':'원본 크기';return}const t=e.target.closest('[data-spt],[data-spv]');if(!t||!t.closest('#v-spirit'))return;if(t.dataset.spt)st.spTab=t.dataset.spt;else st.spv=+t.dataset.spv;save();spiritV()});
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.spg');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();st.spv=+t.dataset.spv;save();spiritV();const g=document.querySelector(`.spg[data-spv="${st.spv}"]`);g&&g.focus()}});
 const views={home,spirit:spiritV,time:timeV,onboard:onboardV,box:boxV,search:searchV,tune:tuneV,chat:chatV,challenge:challengeV,tools:toolsV,ai:aiV,progress:progV,learn:learnV,rules:rulesV,voice:voiceV};
+function vBadge(k){const m=VMAP[k],sec=$('#v-'+k);if(!sec)return;let b=sec.querySelector('.vbadge');if(!m){b&&b.remove();return}
+ const v=SPV[m[0]],q=v.p[m[1]];if(!b){b=document.createElement('a');b.className='vbadge';const h1=sec.querySelector('h1');h1.parentNode.insertBefore(b,h1)}
+ b.href='#spirit';b.dataset.vgo=m[0];b.style.cssText=`--a:${v.c[0]};--b:${v.c[3]};--s:${v.c[2]}`;
+ b.innerHTML=`<span class="vbk">${v.k}</span><span class="vbt"><b>${esc(v.s)}</b> · ${esc(q[0])}</span><span class="vbw">${esc(VWHY[k]||'')}</span>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vgo]');if(b){st.spTab='val';st.spv=+b.dataset.vgo;save()}});
 function route(){
  let k=location.hash.slice(1);if(k==='ai-mine'){st.pf='나만의 프롬프트';k='ai'}if(!views[k])k='home';
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));
  const nk=k==='chat'?'home':k==='onboard'?'tools':k;
  document.querySelectorAll('#nav a').forEach(a=>{const on=a.dataset.k===nk;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
- views[k]();prevV();tabV(nk);window.scrollTo(0,0);
+ views[k]();vBadge(k);prevV();tabV(nk);window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
 $('#dept').addEventListener('change',e=>{st.dept=e.target.value;save();route()});
