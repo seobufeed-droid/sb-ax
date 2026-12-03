@@ -1715,32 +1715,32 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closes
  if(t.id==='obes')obEval.s=t.value;});
 // ---- 시간 분석 (원본: 시간사용 분석 양식 · 항목선택(영업)) ----
 const TM={
- v:{n:'가치업무',d:'고객이 기꺼이 비용을 지불하며, 가치 창출과 직접적인 결과에 기여하는 일',c:['#0b2a66','#12358f','#1d4ed8','#2563eb','#3b82f6','#4f46e5','#6366f1','#0369a1','#0284c7','#1e40af'],it:[
-  ['고객알기',['직접판매','고객관찰','고객인터뷰','고객FGI','고객설문조사','비고객조사','길거리조사','경쟁사고객조사','인터넷고객조사','고객입장되어보기']],
-  ['피드백',['시간분석 피드백','과업성과 피드백(우선순위)','의사결정 피드백','원팀현장 피드백','전사적마케팅 피드백','상품 피드백','매장 피드백','업무실행 피드백','평가 피드백','출장 피드백']],
-  ['2배매출성장',['현장진단(진단TOOL측정)','수익진단(매출,BEP)','협상및계약','매장주의사소통','BP 및 대안실행']],
-  ['채널확산 및 표준화',['현장진단(진단TOOL측정)','리뉴얼협상및계약(대형화,스크랩)','매장주의사소통','레이아웃확정(인테리어,VMD준비)','판매사/중간관리셋업(채용,교육,계약)','기타오픈준비(상품,MKT등)','오픈DP','매장인수인계','폐업방어']],
-  ['사입영업',['사입의사소통(협상)','사입현장화(협상)','사입협상준비(사입율체크,대안준비)','골드대회전(협상/실행)']],
-  ['전사적MKT',['SALES PLAN(판매사게임,세일계획)','현장구현준비(MKT계획공유, 이벤트물 발주등)','현장구현실행']],
-  ['판매사관리',['판매사채용','판매사교육','수퍼바이져관리','코디네이터관리']],
-  ['영업오더링',['신규분배','반응분배','상품대회전']],
-  ['성장/학습/OJM',['경영노트','필독서QT','시간기록(365스케쥴)','교육/강의','학습/발표나눔','토론','작업/작성','회의','KRS']],
-  ['프로젝트/컨설팅',['프로젝트 계획','프로젝트 실행','프로젝트컨설팅','현장컨설팅']]]},
+ v:{n:'가치업무',d:'농장(고객)의 성적과 수익에 직접 기여하고, 그 대가로 사료를 선택받게 하는 일',c:['#0b2a66','#12358f','#1d4ed8','#2563eb','#3b82f6','#4f46e5','#6366f1','#0369a1','#0284c7','#1e40af'],it:[
+  ['고객알기',['농장 직접방문','농장 관찰(사양·환경 점검)','농장주 인터뷰','농장주 모임(간담회)','고객 설문조사','비거래 농장 조사','경쟁사 거래 농장 조사','시세·업계 동향 조사','온라인 고객조사','농장주 입장 되어보기']],
+  ['피드백',['시간분석 피드백','과업성과 피드백(우선순위)','의사결정 피드백','원팀현장 피드백','전사적마케팅 피드백','제품(사료) 피드백','농장 성적 피드백','업무실행 피드백','평가 피드백','출장 피드백']],
+  ['신규 거래처',['현장진단(농장 진단TOOL 측정)','수익진단(생산성·손익 시뮬레이션)','협상 및 계약','농장주 의사소통','BP 및 대안실행']],
+  ['채널확산 및 표준화',['현장진단(농장 진단TOOL 측정)','거래확대 협상·계약(두수 확대, 축종 추가)','농장주 의사소통','사양 프로그램 확정(급여·사료빈 점검)','대리점 셋업(선정, 교육, 계약)','기타 거래준비(제품, 마케팅 등)','첫 납품 동행','거래처 인수인계','이탈 방어']],
+  ['OEM',['OEM 의사소통(협상)','OEM 현장화(협상)','OEM 협상준비(단가·물량 체크, 대안준비)','대형 OEM 수주(협상/실행)']],
+  ['전사적MKT',['SALES PLAN(판촉·캠페인 계획)','현장구현준비(마케팅 계획 공유, 홍보물 발주 등)','현장구현실행(세미나·캠페인)']],
+  ['농장관리',['신규 농장 발굴','농장 교육(사양관리·방역)','대리점 관리','수의사·컨설턴트 협업']],
+  ['사료주문',['신규 주문','정기 주문·배송 조율','사료 전환(제품 교체)']],
+  ['성장/학습/OJM',['경영노트','필독서 읽기','시간기록(365스케쥴)','교육/강의','학습/발표나눔','토론','작업/작성','회의','KRS']],
+  ['프로젝트/컨설팅',['프로젝트 계획','프로젝트 실행','프로젝트 컨설팅','농장 컨설팅']]]},
  o:{n:'오버헤드',d:'꼭 필요하지만 직접 가치를 만들지는 않는 시간',c:['#0e7490','#0891b2','#06b6d4','#14b8a6','#0d9488','#22d3ee','#2dd4bf','#67e8f9','#5eead4'],it:[
-  ['문화스피릿',['QT/성경공부/월요모임','FES','우리옷잘입기','수련회/야유회','경영설명회','승진식','송페스티벌/체육대회','문화활동/팀웤OJM']],
-  ['이동시간',['시내이동','지방이동','해외이동']],
-  ['일상업무',['매출확인','단순매장의사소통(메일,유무선)','단순매장요청업무처리','영업부자재분배(이벤트물,매장영업도구)','메일확인','개인경비정산','예산계획']],
-  ['영업행정업무',['중간관리정산','매장비용정산(계산서,판매사급여)','폐업정산(서류,전자결제)','결산업무(입금의사소통,전표처리)','전자결제(각종계약,시설물임대차,인테리어지급 등)']],
-  ['재고관리',['재고실사','차이전기(의사소통)','반품관리(의사소통)','재고회전','재고분배(추가분배,행사분배)','재고현금화']],
-  ['인사업무',['평가(성과평가,역량평가,다면평가)','조사(성과몰입도,인재유형,기타)','연말정산','계약','면담']],
-  ['프로젝트발표',['프로젝트 지식정리','프로젝트 발표','프로젝트 페스티발 참석']],
-  ['컨설팅준비',['현장컨설팅 준비','프로젝트컨설팅 준비']],
+  ['조직문화',['월요모임·조회','사내 행사','수련회/야유회','경영설명회','승진식·시상식','체육대회·송년회','문화활동/팀워크']],
+  ['이동시간',['시내 이동','지방 이동(농장 방문)','해외 이동']],
+  ['일상업무',['매출 확인','단순 농장 의사소통(전화·메신저)','단순 요청업무 처리','영업 자재·홍보물 배분','메일 확인','개인경비 정산','예산계획']],
+  ['영업행정업무',['대리점 정산','거래처 비용정산(계산서, 장려금)','채권 관리(미수금 회수)','결산업무(입금 의사소통, 전표처리)','전자결재(계약, 여신·담보 등)']],
+  ['재고·출하관리',['재고 실사','차이 확인(의사소통)','반품 관리(의사소통)','재고 회전','출하·배차 조율(벌크차)','원료 입고 확인']],
+  ['인사업무',['평가(성과평가, 역량평가, 다면평가)','조사(몰입도, 인재유형, 기타)','연말정산','계약','면담']],
+  ['프로젝트발표',['프로젝트 지식정리','프로젝트 발표','발표회 참석']],
+  ['컨설팅준비',['농장 컨설팅 준비','프로젝트 컨설팅 준비']],
   ['휴식',['식사','간식/커피/음료','화장실']]]},
  w:{n:'낭비',d:'없애거나 줄여야 하는 비부가 시간',c:['#b91c1c','#dc2626','#ef4444','#f97316','#ea580c','#f59e0b','#d97706','#fb7185','#e11d48','#f43f5e','#9f1239'],it:[
   ['무가치한 업무',[]],['직접하지 않아도 되는 업무',[]],['중복 업무',[]],['오류/시스템의 결함',[]],['불필요한 보고서',[]],['불필요한 회의',[]],['대기시간',[]],['개인업무(관공서,은행,병원,흡연 등)',[]],['인터넷검색(업무外)',[]],['잡담',[]],['기타',[]]]}};
 const TMS=[...Array(36)].map((_,i)=>{const m=360+i*30,f=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');return [f(m),f(m+30)]});
-const tmAx={'이동시간':['방문일지 음성 보고서','이동 중 말로 남기면 보고서가 됩니다'],'일상업무':['AI 업무도구','메일·단순 문의 답변 초안을 AI로'],'영업행정업무':['영업 인센티브 정산 · 매출DB','정산과 집계를 자동으로'],'재고관리':['벌크차 배차·사료빈 연계','재고·배송 정보를 미리 받기'],'인사업무':['사내 지식 Q&A','규정·절차 질문을 AI로'],'프로젝트발표':['문서 생성','발표 자료 초안을 AI로'],'컨설팅준비':['손익×생산성 통합관리','농장 진단 자료를 자동으로'],'무가치한 업무':['AX 챌린지','없앨 수 있는지부터 따져 보기'],'직접하지 않아도 되는 업무':['AX 챌린지','위임하거나 자동화할 후보'],'중복 업무':['매출DB 주간 업데이트','같은 데이터는 한 번만 입력'],'오류/시스템의 결함':['직원 목소리','전산팀에 개선 제안'],'불필요한 보고서':['주간보고 자동 취합','보고서를 자동으로 모으기'],'불필요한 회의':['회의록 자동 요약','결정과 할 일만 남기기'],'대기시간':['AX 챌린지','기다리게 만드는 원인 찾기']};
-const tmKeep=['문화스피릿','휴식'],tmSelf=['개인업무(관공서,은행,병원,흡연 등)','인터넷검색(업무外)','잡담','기타'];
+const tmAx={'이동시간':['방문일지 음성 보고서','이동 중 말로 남기면 보고서가 됩니다'],'일상업무':['AI 업무도구','메일·단순 문의 답변 초안을 AI로'],'영업행정업무':['영업 인센티브 정산 · 매출DB','정산과 집계를 자동으로'],'재고·출하관리':['벌크차 배차·사료빈 연계','재고·출하 정보를 미리 받기'],'인사업무':['사내 지식 Q&A','규정·절차 질문을 AI로'],'프로젝트발표':['문서 생성','발표 자료 초안을 AI로'],'컨설팅준비':['손익×생산성 통합관리','농장 진단 자료를 자동으로'],'무가치한 업무':['AX 챌린지','없앨 수 있는지부터 따져 보기'],'직접하지 않아도 되는 업무':['AX 챌린지','위임하거나 자동화할 후보'],'중복 업무':['매출DB 주간 업데이트','같은 데이터는 한 번만 입력'],'오류/시스템의 결함':['직원 목소리','전산팀에 개선 제안'],'불필요한 보고서':['주간보고 자동 취합','보고서를 자동으로 모으기'],'불필요한 회의':['회의록 자동 요약','결정과 할 일만 남기기'],'대기시간':['AX 챌린지','기다리게 만드는 원인 찾기']};
+const tmKeep=['조직문화','휴식'],tmSelf=['개인업무(관공서,은행,병원,흡연 등)','인터넷검색(업무外)','잡담','기타'];
 const tmQ=[['q1','Q1. 시간 분석을 하며 느낀 반성과 깨달음은?'],['q2','Q2. 공헌하는 시간을 위해 바꿔야 할 습관, 도움받거나 제안하고 싶은 것은?'],['q3','Q3. 내일부터 무엇이 바뀌고, 매달 무엇을 재서 점검할까요? (목표값)']];
 const tmTabs=[['log','기록'],['ana','분석'],['ax','AX로 줄이기'],['how','작성 방법']];
 const tmMon=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
@@ -1763,11 +1763,11 @@ function timeV(){
    <div class="tmtier" role="group" aria-label="항목 구분">${['v','o','w'].map(t=>`<button type="button" class="${t===tier?'on':''} t-${t}" data-tmtier="${t}">${TM[t].n}</button>`).join('')}<button type="button" class="${br.c==='x'?'on':''} t-x" data-tmbrush="x">지우개</button></div>
    <p class="note" style="margin:6px 0 8px">${TM[tier].d}</p>
    <div class="tmits">${TM[tier].it.map((x,i)=>`<button type="button" class="tmit${br.c===tier+i?' on':''}" data-tmbrush="${tier}${i}" style="--k:${tmColor(tier,i)}"><i></i>${esc(x[0])}</button>`).join('')}</div>
-   ${br.c!=='x'?`<div class="tmsub">${TM[bt].it[bi][1].length?`<label for="tmS">세부업무</label><select class="inp" id="tmS"><option value="">선택 안 함</option>${TM[bt].it[bi][1].map(s=>`<option${br.s===s?' selected':''}>${esc(s)}</option>`).join('')}</select>`:''}<label class="chk"><input type="checkbox" id="tmM"${br.m?' checked':''}>현장(MBWA)</label><span class="tmcur" style="--k:${tmColor(bt,bi)}"><i></i>${esc(TM[bt].it[bi][0])}${br.s?' · '+esc(br.s):''}</span></div>`:'<div class="tmsub"><span class="note">칸을 누르거나 끌면 기록이 지워집니다.</span></div>'}
+   ${br.c!=='x'?`<div class="tmsub">${TM[bt].it[bi][1].length?`<label for="tmS">세부업무</label><select class="inp" id="tmS"><option value="">선택 안 함</option>${TM[bt].it[bi][1].map(s=>`<option${br.s===s?' selected':''}>${esc(s)}</option>`).join('')}</select>`:''}<label class="chk"><input type="checkbox" id="tmM"${br.m?' checked':''}>현장방문</label><span class="tmcur" style="--k:${tmColor(bt,bi)}"><i></i>${esc(TM[bt].it[bi][0])}${br.s?' · '+esc(br.s):''}</span></div>`:'<div class="tmsub"><span class="note">칸을 누르거나 끌면 기록이 지워집니다.</span></div>'}
   </div>
   <div class="tmhint"><span>칸을 누르거나 위아래로 끌어서 칠하세요. 30분 = 1칸</span><label class="chk"><input type="checkbox" id="tmWe"${st.tmWkend?' checked':''}>주말 포함</label></div>
   <div class="tmg" id="tmGrid" style="grid-template-columns:54px repeat(${days},minmax(0,1fr))"><span></span>${[...Array(days)].map((_,d)=>{const x=addD(mon,d),k=ymd(x)===ymd(day0());return `<b class="tmdh${k?' td':''}">${'월화수목금토일'[d]}<small>${x.getMonth()+1}/${x.getDate()}</small></b>`}).join('')}
-  ${TMS.map((s,si)=>`<span class="tmt${s[0].endsWith(':00')?'':' half'}">${s[0].endsWith(':00')?s[0]:''}</span>`+[...Array(days)].map((_,d)=>{const x=D[d+'-'+si];if(!x)return `<button type="button" class="tmc" data-tmc="${d}-${si}" aria-label="${'월화수목금토일'[d]} ${s[0]} 비어 있음"></button>`;const f=tmFind(x.c),p=D[d+'-'+(si-1)],first=!p||p.c!==x.c||p.s!==x.s;return `<button type="button" class="tmc on${first?' st':''}" data-tmc="${d}-${si}" style="--k:${f.col}" aria-label="${'월화수목금토일'[d]} ${s[0]} ${esc(f.n)}">${first?`<span>${esc(x.s||f.n)}</span>`:''}${x.m?'<em>M</em>':''}</button>`}).join('')).join('')}</div>
+  ${TMS.map((s,si)=>`<span class="tmt${s[0].endsWith(':00')?'':' half'}">${s[0].endsWith(':00')?s[0]:''}</span>`+[...Array(days)].map((_,d)=>{const x=D[d+'-'+si];if(!x)return `<button type="button" class="tmc" data-tmc="${d}-${si}" aria-label="${'월화수목금토일'[d]} ${s[0]} 비어 있음"></button>`;const f=tmFind(x.c),p=D[d+'-'+(si-1)],first=!p||p.c!==x.c||p.s!==x.s;return `<button type="button" class="tmc on${first?' st':''}" data-tmc="${d}-${si}" style="--k:${f.col}" aria-label="${'월화수목금토일'[d]} ${s[0]} ${esc(f.n)}">${first?`<span>${esc(x.s||f.n)}</span>`:''}${x.m?'<em>현장</em>':''}</button>`}).join('')).join('')}</div>
   <div class="tmsum">${['v','o','w'].map(t=>`<span class="t-${t}"><b>${hm(A.a[t])}</b>${TM[t].n} ${pct(A.a[t],A.tot)}%</span>`).join('')}<span><b>${hm(A.tot)}</b>기록 합계</span></div>`;}
  if(tab==='ana'){
   if(!A.tot)b='<div class="empty">아직 이번 주 기록이 없습니다. "기록" 탭에서 30분 칸을 칠해 주세요.</div>';
@@ -1775,7 +1775,7 @@ function timeV(){
    const rows=t=>Object.entries(A.it).filter(([c])=>c[0]===t).sort((x,y)=>y[1]-x[1]);
    b=`<div class="tmhead"><p>이번 주 <b class="t-v">가치업무 ${pct(A.a.v,A.tot)}%</b>, <b class="t-o">오버헤드 ${pct(A.a.o,A.tot)}%</b>, <b class="t-w">낭비 ${pct(A.a.w,A.tot)}%</b>의 시간을 사용했습니다.</p>
     <div class="tm100">${['v','o','w'].map(t=>A.a[t]?`<i class="t-${t}" style="flex:${A.a[t]}"><span>${TM[t].n} ${pct(A.a[t],A.tot)}%</span></i>`:'').join('')}</div>
-    <div class="tpk" style="margin-top:12px"><div><b>${hm(A.tot)}</b><span>기록한 시간</span></div><div><b>${hm(A.a.v)}</b><span>가치업무</span></div><div><b>${hm(A.a.o+A.a.w)}</b><span>오버헤드+낭비</span></div><div><b>${hm(A.mb)}</b><span>현장(MBWA)</span></div></div></div>
+    <div class="tpk" style="margin-top:12px"><div><b>${hm(A.tot)}</b><span>기록한 시간</span></div><div><b>${hm(A.a.v)}</b><span>가치업무</span></div><div><b>${hm(A.a.o+A.a.w)}</b><span>오버헤드+낭비</span></div><div><b>${hm(A.mb)}</b><span>현장방문</span></div></div></div>
    <div class="tmcols">
     <div class="tmcol"><h3 class="t-v">가치업무</h3><p class="note">수치로 표현되는 구체적 공헌 결과물을 적으세요. 수치가 없으면 어떤 "시스템"을 어느 수준까지 만들었는지 적습니다.</p>${rows('v').map(([c,m])=>{const f=tmFind(c);return `<div class="tmr"><div class="tmrh"><span style="--k:${f.col}"><i></i>${esc(f.n)}</span><b>${hm(m)}</b></div><div class="pb"><i style="width:${pct(m,A.tot)}%;background:${f.col}"></i></div><input class="inp" data-tmn="${c}" placeholder="예) A농장 산란율 진단 → 사료 전환 2건" value="${esc((N[c]||{}).n||'')}"></div>`}).join('')||'<p class="note">기록 없음</p>'}</div>
     <div class="tmcol"><h3 class="t-o">오버헤드</h3><p class="note">이동시간은 이동 중 무엇을 했는지 함께 적어 두면 좋습니다.</p>${rows('o').map(([c,m])=>{const f=tmFind(c);return `<div class="tmr"><div class="tmrh"><span style="--k:${f.col}"><i></i>${esc(f.n)}</span><b>${hm(m)}</b></div><div class="pb"><i style="width:${pct(m,A.tot)}%;background:${f.col}"></i></div><input class="inp" data-tmn="${c}" placeholder="세부 내용" value="${esc((N[c]||{}).n||'')}"></div>`}).join('')||'<p class="note">기록 없음</p>'}</div>
@@ -1792,7 +1792,7 @@ function timeV(){
   ${keep.length?`<p class="note" style="margin-top:14px">필요한 시간이라 줄이지 않아도 되는 것: ${keep.map(x=>`${esc(x.f.n)} ${hm(x.m)}`).join(', ')}</p>`:''}
   ${self.length?`<p class="note">스스로 관리할 시간 (AX 대상 아님): ${self.map(x=>`${esc(x.f.n.replace(/\(.*\)/,''))} ${hm(x.m)}`).join(', ')}</p>`:''}`;}
  if(tab==='how'){b=`<div class="obnote"><b>시간 분석은 자기성장의 도구입니다.</b> 평가 대상이 아니니 실제로 쓴 시간만 정직하게 기록하세요. 기록은 이 브라우저에만 저장되고 다른 사람에게 보이지 않습니다.</div>
-  <ol class="tmhow"><li><b>STEP 1 · 기록</b><span>항목(가치업무·오버헤드·낭비)과 세부업무를 고르고 30분 칸을 칠합니다. 현장에 나가 있었던 시간은 MBWA를 체크합니다.</span></li><li><b>STEP 2 · 공헌 기록</b><span>가치업무는 더 질문이 필요 없을 만큼 구체적인 결과물을, 이동시간은 이동 중 한 일을, 낭비는 세부 내용을 적습니다.</span></li><li><b>STEP 3 · 분석</b><span>분석 탭에서 비율을 확인하고, 가치업무는 수치나 시스템으로 표현되는 공헌을, 낭비는 제거 아이디어를 적습니다. 수치도 시스템도 없으면 공헌이 없는 것입니다.</span></li><li><b>STEP 4 · AX로 줄이기</b><span>오버헤드·낭비 시간을 AX 챌린지로 보내 업무 쪼개기와 문제 정의를 시작합니다.</span></li></ol>
+  <ol class="tmhow"><li><b>STEP 1 · 기록</b><span>항목(가치업무·오버헤드·낭비)과 세부업무를 고르고 30분 칸을 칠합니다. 농장·거래처 현장에 나가 있었던 시간은 "현장방문"을 체크합니다.</span></li><li><b>STEP 2 · 공헌 기록</b><span>가치업무는 더 질문이 필요 없을 만큼 구체적인 결과물을, 이동시간은 이동 중 한 일을, 낭비는 세부 내용을 적습니다.</span></li><li><b>STEP 3 · 분석</b><span>분석 탭에서 비율을 확인하고, 가치업무는 수치나 시스템으로 표현되는 공헌을, 낭비는 제거 아이디어를 적습니다. 수치도 시스템도 없으면 공헌이 없는 것입니다.</span></li><li><b>STEP 4 · AX로 줄이기</b><span>오버헤드·낭비 시간을 AX 챌린지로 보내 업무 쪼개기와 문제 정의를 시작합니다.</span></li></ol>
   <p class="note">세부업무는 가장 가치가 높은 것, 그다음 가장 빈도가 높은 것 순서로 고릅니다. 항목 목록을 바꾸고 싶으면 AX 사무국(마케팅팀)에 제안해 주세요.</p>`;}
  $('#tmBody').innerHTML=b;
  const g=$('#tmGrid');if(g&&!timeV.sc){g.scrollTop=(8-6)*2*26;timeV.sc=1}
