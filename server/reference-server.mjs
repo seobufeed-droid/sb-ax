@@ -4,7 +4,7 @@
 // - 인증 메일 대신 서버 콘솔에 코드를 출력합니다. 데이터는 server/data.json 에 저장됩니다.
 import http from 'node:http';
 import { createHash, randomBytes, randomInt } from 'node:crypto';
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, unlinkSync } from 'node:fs';
 
 const PORT = +process.env.PORT || 8787;
 const ORIGIN = process.env.AX_ORIGIN || 'http://localhost:5173';   // 서부AX 화면 주소만 허용
@@ -17,6 +17,14 @@ const H = s => createHash('sha256').update(s + SECRET).digest('hex');
 let db = existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : { users: {}, codes: {}, sessions: {}, tools: [], log: [] };
 const SEED = new URL('./seed-tools.json', import.meta.url);
 if (!db.tools.length && existsSync(SEED)) db.tools = JSON.parse(readFileSync(SEED, 'utf8'));   // 처음 한 번: 지금 툴 허브 목록으로 시작
+const UP = new URL('./uploads/', import.meta.url); mkdirSync(UP, { recursive: true });
+const EXT = { html: 'HTML', htm: 'HTML', xlsx: '엑셀', xls: '엑셀', xlsm: '엑셀', csv: '엑셀', pptx: 'PPT', ppt: 'PPT', docx: '워드', doc: '워드', hwp: '한글', hwpx: '한글', pdf: 'PDF' };
+const MAXF = 20 * 1024 * 1024;
+const readBuf = req => new Promise((ok, no) => { const c = []; let n = 0; req.on('data', d => { n += d.length; if (n > MAXF + 1e5) { no(new Error('big')); req.destroy(); } else c.push(d); }); req.on('end', () => ok(Buffer.concat(c))); req.on('error', no); });
+// multipart/form-data 에서 첫 번째 파일 하나만 꺼냅니다 (외부 패키지 없이)
+const multipart = (buf, ct) => { const m = (ct || '').match(/boundary=(?:"([^"]+)"|([^;]+))/); if (!m) return null; const b = Buffer.from('--' + (m[1] || m[2]));
+  let i = buf.indexOf(b); while (i !== -1) { const s = i + b.length + 2, he = buf.indexOf('\r\n\r\n', s); if (he < 0) break; const head = buf.slice(s, he).toString('utf8'), nx = buf.indexOf(b, he); if (nx < 0) break;
+    const fn = head.match(/filename="([^"]*)"/); if (fn) return { name: fn[1].split(/[\\/]/).pop(), data: buf.slice(he + 4, nx - 2) }; i = nx; } return null; };
 const persist = () => writeFileSync(FILE, JSON.stringify(db, null, 1));
 
 const send = (res, code, body) => {
@@ -68,6 +76,41 @@ http.createServer(async (req, res) => {
     if (p === '/auth/logout' && req.method === 'POST') { const t = (req.headers.authorization || '').replace(/^Bearer /, ''); delete db.sessions[H(t)]; persist(); return send(res, 204); }
     if (p === '/auth/me') { const u = who(req); return u ? send(res, 200, { email: u.email, name: u.name, team: u.team, role: u.role }) : err(res, 401, '로그인이 필요합니다'); }
 
+    // 파일 받기 (로그인 필요). 직원이 올린 HTML이 서버 주소에서 실행되지 않도록 sandbox CSP로 내려보냅니다.
+    const fm = p.match(/^\/files\/([\w-]+)$/);
+    if (fm && req.method === 'GET') {
+      const u = who(req); if (!u) return err(res, 401, '로그인이 필요합니다');
+      const meta = db.tools.flatMap(t => t.files || []).find(f => f.id === fm[1]); const path = new URL(fm[1], UP);
+      if (!meta || !existsSync(path)) return err(res, 404, '파일이 없습니다');
+      res.writeHead(200, { 'Content-Type': 'application/octet-stream', 'Content-Disposition': `attachment; filename*=UTF-8''${encodeURIComponent(meta.name)}`, 'X-Content-Type-Options': 'nosniff',
+        'Content-Security-Policy': 'sandbox', 'Access-Control-Allow-Origin': ORIGIN, 'Access-Control-Allow-Credentials': 'true', 'Vary': 'Origin' });
+      return res.end(readFileSync(path));
+    }
+    const um = p.match(/^\/tools\/([^/]+)\/files(?:\/([\w-]+))?$/);
+    if (um) {
+      const u = who(req); if (!u) return err(res, 401, '로그인이 필요합니다'); if (u.role === 'viewer') return err(res, 403, '수정 권한이 없습니다');
+      const t = db.tools.find(x => x.id === decodeURIComponent(um[1]) && !x.deleted); if (!t) return err(res, 404, '없는 툴입니다');
+      const stamp = { by: u.email, at: new Date().toISOString() };
+      if (req.method === 'POST' && !um[2]) {
+        let f; try { f = multipart(await readBuf(req), req.headers['content-type']); } catch { return err(res, 413, '파일이 20MB를 넘습니다'); }
+        if (!f || !f.data.length) return err(res, 400, '파일이 없습니다');
+        const ext = (f.name.split('.').pop() || '').toLowerCase(); if (!EXT[ext]) return err(res, 400, 'HTML·엑셀·PPT·워드·한글·PDF만 올릴 수 있습니다');
+        if (f.data.length > MAXF) return err(res, 413, '파일이 20MB를 넘습니다');
+        const kind = ext === 'html' || ext === 'htm' ? 'app' : 'doc', fs = t.files || [], prev = fs.find(x => kind === 'app' ? x.kind === 'app' : x.name === f.name);
+        const meta = { id: 'f' + Date.now().toString(36) + randomBytes(3).toString('hex'), name: f.name.slice(0, 120), size: f.data.length, ext, kind, ver: prev ? prev.ver + 1 : 1, ...stamp };
+        writeFileSync(new URL(meta.id, UP), f.data);
+        if (prev) try { unlinkSync(new URL(prev.id, UP)); } catch {}   // 운영에서는 이전 버전을 보관해도 됩니다
+        t.files = [meta, ...fs.filter(x => x !== prev)]; t.upd = stamp;
+        db.log.push({ id: t.id, n: t.n, act: '파일', by: u.email, note: (prev ? '새 버전 ' : '추가 ') + meta.name, at: stamp.at, chg: ['파일: ' + meta.name] }); persist();
+        return send(res, 200, t);
+      }
+      if (req.method === 'DELETE' && um[2]) {
+        const f = (t.files || []).find(x => x.id === um[2]); if (!f) return err(res, 404, '파일이 없습니다');
+        t.files = t.files.filter(x => x !== f); try { unlinkSync(new URL(f.id, UP)); } catch {}
+        db.log.push({ id: t.id, n: t.n, act: '파일', by: u.email, note: '삭제 ' + f.name, at: stamp.at, chg: ['파일 삭제: ' + f.name] }); persist();
+        return send(res, 200, t);
+      }
+    }
     if (p === '/tools' && req.method === 'GET') return send(res, 200, db.tools.filter(t => !t.deleted).map(({ deleted, ...t }) => t));
     const m = p.match(/^\/tools(?:\/([^/]+))?(\/history)?$/);
     if (m) {

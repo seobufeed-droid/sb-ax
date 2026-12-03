@@ -61,3 +61,19 @@ CREATE TABLE ax_tool_log (
   after_json  TEXT
 );
 CREATE INDEX ax_tool_log_tool ON ax_tool_log(tool_id, at DESC);
+
+-- 툴에 붙은 파일 (HTML 툴 화면, 엑셀·PPT·워드·한글·PDF 자료)
+CREATE TABLE ax_tool_file (
+  id          VARCHAR(40)  PRIMARY KEY,
+  tool_id     VARCHAR(40)  NOT NULL REFERENCES ax_tool(id),
+  name        VARCHAR(120) NOT NULL,
+  ext         VARCHAR(8)   NOT NULL,          -- html, xlsx, pptx, docx, hwp, hwpx, pdf ...
+  kind        VARCHAR(4)   NOT NULL,          -- app(HTML 툴 화면) | doc(자료)
+  size_bytes  INT          NOT NULL,          -- 최대 20MB
+  ver         INT          NOT NULL DEFAULT 1,
+  storage_key VARCHAR(200) NOT NULL,          -- 파일 서버/스토리지 경로
+  current     BOOLEAN      NOT NULL DEFAULT TRUE, -- 이전 버전은 FALSE로 보관
+  uploaded_by VARCHAR(120) NOT NULL REFERENCES ax_user(email),
+  uploaded_at TIMESTAMP    NOT NULL DEFAULT NOW()
+);
+CREATE INDEX ax_tool_file_tool ON ax_tool_file(tool_id, current);

@@ -431,6 +431,24 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
 .btn.dng{color:#c2412d;border-color:#f3c4bb}
 .dlg{max-height:92vh;overflow:auto}
 @media(max-width:760px){.thist div{grid-template-columns:1fr 1fr}.thist div span:last-child{grid-column:1/-1}}
+/* 툴 파일 */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.flbl{font-size:14px;font-weight:700;display:block;margin-bottom:6px}
+.tfdrop{position:relative;display:grid;gap:4px;text-align:center;padding:18px 14px;border:2px dashed var(--line);border-radius:12px;background:var(--pan);cursor:pointer;transition:all .15s}
+.tfdrop b{font-size:15px;color:var(--g)}.tfdrop span{font-size:13px;color:var(--mut)}
+.tfdrop:hover,.tfdrop.drop,.tfdrop:focus-within{border-color:var(--g);background:var(--gt)}
+.tflist{display:grid;gap:6px;margin-top:8px}
+.tfr{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.tfr.q{border-style:dashed}
+.tfn b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tfn small{font-size:12px;color:var(--mut)}
+.tft{min-width:44px;text-align:center;font-size:12px;font-weight:800;border-radius:6px;padding:3px 6px;background:#e8edf6;color:#3a4a6b}
+.t-html,.t-htm{background:#e6f1fb;color:#185fa5}.t-xlsx,.t-xls,.t-xlsm,.t-csv{background:#e1f5ee;color:#0f6e56}.t-pptx,.t-ppt{background:#fdeee6;color:#c2410c}.t-docx,.t-doc{background:#e8eefc;color:#1d4ed8}.t-hwp,.t-hwpx{background:#e5f4fb;color:#0369a1}.t-pdf{background:#fcebeb;color:#a32d2d}
+.card[data-tdrop]{position:relative}.card.drop{outline:3px solid var(--g)!important;background:var(--gt)}
+.card.drop::after{content:"여기에 놓으면 파일이 업데이트됩니다";position:absolute;inset:auto 10px 10px;background:var(--g);color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700;text-align:center}
+.tfb{font-size:13px}
+.dlg.full{width:96vw;height:92vh;max-height:92vh}.tfapp{display:flex;flex-direction:column;height:100%}.tfapp h2 small{font-size:13px;color:var(--mut);font-weight:500}
+#tfFrame{flex:1;width:100%;min-height:60vh;border:1px solid var(--line);border-radius:10px;background:#fff}
+@media(max-width:760px){.tfr{grid-template-columns:auto minmax(0,1fr) auto}.tfr .btn+.btn{grid-column:3}}
 /* 가치관 기반 메뉴 · 배지 */
 .nsep{border:0;border-top:1px solid #ffffff22;margin:8px 12px}.vd{margin-left:auto;width:6px;height:6px;border-radius:50%;background:var(--c);flex:none;opacity:.9}
 .nav a{min-height:40px}
@@ -459,7 +477,7 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
 .sph2{text-align:center;margin:2px 0 4px;font-size:12px}
 .splh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px 2px}.splh b{display:block;font-size:15px;color:#12358f}.splh span{font-size:12px;color:#5b6680}.splh .btn{flex:none}
 .dlg.wide{width:min(940px,96vw);padding:14px}
-.spdlgh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.spdlgh h2{margin:0;font-size:18px}.spdlgh div{display:flex;gap:6px}
+.spdlgh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}.spdlgh .btn{white-space:nowrap}.spdlgh h2{margin:0;font-size:18px}.spdlgh div{display:flex;gap:6px}
 .spow{overflow:auto;max-height:78vh;border-radius:12px}.spow.z .spo{width:880px}
 .spo{background:#EEF2FA;padding:24px;border-radius:12px;display:flex;flex-direction:column;gap:12px;color:#14213D;box-sizing:border-box}
 .spoh{background:#1565C0;color:#fff;border-radius:16px;padding:12px 0;text-align:center}.spoh b{display:block;font-size:clamp(20px,4vw,32px);font-weight:800}.spoh span{font-size:14px}
@@ -1447,14 +1465,14 @@ const toolsNow=()=>toolsDB||st.toolsLocal||toolSeed();
 const toolById=id=>toolsNow().find(o=>o.id===id);
 const canEdit=()=>!!(st.auth&&st.auth.user);
 const canDel=o=>canEdit()&&(!AX.live()||st.auth.user.role==='admin'||o.createdBy===st.auth.user.email);
-const allTools=()=>[...toolsNow().map(o=>[o.n,o.x,o.g||[],o.s,+o.p||0,+o.h||0,o.m||'',+o.u||0,o.f?1:0,o.teams,o.id,o.url||'',o.upd]),...st.mytools.map(t=>[t.n,t.x,[t.d],'PoC',20,0,t.m||t.d+' 직원',0,1])];
+const allTools=()=>[...toolsNow().map(o=>[o.n,o.x,o.g||[],o.s,+o.p||0,+o.h||0,o.m||'',+o.u||0,o.f?1:0,o.teams,o.id,o.url||'',o.upd,o.files||[]]),...st.mytools.map(t=>[t.n,t.x,[t.d],'PoC',20,0,t.m||t.d+' 직원',0,1])];
 const sumHrs=()=>allTools().reduce((a,t)=>a+t[5],0);
 const selfHrs=()=>st.saved.reduce((a,s)=>a+ +s.h,0);
 const landed=()=>{const T=allTools(),l=T.filter(t=>t[3]==='정착').length;return{l,f:fails.length,r:Math.round(l/(l+fails.length)*100)}};
 $('#nav').innerHTML=navHtml('');
 const dOpts=d=>depts.map(x=>`<option${x===d?' selected':''}>${x}</option>`).join('');
 $('#dept').innerHTML=dOpts(st.dept);$('#cd').innerHTML=dOpts(st.dept);$('#td').innerHTML=dOpts(st.dept);
-const card=t=>`<div class="card"><div class="tags"><span class="tag s-${t[3]}">${t[3]}</span>${t[8]?'<span class="tag t-field">현장 제작</span>':''}${teamTags(t)}</div><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p><div class="foot"><span>${esc(t[6])}${t[7]?` · 주간 ${t[7]}명`:''}${edOn()&&t[12]?`<small class="upd">수정 ${esc(fmtUpd(t[12]))}</small>`:''}</span>${edOn()&&t[10]?`<button class="btn sm" data-tedit="${esc(t[10])}">수정</button>`:`<button class="btn sm${t[3]==='정착'||t[3]==='시범'?' pri':''}" data-open="${esc(t[0])}">${t[3]==='정착'||t[3]==='시범'?'열기':'진행 보기'}</button>`}</div></div>`;
+const card=t=>`<div class="card"${edOn()&&t[10]?` data-tdrop="${esc(t[10])}"`:''}><div class="tags"><span class="tag s-${t[3]}">${t[3]}</span>${t[8]?'<span class="tag t-field">현장 제작</span>':''}${teamTags(t)}</div><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p><div class="foot"><span>${esc(t[6])}${t[7]?` · 주간 ${t[7]}명`:''}${edOn()&&t[12]?`<small class="upd">수정 ${esc(fmtUpd(t[12]))}</small>`:''}</span>${(t[13]||[]).length&&!edOn()?`<button class="btn sm ghost tfb" data-tfiles="${esc(t[10])}" aria-label="${esc(t[0])} 자료 ${t[13].length}개">자료 ${t[13].length}</button>`:''}${edOn()&&t[10]?`<button class="btn sm" data-tedit="${esc(t[10])}">수정</button>`:`<button class="btn sm${t[3]==='정착'||t[3]==='시범'?' pri':''}" data-open="${esc(t[0])}">${t[3]==='정착'||t[3]==='시범'?'열기':'진행 보기'}</button>`}</div></div>`;
 const edOn=()=>canEdit()&&st.hubEdit;
 const fmtUpd=u=>{const d=new Date(u.at);return `${d.getMonth()+1}/${d.getDate()} · ${(u.by||'').split('@')[0]}`};
 function todayV(){const u=st.auth&&st.auth.user;$('#hello').innerHTML=u?`안녕하세요, <span>${esc(u.name||u.email.split('@')[0])}</span>님`:'안녕하세요';const d=Math.floor((day0()-new Date(2026,0,1))/864e5),n=((d%30)+30)%30,vi=Math.floor(n/6),v=SPV[vi],q=v.p[Math.floor(n%6/2)],t=q[2][n%2],el=$('#todaySp');if(!el)return;
@@ -1559,7 +1577,7 @@ function orgV(){
 }
 function hubEditV(){
  const u=st.auth&&st.auth.user;
- $('#hubEdit').innerHTML=u?`<label class="chk hsw"><input type="checkbox" id="hubEd"${st.hubEdit?' checked':''}>편집 모드</label><button type="button" class="btn pri sm" data-tadd="1">새 툴 추가</button><span class="note">${AX.live()?'수정하면 전 직원 화면에 바로 반영되고, 누가 언제 고쳤는지 기록됩니다.':'회사 서버 연결 전 시연 모드입니다. 수정 내용은 이 브라우저에만 저장됩니다.'}</span>`
+ $('#hubEdit').innerHTML=u?`<label class="chk hsw"><input type="checkbox" id="hubEd"${st.hubEdit?' checked':''}>편집 모드</label><button type="button" class="btn pri sm" data-tadd="1">새 툴 추가</button><span class="note">${AX.live()?'수정하면 전 직원 화면에 바로 반영되고, 누가 언제 고쳤는지 기록됩니다. 카드에 파일을 끌어 놓으면 바로 업데이트됩니다.':'회사 서버 연결 전 시연 모드입니다. 카드에 파일을 끌어 놓으면 바로 업데이트되고, 수정 내용은 이 브라우저에만 저장됩니다.'}</span>`
   :`<span class="note">서부사료 임직원은 회사 이메일로 로그인하면 툴 허브를 직접 고치고 새 툴을 추가할 수 있습니다.</span><button type="button" class="btn sm" data-login="1">로그인</button>`;
  document.querySelector('#v-tools').classList.toggle('editing',edOn());
 }
@@ -2022,7 +2040,7 @@ document.addEventListener('click',e=>{
  if(d.iv){const id=+d.iv,x=st.ideas.find(i=>i.id===id),j=st.vliked.indexOf(id);if(j<0){st.vliked.push(id);x.v++}else{st.vliked.splice(j,1);x.v--}save();challengeV()}
  if(d.like){const id=+d.like,v=st.voices.find(x=>x.id===id),i=st.liked.indexOf(id);if(i<0){st.liked.push(id);v.l++}else{st.liked.splice(i,1);v.l--}save();voiceV()}
  if(d.copy){const txt=prompts[+d.copy][2];navigator.clipboard?navigator.clipboard.writeText(txt).then(()=>toast('복사했습니다'),()=>toast('복사가 막혀 있어요. 직접 선택해 복사해 주세요')):toast('복사가 막혀 있어요. 직접 선택해 복사해 주세요')}
- if(d.open){const L={'신입직원 온보딩':'onboard','시간 분석':'time'}[d.open],U=(toolsNow().find(o=>o.n===d.open)||{}).url;if(L)location.hash=L;else if(U&&/^https?:\/\//.test(U))window.open(U,'_blank','noopener');else toast(`${d.open}: 실제 배포 시 해당 툴 주소로 연결됩니다`)}
+ if(d.open){const L={'신입직원 온보딩':'onboard','시간 분석':'time'}[d.open],TO=toolsNow().find(o=>o.n===d.open)||{},U=TO.url,AP=(TO.files||[]).find(f=>f.kind==='app');if(L)location.hash=L;else if(AP)tfOpenApp(AP,TO);else if(U&&/^https?:\/\//.test(U))window.open(U,'_blank','noopener');else toast(`${d.open}: 실제 배포 시 해당 툴 주소로 연결됩니다`)}
  if(d.apply){b.textContent='신청됨';b.disabled=true;toast('교육 신청이 접수되었습니다')}
 });
 // 허브·대화·내 AX폴더·튜닝룸 클릭
@@ -2070,7 +2088,7 @@ document.addEventListener('click',e=>{
  if(d.attx){const [i,j]=d.attx.split(':');atts[i].splice(+j,1);attV(i)}
  if(d.kb){km.hidden=true;if(d.kb==='theme'){const o=['','light','dark'];st.theme=o[(o.indexOf(st.theme)+1)%3];save();themeV();toast('테마: '+thName())}if(d.kb==='tune')location.hash='tune';if(d.kb==='out'){AX.logout();st.in=false;st.auth=null;st.hubEdit=false;save();meV();showLanding()}}
 });
-$('#dlg').addEventListener('close',()=>{$('#dlg').classList.remove('wide');const v=$('#dlg').returnValue;
+$('#dlg').addEventListener('close',()=>{$('#dlg').classList.remove('wide','full');const v=$('#dlg').returnValue;
  if(v==='yt'){const u=$('#ytU').value.trim();if(/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(u))ask(`이 유튜브 영상을 한국어로 요약해 줘. 형식: ${$('#ytH').value}\n${u}`,{yt:u});else toast('유튜브 주소가 아닙니다')}
  if(v==='rem'){const t=$('#rmT').value.trim(),at=new Date($('#rmA').value).getTime();if(t&&at>Date.now()){st.rem.push({id:Date.now(),t,at});save();toast('예약했습니다');if(window.Notification&&Notification.permission==='default')try{Notification.requestPermission().catch(()=>{})}catch(e){}}else toast('지금보다 뒤 시간을 골라 주세요')}
  $('#dlg').returnValue='';
@@ -2170,6 +2188,7 @@ function toolDlg(o){const nw=!o;o=o||{n:'',x:'',g:[st.dept],s:'PoC',p:20,h:0,m:(
   <div class="two"><div class="fld"><label for="eM">만든 곳</label><input class="inp" id="eM" value="${esc(o.m||'')}" maxlength="40"></div>
   <div class="fld"><label for="eU">주간 사용자 (명)</label><input class="inp" id="eU" type="number" min="0" max="999" value="${+o.u||0}"></div></div>
   <div class="fld"><label for="eL">툴 주소 (열기 버튼이 이동할 곳)</label><input class="inp" id="eL" type="url" value="${esc(o.url||'')}" placeholder="https://"></div>
+  <div class="fld"><span class="flbl">툴 파일 · 자료</span><label class="tfdrop" id="tfDrop"><input type="file" id="tfIn" multiple accept="${TF_ACCEPT}" class="sr"><b>파일을 여기로 끌어 놓거나 눌러서 고르세요</b><span>HTML은 툴 화면으로 열리고, 엑셀·PPT·워드·한글·PDF는 자료로 올라갑니다. 파일당 20MB, 같은 이름이면 새 버전으로 바뀝니다.</span></label><div class="tflist" id="tfList"></div></div>
   <fieldset class="tdg"><legend>쓰는 부서</legend>${depts.map(d=>`<label class="chk"><input type="checkbox" name="eG" value="${esc(d)}"${(o.g||[]).includes(d)?' checked':''}>${esc(d)}</label>`).join('')}</fieldset>
   <fieldset class="tdg"><legend>툴 허브에 보일 팀</legend>${allTeams().map(t=>`<label class="chk"><input type="checkbox" name="eT" value="${esc(t)}"${tm.includes(t)?' checked':''}>${t===ALL?'전사 공통':esc(t)}</label>`).join('')}</fieldset>
   <label class="chk"><input type="checkbox" id="eF"${o.f?' checked':''}>현장 직원이 만든 툴</label>
@@ -2178,6 +2197,7 @@ function toolDlg(o){const nw=!o;o=o||{n:'',x:'',g:[st.dept],s:'PoC',p:20,h:0,m:(
   <p class="lmsg err" id="eMsg" role="alert"></p>
  </div>
  <div class="acts2">${!nw&&canDel(o)?'<button type="button" class="btn dng" data-tdel="1">삭제</button><span style="flex:1"></span>':''}<button class="btn" value="x" formnovalidate>취소</button><button type="button" class="btn pri" data-tsv="1">${nw?'추가':'저장'}</button></div>`);
+ tfQueue=[];tfListV(o);
  if(!nw)AX.history(o.id).then(L=>{const b=$('#eHist');if(!b)return;b.innerHTML=L&&L.length?'<b>최근 수정 이력</b>'+L.map(x=>`<div><span>${esc(new Date(x.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}))}</span><span>${esc((x.by||'').split('@')[0])}</span><span>${esc(x.act)}${x.chg&&x.chg.length?' · '+esc(x.chg.join(', ')):''}${x.note?' · '+esc(x.note):''}</span></div>`).join(''):'<span class="note">아직 수정 이력이 없습니다.</span>'}).catch(()=>{const b=$('#eHist');if(b)b.innerHTML='<span class="note">이력을 불러오지 못했습니다.</span>'})}
 const FL={n:'이름',x:'설명',s:'단계',p:'진척률',h:'절감 시간',m:'만든 곳',u:'사용자',url:'주소',g:'부서',teams:'보일 팀',f:'현장 제작'};
 async function toolSave(){const w=$('.tdf'),id=w.dataset.tid,old=id?toolById(id):null,msg=$('#eMsg'),v=x=>$(x).value.trim(),cks=n=>[...document.querySelectorAll(`input[name="${n}"]:checked`)].map(x=>x.value);
@@ -2190,10 +2210,63 @@ async function toolSave(){const w=$('.tdf'),id=w.dataset.tid,old=id?toolById(id)
  if(!o.teams.length){msg.textContent='툴 허브에 보일 팀을 하나 이상 골라 주세요.';return}
  if(toolsNow().some(t=>t.n===o.n&&t.id!==id)){msg.textContent='같은 이름의 툴이 이미 있습니다.';$('#eN').focus();return}
  o._chg=old?Object.keys(FL).filter(k=>k==='teams'?!same(oT,o.teams):k==='g'?!same(old.g,o.g):String(old[k]??'')!==String(o[k]??'')).map(k=>FL[k]):['신규'];o._new=!old?1:0;
- if(old&&!o._chg.length){$('#dlg').close();return}
+ if(old&&!o._chg.length&&!tfQueue.length){$('#dlg').close();return}
  const b=document.querySelector('[data-tsv]');b.disabled=true;
- try{const sv=await AX.saveTool(o,v('#eNote'));delete sv._new;delete sv._chg;if(toolsDB){const i=toolsDB.findIndex(t=>t.id===sv.id);if(i>-1)toolsDB[i]=sv;else toolsDB.unshift(sv)}$('#dlg').close();toolsV();toast(old?'저장했습니다':'새 툴을 추가했습니다')}
+ try{let sv=old;if(!old||o._chg.length){sv=await AX.saveTool(o,v('#eNote'));delete sv._new;delete sv._chg;tfSync(sv)}
+  const q=tfQueue.slice();for(let i=0;i<q.length;i++){b.textContent=`파일 올리는 중 ${i+1}/${q.length}`;sv=await AX.uploadFile(sv,q[i]);tfSync(sv)}tfQueue=[];
+  $('#dlg').close();toolsV();toast(old?(q.length?`저장했습니다 · 파일 ${q.length}개 업데이트`:'저장했습니다'):'새 툴을 추가했습니다')}
  catch(err){msg.textContent=err.message;b.disabled=false}}
+// ---- 툴 파일 (HTML · 엑셀 · PPT · 워드 · 한글 · PDF) ----
+const TF_EXT={html:'HTML',htm:'HTML',xlsx:'엑셀',xls:'엑셀',xlsm:'엑셀',csv:'엑셀',pptx:'PPT',ppt:'PPT',docx:'워드',doc:'워드',hwp:'한글',hwpx:'한글',pdf:'PDF'};
+const TF_ACCEPT=Object.keys(TF_EXT).map(x=>'.'+x).join(','),TF_MAX=20*1024*1024;
+const tfExt=n=>(String(n).split('.').pop()||'').toLowerCase(),tfKind=n=>['html','htm'].includes(tfExt(n))?'app':'doc';
+const tfSize=b=>b>=1048576?(b/1048576).toFixed(1)+'MB':Math.max(1,Math.round(b/1024))+'KB';
+const tfWhen=f=>{const d=new Date(f.at);return `${d.getMonth()+1}/${d.getDate()} · ${(f.by||'').split('@')[0]}`};
+let tfQueue=[];
+const tfDB=()=>new Promise((res,rej)=>{const q=indexedDB.open('seobuAXfiles',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+const tfIDB=async(mode,fn)=>{const db=await tfDB();return new Promise((res,rej)=>{const tx=db.transaction('f',mode),q=fn(tx.objectStore('f'));tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>rej(tx.error)})};
+const tfSync=sv=>{if(toolsDB){const i=toolsDB.findIndex(t=>t.id===sv.id);if(i>-1)toolsDB[i]=sv;else toolsDB.unshift(sv)}};
+const tfCheck=f=>!TF_EXT[tfExt(f.name)]?`${f.name}: 올릴 수 없는 형식입니다 (HTML·엑셀·PPT·워드·한글·PDF만)`:f.size>TF_MAX?`${f.name}: 20MB를 넘습니다`:f.size===0?`${f.name}: 빈 파일입니다`:'';
+Object.assign(AX,{
+ async raw(path,o={}){const a=st.auth&&st.auth.token,r=await fetch(CFG.apiBase.replace(/\/$/,'')+path,{method:o.method||'GET',credentials:'include',headers:a?{Authorization:'Bearer '+a}:{},body:o.body});
+  if(r.status===401){st.auth=null;save();meV();throw new Error('로그인이 만료되었습니다. 다시 로그인해 주세요')}
+  if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error(m||'서버 오류 ('+r.status+')')}return r},
+ async uploadFile(o,file){
+  if(AX.live()){const fd=new FormData();fd.append('file',file,file.name);return (await AX.raw('/tools/'+encodeURIComponent(o.id)+'/files',{method:'POST',body:fd})).json()}
+  const L=st.toolsLocal||(st.toolsLocal=toolSeed()),t=L.find(x=>x.id===o.id);if(!t)throw new Error('툴을 찾지 못했습니다');
+  const kind=tfKind(file.name),fs=t.files||[],prev=fs.find(f=>kind==='app'?f.kind==='app':f.name===file.name);
+  const meta={id:'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:file.name,size:file.size,ext:tfExt(file.name),kind,ver:prev?prev.ver+1:1,at:new Date().toISOString(),by:st.auth.user.email};
+  try{await tfIDB('readwrite',s=>s.put(file,meta.id));if(prev)await tfIDB('readwrite',s=>s.delete(prev.id))}catch(e){throw new Error('이 브라우저에 파일을 저장하지 못했습니다')}
+  t.files=[meta,...fs.filter(f=>f!==prev)];t.upd={by:meta.by,at:meta.at};tmLog(t.id,t.n,'파일',(prev?'새 버전 ':'추가 ')+file.name,[`파일: ${file.name}`]);save();return t},
+ async deleteFile(o,fid){
+  if(AX.live())return (await AX.raw('/tools/'+encodeURIComponent(o.id)+'/files/'+encodeURIComponent(fid),{method:'DELETE'})).json();
+  const L=st.toolsLocal||(st.toolsLocal=toolSeed()),t=L.find(x=>x.id===o.id),f=(t.files||[]).find(x=>x.id===fid);t.files=(t.files||[]).filter(x=>x.id!==fid);
+  try{await tfIDB('readwrite',s=>s.delete(fid))}catch(e){}if(f)tmLog(t.id,t.n,'파일','삭제 '+f.name,[`파일 삭제: ${f.name}`]);save();return t},
+ async fileBlob(f){if(AX.live()){if(!canEdit()&&!st.auth)throw new Error('파일을 보려면 회사 이메일로 로그인해 주세요');return (await AX.raw('/files/'+encodeURIComponent(f.id))).blob()}
+  const b=await tfIDB('readonly',s=>s.get(f.id));if(!b)throw new Error('이 브라우저에 파일이 없습니다 (시연 모드는 올린 브라우저에서만 보입니다)');return b}
+});
+function tfListV(o){const el=$('#tfList');if(!el)return;const fs=(o&&o.files)||[];
+ el.innerHTML=fs.map(f=>`<div class="tfr"><span class="tft t-${f.ext}">${TF_EXT[f.ext]||f.ext}</span><span class="tfn"><b>${esc(f.name)}</b><small>${f.kind==='app'?'툴 화면 · ':''}v${f.ver} · ${tfSize(f.size)} · ${esc(tfWhen(f))}</small></span><button type="button" class="btn sm ghost" data-tfdel="${esc(f.id)}" aria-label="${esc(f.name)} 삭제">삭제</button></div>`).join('')
+  +tfQueue.map((f,i)=>`<div class="tfr q"><span class="tft t-${tfExt(f.name)}">${TF_EXT[tfExt(f.name)]}</span><span class="tfn"><b>${esc(f.name)}</b><small>${tfKind(f.name)==='app'?'툴 화면 · ':''}${tfSize(f.size)} · 저장하면 올라갑니다${fs.some(x=>tfKind(f.name)==='app'?x.kind==='app':x.name===f.name)?' (새 버전)':''}</small></span><button type="button" class="btn sm ghost" data-tfq="${i}" aria-label="${esc(f.name)} 빼기">빼기</button></div>`).join('')}
+function tfAdd(list){const errs=[];for(const f of list){const e=tfCheck(f);if(e)errs.push(e);else{tfQueue=tfQueue.filter(x=>x.name!==f.name&&!(tfKind(f.name)==='app'&&tfKind(x.name)==='app'));tfQueue.push(f)}}
+ const w=$('.tdf');tfListV(w&&w.dataset.tid?toolById(w.dataset.tid):null);$('#eMsg').textContent=errs.join(' / ')}
+async function tfDropCard(id,list){const o=toolById(id);if(!o||!canEdit())return;const ok=[],errs=[];for(const f of list){const e=tfCheck(f);e?errs.push(e):ok.push(f)}
+ if(errs.length)toast(errs[0]);if(!ok.length)return;let sv=o;try{for(const f of ok){sv=await AX.uploadFile(sv,f);tfSync(sv)}toolsV();toast(`"${o.n}" 파일 ${ok.length}개를 업데이트했습니다`)}catch(e){toast(e.message)}}
+const tfDownload=async f=>{try{const b=await AX.fileBlob(f),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}catch(e){toast(e.message)}};
+async function tfOpenApp(f,o){try{const html=await (await AX.fileBlob(f)).text();
+ dlg(`<div class="tfapp"><div class="spdlgh"><h2>${esc(o.n)} <small>v${f.ver} · ${esc(tfWhen(f))}</small></h2><div><button type="button" class="btn sm" data-tfget="${esc(f.id)}" data-tfo="${esc(o.id)}">파일 받기</button><button class="btn sm" value="x">닫기</button></div></div><iframe id="tfFrame" title="${esc(o.n)}" sandbox="allow-scripts allow-forms allow-popups allow-modals allow-downloads"></iframe><p class="note">직원이 올린 HTML은 서부AX와 분리된 안전한 창에서 실행됩니다.</p></div>`);
+ $('#dlg').classList.add('wide','full');$('#tfFrame').srcdoc=html}catch(e){toast(e.message)}}
+function tfFilesDlg(o){const fs=o.files||[];dlg(`<h2>${esc(o.n)} · 자료</h2><p class="note">${AX.live()?'로그인한 임직원만 받을 수 있습니다.':'시연 모드: 올린 브라우저에서만 받을 수 있습니다.'}</p><div class="tflist">${fs.map(f=>`<div class="tfr"><span class="tft t-${f.ext}">${TF_EXT[f.ext]||f.ext}</span><span class="tfn"><b>${esc(f.name)}</b><small>v${f.ver} · ${tfSize(f.size)} · ${esc(tfWhen(f))}</small></span>${f.kind==='app'?`<button type="button" class="btn sm pri" data-tfapp="${esc(f.id)}" data-tfo="${esc(o.id)}">열기</button>`:''}<button type="button" class="btn sm" data-tfget="${esc(f.id)}" data-tfo="${esc(o.id)}">받기</button></div>`).join('')}</div><div class="acts2"><button class="btn" value="x">닫기</button></div>`)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tfdel],[data-tfq],[data-tfiles],[data-tfget],[data-tfapp]');if(!b)return;const d=b.dataset;
+ if(d.tfq!=null){tfQueue.splice(+d.tfq,1);const w=$('.tdf');tfListV(w&&w.dataset.tid?toolById(w.dataset.tid):null)}
+ if(d.tfdel){const w=$('.tdf'),o=toolById(w.dataset.tid),f=(o.files||[]).find(x=>x.id===d.tfdel);if(!f||!confirm(`"${f.name}" 파일을 삭제할까요?`))return;AX.deleteFile(o,f.id).then(sv=>{tfSync(sv);tfListV(sv);toolsV();toast('파일을 삭제했습니다')}).catch(err=>{$('#eMsg').textContent=err.message})}
+ if(d.tfiles){const o=toolById(d.tfiles);if(o)tfFilesDlg(o)}
+ if(d.tfget||d.tfapp){const o=toolById(d.tfo),f=o&&(o.files||[]).find(x=>x.id===(d.tfget||d.tfapp));if(!f)return;d.tfapp?tfOpenApp(f,o):tfDownload(f)}});
+document.addEventListener('change',e=>{if(e.target.id==='tfIn'){tfAdd([...e.target.files]);e.target.value=''}});
+const hasFiles=e=>e.dataTransfer&&[...(e.dataTransfer.types||[])].includes('Files');
+document.addEventListener('dragover',e=>{if(!hasFiles(e))return;const z=e.target.closest('#tfDrop,[data-tdrop]');if(z){e.preventDefault();e.dataTransfer.dropEffect='copy';z.classList.add('drop')}else if(e.target.closest('#v-tools,#dlg'))e.preventDefault()});
+document.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.closest('#tfDrop,[data-tdrop]');if(z&&!z.contains(e.relatedTarget))z.classList.remove('drop')});
+document.addEventListener('drop',e=>{if(!hasFiles(e))return;const z=e.target.closest('#tfDrop,[data-tdrop]');if(!z){if(e.target.closest('#v-tools,#dlg'))e.preventDefault();return}e.preventDefault();z.classList.remove('drop');const fl=[...e.dataTransfer.files];if(z.id==='tfDrop')tfAdd(fl);else tfDropCard(z.dataset.tdrop,fl)});
 async function toolDel(){const id=$('.tdf').dataset.tid,o=toolById(id);if(!o)return;
  if(!confirm(`"${o.n}" 툴을 툴 허브에서 삭제할까요? 삭제 기록은 남습니다.`))return;
  try{await AX.deleteTool(o,$('#eNote').value.trim());if(toolsDB)toolsDB=toolsDB.filter(t=>t.id!==id);$('#dlg').close();toolsV();toast('삭제했습니다')}catch(err){$('#eMsg').textContent=err.message}}

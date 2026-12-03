@@ -26,6 +26,9 @@ window.SEOBU_AX = { apiBase: 'https://ax-api.sbfeed.co.kr/v1', emailDomain: 'sbf
 | `PUT /tools/:id` | editor 이상 | `{ tool, note }` | 바뀐 `Tool` |
 | `DELETE /tools/:id` | admin 또는 만든 사람 | `{ note }` | 204 |
 | `GET /tools/:id/history` | 필요 | – | 최근 10건 `[{ at, by, act, chg[], note }]` |
+| `POST /tools/:id/files` | editor 이상 | `multipart/form-data` (`file`) | 바뀐 `Tool` (같은 이름·HTML은 새 버전으로 교체) |
+| `DELETE /tools/:id/files/:fileId` | editor 이상 | – | 바뀐 `Tool` |
+| `GET /files/:fileId` | 필요 | – | 파일 내용 (첨부 다운로드) |
 
 에러는 `{ message: "화면에 보여 줄 한국어 문장" }`으로 주세요. 401을 받으면 화면이 로그아웃 처리합니다.
 
@@ -37,6 +40,15 @@ window.SEOBU_AX = { apiBase: 'https://ax-api.sbfeed.co.kr/v1', emailDomain: 'sbf
   "createdBy": "hong@sbfeed.co.kr", "upd": { "by": "hong@sbfeed.co.kr", "at": "2026-12-03T02:00:00Z" } }
 ```
 `teams`에 `"전사"`를 넣으면 전사 공통 툴로 보입니다.
+
+`files`는 툴에 붙은 파일 목록입니다: `[{ "id", "name", "size", "ext", "kind": "app|doc", "ver", "at", "by" }]`.
+- `kind: "app"` — HTML 파일. 툴 허브의 '열기'가 이 화면을 엽니다. 툴마다 하나이고, 새로 올리면 버전이 올라갑니다.
+- `kind: "doc"` — 엑셀(xlsx·xls·xlsm·csv), PPT(pptx·ppt), 워드(docx·doc), 한글(hwp·hwpx), PDF. 같은 이름이면 새 버전으로 교체됩니다.
+
+## 파일 업로드 보안
+- 확장자 화이트리스트와 파일당 20MB 제한을 서버에서 다시 확인합니다.
+- 직원이 올린 HTML은 서부AX와 같은 주소에서 직접 열리면 안 됩니다. 화면은 `sandbox` iframe(같은 출처 권한 없음)으로 열고, 서버는 `Content-Security-Policy: sandbox`, `Content-Disposition: attachment`로 내려보냅니다.
+- 가능하면 업로드 파일은 백신 검사 후 저장하고, 이전 버전은 보관해 되돌릴 수 있게 합니다.
 
 ## 서버가 꼭 지켜야 할 것
 - `@sbfeed.co.kr` 메일만 받고, 퇴사자는 `ax_user.active = false`로 막습니다.
