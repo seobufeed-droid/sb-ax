@@ -29,6 +29,8 @@ window.SEOBU_AX = { apiBase: 'https://ax-api.sbfeed.co.kr/v1', emailDomain: 'sbf
 | `POST /tools/:id/files` | editor 이상 | `multipart/form-data` (`file`) | 바뀐 `Tool` (같은 이름·HTML은 새 버전으로 교체) |
 | `DELETE /tools/:id/files/:fileId` | editor 이상 | – | 바뀐 `Tool` |
 | `GET /files/:fileId` | 필요 | – | 파일 내용 (첨부 다운로드) |
+| `GET /ops` | 불필요 | – | `{ "2026-12-03": { status: ok·warn·stop, rate, prod, memo, ship, shipL, shipP, trucks, by } }` |
+| `POST /ops` | editor 이상 | `{ d, status, rate, prod, memo, ship, shipL, shipP, trucks }` | 갱신된 전체 |
 | `GET /indicators/manual` | 불필요 | – | `{ pig: [{d, v, src, by}], egg_l: [...], broiler: [...], spent: [...] }` |
 | `POST /indicators/manual` | editor 이상 | `{ d: "2026-12-03", src, values: { pig: 5210, egg_l: 182 } }` | 갱신된 전체 목록 |
 
@@ -73,3 +75,7 @@ AX_ORIGIN=http://localhost:5173 AX_SECRET=긴임의문자열 node server/referen
 - 환율(원/달러·유로·100엔·위안), 국제 곡물(옥수수·대두박·대두·소맥, CBOT 선물), WTI 원유는 `api/indicators.js`(Vercel)가 공개 시세를 받아 자동으로 보여 줍니다. API 키가 필요 없고 30분 캐시됩니다.
 - 양돈·양계 산지 시세(돼지 지육 경락가, 계란 산지 특란, 육계 생계, 산란 노계)는 공개 자동 연동이 없어 로그인한 담당자가 홈의 '시세 입력'으로 매일 입력합니다.
 - 나중에 자동화하려면: 공공데이터포털에서 '축산물품질평가원_축산물경락가격정보'(돼지 경락가) 인증키를 받아 서버에서 매일 받아 `POST /indicators/manual`로 넣으면 됩니다. 계란·육계 산지가는 대한양계협회 고시를 기준으로 합니다.
+
+## 오늘의 공장 · 출고 (홈)
+- 공장 가동 상태(정상·주의·정지 → 신호등 초록·노랑·빨강), 가동률, 생산량, 메모와 사료 출고량(양계·양돈·벌크차 대수)을 생산·출고 담당자가 매일 입력합니다.
+- ERP나 생산 시스템에서 바로 가져오려면, 매일 마감 후 `POST /ops`로 같은 값을 넣는 배치를 만들면 됩니다.

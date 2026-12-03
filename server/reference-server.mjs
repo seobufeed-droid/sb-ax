@@ -111,6 +111,20 @@ http.createServer(async (req, res) => {
         return send(res, 200, t);
       }
     }
+    // 공장 가동 · 사료 출고 (생산·출고 담당자 매일 입력). 읽기는 누구나, 쓰기는 editor 이상
+    if (p === '/ops') {
+      db.ops = db.ops || {};
+      if (req.method === 'GET') return send(res, 200, db.ops);
+      if (req.method === 'POST') {
+        const u = who(req); if (!u) return err(res, 401, '로그인이 필요합니다'); if (u.role === 'viewer') return err(res, 403, '입력 권한이 없습니다');
+        const b = await body(req), d = String(b.d || ''); if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return err(res, 400, '기준일을 확인해 주세요');
+        const n = v => v == null || v === '' ? null : (isFinite(+v) && +v >= 0 ? +v : null);
+        db.ops[d] = { status: ['ok', 'warn', 'stop'].includes(b.status) ? b.status : 'ok', rate: n(b.rate), prod: n(b.prod), memo: String(b.memo || '').slice(0, 60),
+          ship: n(b.ship), trucks: n(b.trucks), shipL: n(b.shipL), shipP: n(b.shipP), by: u.email };
+        const ks = Object.keys(db.ops).sort(); ks.slice(0, -400).forEach(k => delete db.ops[k]);
+        persist(); return send(res, 200, db.ops);
+      }
+    }
     // 양돈·양계 산지 시세 (담당자 매일 입력). 읽기는 누구나, 쓰기는 editor 이상
     if (p === '/indicators/manual') {
       db.ind = db.ind || {};

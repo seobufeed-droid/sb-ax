@@ -445,6 +445,50 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
 .ppre mark,.sub mark{background:#ffe7a3;color:#5a3d00;border-radius:3px;padding:0 2px}
 .pact{display:flex;gap:6px;justify-content:flex-end}
 @media(max-width:900px){.aiw{grid-template-columns:minmax(0,1fr)}.ain{display:none}#pfSel{display:block;flex:1;min-width:0}.aibar{flex-wrap:wrap}.aibar .search{flex-basis:100%}}
+/* 시장 날씨 · 공장 신호등 */
+.mkws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.mkw{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(135deg,var(--pan),var(--bg))}
+.mkw.k-sun,.mkw.k-psun{background:linear-gradient(135deg,#fff7e0,var(--bg))}.mkw.k-shower,.mkw.k-rain{background:linear-gradient(135deg,#e6eefc,var(--bg))}
+:root[data-theme=dark] .mkw{background:var(--pan)}
+.wxb{width:42px;height:42px;flex:none}.wxb.nil{display:grid;place-items:center;color:var(--mut);font-weight:800}
+.mkw small{display:block;font-size:12px;color:var(--mut)}.mkw b{display:block;font-size:18px;font-weight:900}.mkw span{font-size:12px;color:var(--mut)}
+.mkwx{position:absolute;right:10px;top:8px;display:flex;flex-direction:column;align-items:center;gap:0}.mkwx small{font-size:10.5px;color:var(--mut);font-weight:700;line-height:1}
+.wx{width:30px;height:30px}
+.mkcard .mks{top:auto;bottom:22px;right:10px;opacity:.85}
+.ops{margin-top:18px}
+.opsg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opc{position:relative;display:flex;gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-left:5px solid var(--oc,#12358f);border-radius:14px;background:var(--bg);min-height:96px}
+.opc.ship{--oc:#12358f}
+.tlight{width:20px;height:48px;flex:none}.tlight.big{width:26px;height:62px}
+.optr{width:40px;height:30px;flex:none}
+.opb{display:flex;flex-direction:column;gap:2px;min-width:0}
+.opst{font-size:20px;font-weight:900;color:var(--oc)}
+.opm{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mut)}.opm b{color:var(--ink)}
+.opmemo{font-size:12px;color:var(--mut)}
+.opc .mks{position:absolute;right:12px;bottom:12px;top:auto}
+.mkv small{font-size:13px;color:var(--mut);font-weight:600}
+.opsel{display:flex;gap:8px;flex-wrap:wrap}
+.opr{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-weight:700}
+.opr input{position:absolute;opacity:0;pointer-events:none}
+.opr i{width:14px;height:14px;border-radius:50%;background:var(--oc);opacity:.35}
+.opr:has(input:checked){border-color:var(--oc);background:color-mix(in srgb,var(--oc) 10%,var(--bg))}.opr:has(input:checked) i{opacity:1;box-shadow:0 0 6px var(--oc)}
+.opr:has(input:focus-visible){outline:3px solid #2563eb;outline-offset:2px}
+@media(max-width:760px){.opsg{grid-template-columns:minmax(0,1fr)}.mkws{gap:6px}.mkw{flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px}.wxb{width:34px;height:34px}.mkw b{font-size:16px}.wx{width:24px;height:24px}.mkcard .mks{display:none}}
+/* 회사 일정 2주 */
+.cal2w{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.c2{border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
+.c2h{display:flex;justify-content:space-between;align-items:baseline;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--pan)}.c2h b{font-size:15px}.c2h span{font-size:13px;color:var(--mut)}
+.c2nil{margin:0;padding:16px 12px;color:var(--mut);font-size:14px}
+.calmore{border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.calmore>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;font-weight:700;border-radius:14px}
+.calmore>summary::-webkit-details-marker{display:none}
+.calmore>summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg) translateY(-3px);transition:transform .15s}
+.calmore[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+.calmore>summary small{font-weight:500;color:var(--mut);font-size:13px}
+@media(hover:hover){.calmore>summary:hover{background:var(--pan)}}
+.calmore>summary:active{background:var(--pan)}
+.calfull{padding:0 10px 10px}
+@media(max-width:760px){.cal2w{grid-template-columns:minmax(0,1fr)}}
 /* 오늘의 시장 지표 */
 .mkt{max-width:900px;margin:22px auto 0;text-align:left}
 .mkh{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:10px}.mkh .note{font-size:13px}
@@ -953,6 +997,7 @@ body.kb .tabbar{display:none}
    <form class="askbox" id="askF" data-i="askI" data-ph="무엇이든 물어보세요..."></form>
    <div class="models" id="models"></div>
    <div class="hint" id="askHint"></div>
+   <section class="mkt ops" id="ops" aria-label="오늘의 공장 · 출고"></section>
    <section class="mkt" id="mkt" aria-labelledby="mktH"></section>
    <h4 class="hh">회사 일정</h4>
    <div class="cal" id="cal"></div>
@@ -1626,19 +1671,63 @@ const mkChg=(it)=>it.chg==null?'<span class="mkc">전일 대비 —</span>':`<sp
 function mkManual(){const M=(st.mkMan||{});return MKM.map(([id,g,label,unit,note,col])=>{const L=(M[id]||[]).slice().sort((a,b)=>a.d.localeCompare(b.d)),last=L[L.length-1],prev=L[L.length-2];if(!last)return {id,group:g,label,unit,note,col,manual:1,empty:1};
  const chg=prev?+(last.v-prev.v).toFixed(1):null;return {id,group:g,label,unit,note,col,manual:1,value:last.v,prev:prev?prev.v:null,chg,pct:prev&&prev.v?+((last.v-prev.v)/prev.v*100).toFixed(2):null,date:last.d,hist:L.slice(-10).map(x=>x.v),src:last.src||'담당자 입력',by:last.by}})}
 async function mktLoad(force){if(mktBusy)return;mktBusy=true;const btn=$('#mktR');btn&&btn.classList.add('spin');
- try{if(AX.live()){try{st.mkMan=await AX.req('/indicators/manual')}catch(e){}}
+ try{if(AX.live()){try{st.mkMan=await AX.req('/indicators/manual')}catch(e){}try{st.ops=await AX.req('/ops');opsV()}catch(e){}}
   const fresh=st.mkt&&st.mkt.at&&(Date.now()-st.mkt.at<30*60e3)&&new Date(st.mkt.at).toDateString()===new Date().toDateString();
   if(force||!fresh){const r=await fetch('/api/indicators',{cache:force?'no-store':'default'});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j||!Array.isArray(j.items))throw new Error('형식 오류');st.mkt={at:Date.now(),asOf:j.asOf,items:j.items,errors:j.errors||[]};st.mktErr=''}
  }catch(e){st.mktErr=location.protocol==='file:'||/claude\.ai|claudeusercontent/.test(location.host)?'미리보기에서는 자동 지표를 불러오지 않습니다. 배포된 서부AX에서 매일 자동으로 갱신됩니다.':'자동 지표를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.'}
  finally{mktBusy=false;save();mktV()}}
+// 시세 → 날씨: 서부사료 입장에서 유리하면 맑음, 불리하면 비 (원료·환율·유가 상승 = 원가 부담, 산지 시세 상승 = 고객 농가 수익 개선)
+const WX={sun:['맑음','<circle cx="12" cy="12" r="4.5" fill="#f59e0b"/><g stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g>'],
+ psun:['구름 조금','<circle cx="9" cy="9" r="3.6" fill="#f59e0b"/><g stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round"><path d="M9 2.4v1.6M2.4 9h1.6M4.3 4.3l1.1 1.1M13.7 4.3l-1.1 1.1"/></g><path d="M8 19h9.5a3.5 3.5 0 0 0 .3-7 4.8 4.8 0 0 0-9.2 1.3A2.9 2.9 0 0 0 8 19z" fill="#cbd5e1"/>'],
+ cloud:['흐림','<path d="M6.5 18.5h11a4 4 0 0 0 .4-8 5.6 5.6 0 0 0-10.7 1.5 3.3 3.3 0 0 0-.7 6.5z" fill="#94a3b8"/>'],
+ shower:['소나기','<path d="M6.5 14.5h11a3.7 3.7 0 0 0 .4-7.4 5.2 5.2 0 0 0-10 1.4 3 3 0 0 0-1.4 6z" fill="#94a3b8"/><g stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round"><path d="M9 17.5l-.8 2M14 17.5l-.8 2"/></g>'],
+ rain:['비','<path d="M6.5 13.5h11a3.7 3.7 0 0 0 .4-7.4 5.2 5.2 0 0 0-10 1.4 3 3 0 0 0-1.4 6z" fill="#64748b"/><g stroke="#2563eb" stroke-width="1.8" stroke-linecap="round"><path d="M8 16.5l-1 2.6M12 16.5l-1 2.6M16 16.5l-1 2.6"/></g>']};
+const wxIcon=(k,cls='wx')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${WX[k][1]}</svg>`;
+const wxScore=it=>it.pct==null?null:(it.group==='live'?it.pct:-it.pct);
+const wxKind=s=>s==null?null:s>=1?'sun':s>=0.3?'psun':s>-0.3?'cloud':s>-1?'shower':'rain';
+const wxWhy=it=>it.group==='live'?'오르면 고객 농가 수익 개선':'오르면 사료 원가 부담';
+// ---- 공장 가동 · 사료 출고 (생산·출고 담당자가 매일 입력) ----
+const OPS_ST={ok:['정상 가동','#16a34a'],warn:['주의','#f59e0b'],stop:['정지','#dc2626']};
+const tlight=(s,big)=>`<svg class="tlight${big?' big':''}" viewBox="0 0 20 48" role="img" aria-label="신호등: ${OPS_ST[s]?OPS_ST[s][0]:'입력 전'}"><rect x="1" y="1" width="18" height="46" rx="6" fill="#1f2937"/>${[['stop','#dc2626',10],['warn','#f59e0b',24],['ok','#16a34a',38]].map(([k,c,y])=>`<circle cx="10" cy="${y}" r="5.5" fill="${s===k?c:'#374151'}"${s===k?` style="filter:drop-shadow(0 0 4px ${c})"`:''}/>`).join('')}</svg>`;
+function opsList(){const O=st.ops||{};return Object.keys(O).sort().map(d=>({d,...O[d]}))}
+function opsV(){const el=$('#ops');if(!el)return;const L=opsList(),last=L[L.length-1],prev=L[L.length-2],today=ymd(day0()),ed=canEdit(),fd=d=>d?`${+d.slice(5,7)}/${+d.slice(8)}`:'';
+ const stale=last&&last.d!==today;const s=last&&last.status;
+ const shipChg=last&&prev&&last.ship!=null&&prev.ship!=null?last.ship-prev.ship:null;
+ const hist=L.slice(-10).map(x=>x.ship).filter(v=>v!=null);
+ el.innerHTML=`<div class="mkh"><div><h4 class="hh" style="margin:0">오늘의 공장 · 출고</h4><span class="note">${last?`${fd(last.d)} 기준${stale?' · 오늘 입력 전':''}${last.by?' · '+esc(last.by.split('@')[0]):''}`:'생산·출고 담당자가 매일 입력합니다'}</span></div><div class="mkha">${ed?'<button type="button" class="btn sm" data-opsin="1">오늘 현황 입력</button>':''}</div></div>
+ <div class="opsg">
+  <div class="opc" style="--oc:${s?OPS_ST[s][1]:'#94a3b8'}">${tlight(s,1)}<div class="opb"><span class="mkl">공장 가동</span><b class="opst">${s?OPS_ST[s][0]:'입력 전'}</b><div class="opm">${last&&last.rate!=null?`<span>가동률 <b>${last.rate}%</b></span>`:''}${last&&last.prod!=null?`<span>생산 <b>${Number(last.prod).toLocaleString('ko-KR')}톤</b></span>`:''}</div>${last&&last.memo?`<small class="opmemo">${esc(last.memo)}</small>`:''}</div></div>
+  <div class="opc ship"><svg class="optr" viewBox="0 0 32 24" aria-hidden="true"><path d="M2 5h17v12H2zM19 9h6l4 4v4h-10z" fill="#12358f"/><circle cx="8" cy="19" r="2.6" fill="#fff" stroke="#12358f" stroke-width="2"/><circle cx="24" cy="19" r="2.6" fill="#fff" stroke="#12358f" stroke-width="2"/></svg><div class="opb"><span class="mkl">사료 출고</span><b class="mkv">${last&&last.ship!=null?Number(last.ship).toLocaleString('ko-KR')+'<small> 톤</small>':'—'}</b>${shipChg==null?'<span class="mkc">전일 대비 —</span>':`<span class="mkc ${shipChg>0?'up':shipChg<0?'dn':''}">${shipChg>0?'▲':shipChg<0?'▼':'–'} ${Math.abs(shipChg).toLocaleString('ko-KR')}톤</span>`}<div class="opm">${last&&last.shipL!=null?`<span>양계 <b>${Number(last.shipL).toLocaleString('ko-KR')}</b></span>`:''}${last&&last.shipP!=null?`<span>양돈 <b>${Number(last.shipP).toLocaleString('ko-KR')}</b></span>`:''}${last&&last.trucks!=null?`<span>벌크차 <b>${last.trucks}대</b></span>`:''}</div></div>${mkSpark(hist,'#12358f')}</div>
+ </div>`}
+function opsDlg(){const today=ymd(day0()),O=st.ops||{},c=O[today]||{};
+ dlg(`<h2>오늘 공장 · 출고 입력</h2><p class="note">${AX.live()?'저장하면 전 직원 홈에 바로 보입니다.':'시연 모드: 이 브라우저에만 저장됩니다.'}</p>
+ <div class="tdf"><div class="fld"><label for="opD">기준일</label><input class="inp" id="opD" type="date" value="${today}" max="${today}"></div>
+ <fieldset class="tdg opsel"><legend>공장 가동 상태</legend>${Object.entries(OPS_ST).map(([k,[n,col]])=>`<label class="opr" style="--oc:${col}"><input type="radio" name="opS" value="${k}"${(c.status||'ok')===k?' checked':''}><i></i>${n}</label>`).join('')}</fieldset>
+ <div class="two"><div class="fld"><label for="opR">가동률 (%)</label><input class="inp" id="opR" type="number" inputmode="decimal" min="0" max="150" value="${c.rate??''}"></div><div class="fld"><label for="opP">생산량 (톤)</label><input class="inp" id="opP" type="number" inputmode="decimal" min="0" value="${c.prod??''}"></div></div>
+ <div class="fld"><label for="opM">메모 (선택)</label><input class="inp" id="opM" maxlength="60" placeholder="예: 2라인 오후 설비 점검" value="${esc(c.memo||'')}"></div>
+ <div class="two"><div class="fld"><label for="opT">총 출고량 (톤)</label><input class="inp" id="opT" type="number" inputmode="decimal" min="0" value="${c.ship??''}"></div><div class="fld"><label for="opK">벌크차 (대)</label><input class="inp" id="opK" type="number" inputmode="numeric" min="0" value="${c.trucks??''}"></div></div>
+ <div class="two"><div class="fld"><label for="opL">양계 출고 (톤)</label><input class="inp" id="opL" type="number" inputmode="decimal" min="0" value="${c.shipL??''}"></div><div class="fld"><label for="opG">양돈 출고 (톤)</label><input class="inp" id="opG" type="number" inputmode="decimal" min="0" value="${c.shipP??''}"></div></div>
+ <p class="lmsg err" id="opMsg" role="alert"></p></div>
+ <div class="acts2"><button class="btn" value="x">취소</button><button type="button" class="btn pri" data-opsv="1">저장</button></div>`)}
+async function opsSave(){const d=$('#opD').value,n=id=>{const v=$(id).value;return v===''?null:+v},o={status:(document.querySelector('input[name=opS]:checked')||{}).value||'ok',rate:n('#opR'),prod:n('#opP'),memo:$('#opM').value.trim(),ship:n('#opT'),trucks:n('#opK'),shipL:n('#opL'),shipP:n('#opG')},msg=$('#opMsg');
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){msg.textContent='기준일을 골라 주세요.';return}
+ if(['rate','prod','ship','trucks','shipL','shipP'].some(k=>o[k]!=null&&(!isFinite(o[k])||o[k]<0))){msg.textContent='숫자를 확인해 주세요.';return}
+ if(o.shipL!=null&&o.shipP!=null&&o.ship==null)o.ship=+(o.shipL+o.shipP).toFixed(1);
+ const b=document.querySelector('[data-opsv]');b.disabled=true;
+ try{if(AX.live())st.ops=await AX.req('/ops',{method:'POST',body:{d,...o}});else{st.ops=st.ops||{};st.ops[d]={...o,by:st.auth.user.email};const ks=Object.keys(st.ops).sort();ks.slice(0,-120).forEach(k=>delete st.ops[k])}
+  save();$('#dlg').close();opsV();toast('오늘 공장·출고 현황을 저장했습니다')}catch(e){msg.textContent=e.message;b.disabled=false}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-opsin],[data-opsv]');if(!b)return;if(b.dataset.opsin&&canEdit())opsDlg();if(b.dataset.opsv)opsSave()});
 function mktV(){const el=$('#mkt');if(!el)return;const A=(st.mkt&&st.mkt.items)||[],all=[...mkManual(),...A],t=st.mkt&&st.mkt.asOf?new Date(st.mkt.asOf):null,ed=canEdit();
  const card=it=>{const g0=MKG.find(x=>x[0]===it.group)||MKG[1],g=[g0[0],g0[1],it.col||g0[2]];if(it.empty)return `<div class="mkcard emp" style="--mc:${g[2]}"><span class="mkl">${esc(it.label)}</span><b class="mkv">—</b><span class="mkc">${esc(it.note)} · 오늘 입력 전</span>${ed?`<button type="button" class="btn sm" data-mkin="${it.id}">오늘 시세 입력</button>`:'<small class="mksrc">AX 전략본부가 매일 입력합니다</small>'}</div>`;
-  return `<div class="mkcard" style="--mc:${g[2]}"><span class="mkl">${esc(it.label)}<small>${esc(it.unit)}</small></span><b class="mkv">${mkNum(it.value,it.unit)}</b>${mkChg(it)}${mkSpark(it.hist,g[2])}<small class="mksrc">${esc(it.manual?(it.src+(it.by?' · '+it.by.split('@')[0]:'')):it.src)} · ${esc((it.date||'').slice(5).replace('-','/'))}</small></div>`};
- el.innerHTML=`<div class="mkh"><div><h4 class="hh" id="mktH" style="margin:0">오늘의 시장 지표</h4><span class="note">${t?`${t.getMonth()+1}/${t.getDate()} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')} 기준 · `:''}환율·곡물·유가는 매일 자동 업데이트</span></div><div class="mkha">${ed?'<button type="button" class="btn sm" data-mkin="all">시세 입력</button>':''}<button type="button" class="btn sm" id="mktR" data-mkr="1" aria-label="지표 새로고침">새로고침</button></div></div>
+  const wk=wxKind(wxScore(it));return `<div class="mkcard" style="--mc:${g[2]}"><span class="mkl">${esc(it.label)}<small>${esc(it.unit)}</small></span>${wk?`<span class="mkwx" title="${WX[wk][0]} · ${wxWhy(it)}">${wxIcon(wk)}<small>${WX[wk][0]}</small></span>`:''}<b class="mkv">${mkNum(it.value,it.unit)}</b>${mkChg(it)}${mkSpark(it.hist,g[2])}<small class="mksrc">${esc(it.manual?(it.src+(it.by?' · '+it.by.split('@')[0]:'')):it.src)} · ${esc((it.date||'').slice(5).replace('-','/'))}</small></div>`};
+ const avg=L=>{const v=L.map(wxScore).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+ const sumW=(t,L,why)=>{const k=wxKind(avg(L));return `<div class="mkw${k?' k-'+k:''}">${k?wxIcon(k,'wxb'):'<span class="wxb nil">—</span>'}<div><small>${t}</small><b>${k?WX[k][0]:'자료 대기'}</b><span>${why}</span></div></div>`};
+ el.innerHTML=`<div class="mkh"><div><h4 class="hh" id="mktH" style="margin:0">오늘의 시장 날씨</h4><span class="note">${t?`${t.getMonth()+1}/${t.getDate()} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')} 기준 · `:''}환율·곡물·유가는 매일 자동 업데이트</span></div><div class="mkha">${ed?'<button type="button" class="btn sm" data-mkin="all">시세 입력</button>':''}<button type="button" class="btn sm" id="mktR" data-mkr="1" aria-label="지표 새로고침">새로고침</button></div></div>
+  <div class="mkws">${sumW('사료 원가 날씨',all.filter(i=>i.group!=='live'&&!i.empty),'원료·환율·유가')}${sumW('농가 시세 날씨',all.filter(i=>i.group==='live'&&!i.empty),'돼지·계란·닭 산지 시세')}</div>
   ${st.mktErr?`<p class="mkerr" role="status">${esc(st.mktErr)}</p>`:''}
   ${MKG.map(g=>{const L=all.filter(i=>i.group===g[0]);if(!L.length&&(g[0]==='fx'||g[0]==='grain'||g[0]==='energy')){if(A.length)return '';return `<div class="mkg"><h5 style="--mc:${g[2]}">${g[1]}</h5><div class="mkgrid"><div class="mkcard emp"><span class="mkl">${g[1]}</span><b class="mkv">—</b><span class="mkc">${st.mktErr?'불러오기 대기':'불러오는 중…'}</span></div></div></div>`}
    return L.length?`<div class="mkg"><h5 style="--mc:${g[2]}">${g[1]}</h5><div class="mkgrid">${L.map(card).join('')}</div></div>`:''}).join('')}
-  <p class="mknote">상승 <span class="up">▲</span> · 하락 <span class="dn">▼</span> (전 거래일 대비) · 국제 곡물은 시카고(CBOT) 선물 최근월물, 환율은 시장 환율로 은행 고시 환율과 다를 수 있습니다.</p>`}
+  <p class="mknote">날씨: 서부사료와 고객 농가에 유리하면 <b>맑음</b>, 불리하면 <b>비</b> (원료·환율·유가는 오르면 비, 산지 시세는 오르면 맑음, ±0.3% 안은 흐림) · 상승 <span class="up">▲</span> · 하락 <span class="dn">▼</span> (전 거래일 대비) · 국제 곡물은 시카고(CBOT) 선물 최근월물, 환율은 시장 환율로 은행 고시 환율과 다를 수 있습니다.</p>`}
 function mktDlg(group){const today=ymd(day0()),M=st.mkMan||{},F=MKM.filter(m=>group==='all'||m[0]===group);
  dlg(`<h2>오늘 시세 입력</h2><p class="note">산지 시세는 공개 자동 연동이 없어 담당자가 매일 입력합니다. ${AX.live()?'저장하면 전 직원 홈에 바로 보입니다.':'시연 모드: 이 브라우저에만 저장됩니다.'}</p>
  <div class="tdf mkf"><div class="two"><div class="fld"><label for="mkD">기준일</label><input class="inp" id="mkD" type="date" value="${today}" max="${today}"></div><div class="fld"><label for="mkS">출처</label><input class="inp" id="mkS" value="축산물품질평가원 · 대한양계협회" maxlength="60"></div></div>
@@ -1665,7 +1754,7 @@ function home(){
  $('#kpis').innerHTML=[[`${sumHrs()+selfHrs()*4}시간`,'월 절감 (툴 + 직원 기록)'],[`${L.r}%`,'정착률'],[`${users}명`,'주간 사용자 (툴 합계)'],[`${qd} / ${depts.length}팀`,'1팀 1툴 1분기 정착']].map(x=>`<div class="kpi"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
  const mine=T.filter(t=>t[2].includes(st.dept)).sort((a,b)=>stages.indexOf(b[3])-stages.indexOf(a[3])).slice(0,4);
  $('#myTools').innerHTML=mine.length?mine.map(card).join(''):'<div class="empty">아직 이 부서 툴이 없습니다. AX 챌린지에서 첫 문제를 정의해 보세요.</div>';
- hubV();todayV();mktV();mktLoad(false);
+ hubV();todayV();opsV();mktV();mktLoad(false);
  $('#saveSum').textContent=`이번 주 전사 기록 ${selfHrs()}시간 · ${st.saved.length}건. 강제가 아니라, 아낀 시간이 모이면 다음 과제를 고르는 근거가 됩니다.`;
 }
 function stepsV(){
@@ -2350,19 +2439,28 @@ function monthGrid(){
   (mob?`<span class="dots">${E.slice(0,3).map(o=>`<i class="${o.ax?'ax':''}"></i>`).join('')}</span>`:E.slice(0,2).map(o=>`<span class="chipe${o.s?'':' allday'}${o.ax?' ax':''}">${o.s?`<em>${o.s}</em> `:''}${esc(o.t)}</span>`).join('')+(E.length>2?`<span class="more">+${E.length-2}개</span>`:''))+'</button>'}
  return h+'</div>'+(mob?agenda([calCur]):'');
 }
+const mon0=d=>addD(d,-((d.getDay()+6)%7));
+function calLater(){const e=ymd(addD(mon0(day0()),13));return calEv.filter(o=>(o.to||o.d)>e||o.d>e).length}
+function cal2w(){const m=mon0(day0()),today=ymd(day0()),W=[['이번 주',m],['다음 주',addD(m,7)]];
+ return `<div class="cal2w">${W.map(([t,s])=>{const D=[...Array(7)].map((_,i)=>addD(s,i)),s0=ymd(s),rows=D.map(d=>{const k=ymd(d);return {d,k,E:evOn(k).filter(o=>o.d===k||(k===s0&&o.d<k))}}).filter(x=>x.E.length||x.k===today),e=D[6];
+  return `<div class="c2"><div class="c2h"><b>${t}</b><span>${s.getMonth()+1}/${s.getDate()} – ${e.getMonth()+1}/${e.getDate()}</span></div>${rows.length?`<div class="agd">${rows.map(({d,k,E})=>`<div class="agr${k===today?' td':''}"><button type="button" class="agdt" data-cday="${k}" aria-label="${d.getMonth()+1}월 ${d.getDate()}일 일 보기"><small>${WD[d.getDay()]}</small><b>${d.getDate()}</b></button><div class="agl">${E.length?E.map(o=>`<button type="button" class="age${o.ax?' ax':''}" data-evi="${o.i}"><b>${esc(o.t)}</b><span>${esc(evLabel(o))}</span></button>`).join(''):'<span class="nil">오늘 일정 없음</span>'}</div></div>`).join('')}</div>`:'<p class="c2nil">예정된 일정이 없습니다</p>'}</div>`}).join('')}</div>`}
 function calV(){
  const v=st.calV||'week';st.calV=v;
  let body;
  if(v==='month')body=monthGrid();
  else if(v==='day')body=timeGrid([calCur]);
  else{const s=addD(calCur,-calCur.getDay()),D=[...Array(7)].map((_,i)=>addD(s,i));body=isMob()?agenda(D):timeGrid(D)}
- $('#cal').innerHTML=`<div class="calbar"><button type="button" class="cbtn tdy" data-cal="today">오늘</button><button type="button" class="cbtn" data-cal="-1" aria-label="이전">‹</button><button type="button" class="cbtn" data-cal="1" aria-label="다음">›</button><b class="ttl">${calTitle()}</b><div class="seg" role="group" aria-label="보기 단위">${[['month','월'],['week','주'],['day','일']].map(([k,n])=>`<button type="button" data-calv="${k}" class="${v===k?'on':''}" aria-pressed="${v===k}">${n}</button>`).join('')}</div></div><div class="calb v-${v}">${body}</div>`;
- const b=$('#tgb');if(b){const E=(v==='day'?evOn(ymd(calCur)):[...Array(7)].flatMap((_,i)=>evOn(ymd(addD(calCur,i-calCur.getDay()))))).filter(o=>o.s);const first=E.length?Math.min(...E.map(o=>mins(o.s))):9*60;b.scrollTop=Math.max(0,(first-H0*60)/60*RH-12)}
+ const full=`<div class="calbar"><button type="button" class="cbtn tdy" data-cal="today">오늘</button><button type="button" class="cbtn" data-cal="-1" aria-label="이전">‹</button><button type="button" class="cbtn" data-cal="1" aria-label="다음">›</button><b class="ttl">${calTitle()}</b><div class="seg" role="group" aria-label="보기 단위">${[['month','월'],['week','주'],['day','일']].map(([k,n])=>`<button type="button" data-calv="${k}" class="${v===k?'on':''}" aria-pressed="${v===k}">${n}</button>`).join('')}</div></div><div class="calb v-${v}">${body}</div>`;
+ $('#cal').innerHTML=cal2w()+`<details class="calmore" id="calMore"${st.calOpen?' open':''}><summary><span>전체 일정 펼치기</span><small>월·주·일 보기${calLater()?` · 다음 주 이후 ${calLater()}건`:''}</small></summary><div class="calfull">${full}</div></details>`;
+ const calScr=()=>{const b=$('#tgb');if(b){const E=(v==='day'?evOn(ymd(calCur)):[...Array(7)].flatMap((_,i)=>evOn(ymd(addD(calCur,i-calCur.getDay()))))).filter(o=>o.s);const first=E.length?Math.min(...E.map(o=>mins(o.s))):9*60;b.scrollTop=Math.max(0,(first-H0*60)/60*RH-12)}};
+ $('#calMore').addEventListener('toggle',e=>{st.calOpen=e.target.open;save();if(e.target.open)requestAnimationFrame(calScr)});
+ calScr();
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-cal],[data-calv],[data-cday],[data-evi]');if(!b||!b.closest('#cal'))return;const d=b.dataset;
  if(d.calv){st.calV=d.calv;save();calV()}
  if(d.cal){if(d.cal==='today')calCur=day0();else{const n=+d.cal;if(st.calV==='month')calCur=new Date(calCur.getFullYear(),calCur.getMonth()+n,1);else calCur=addD(calCur,n*(st.calV==='day'?1:7))}calV()}
+ if(d.cday&&!d.evi&&b.closest('.cal2w')){calCur=pd(d.cday);st.calV='day';st.calOpen=true;save();calV();const m=$('#calMore');m&&m.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
  if(d.cday&&!d.evi){calCur=pd(d.cday);if(st.calV==='month'&&isMob())calV();else{st.calV='day';save();calV()}}
  if(d.evi){e.stopPropagation();const o=calEv[+d.evi],dd=pd(o.d);dlg(`<h2>${esc(o.t)}</h2><p class="note" style="margin:0 0 12px">${o.ax?'AX 교육·행사':'회사 일정'}</p><div class="list"><div class="row"><div class="b"><b>날짜</b><span>${dd.getMonth()+1}월 ${dd.getDate()}일 (${WD[dd.getDay()]})${o.to?` ~ ${+o.to.slice(5,7)}월 ${+o.to.slice(8)}일 (${WD[pd(o.to).getDay()]})`:''}</span></div></div><div class="row"><div class="b"><b>시간</b><span>${o.s?`${o.s} ~ ${o.e}`:'종일'}</span></div></div>${o.p?`<div class="row"><div class="b"><b>장소·대상</b><span>${esc(o.p)}</span></div></div>`:''}</div><div class="acts2"><button class="btn" value="x">닫기</button></div>`)}
 },true);
