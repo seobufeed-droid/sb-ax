@@ -830,9 +830,58 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
  .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);flex:none}
 }
 @media(max-width:760px){.spchips{top:60px}}
+/* ---- 터치·클릭 반응, 포커스, 모션 ---- */
+html{-webkit-tap-highlight-color:transparent}
+button,a,[role=button],[role=tab],label.chk,.tfdrop,.spg,select{touch-action:manipulation}
+.btn,.chip,.gt,.cbtn,.ib,.ix,.mdl,.mac,.ain-b,.spchip,.tmit,.tmtier button,.mode button,.nav a,.tabbar a,.tabbar button,.shg a,.shg button,.melg,.pr1,.spnav button,.ain-b,.mav,.today,.vbadge,.spax{transition:background-color .12s ease,border-color .12s ease,color .12s ease,box-shadow .12s ease,transform .08s ease,filter .12s ease}
+.btn:active,.chip:active,.gt:active,.cbtn:active,.ib:active,.ix:active,.mdl:active,.mac:active,.ain-b:active,.spchip:active,.tmit:active,.tmtier button:active,.mode button:active,.melg:active,.spnav button:active,.shg a:active,.shg button:active,.pr1:active,.mav:active,.today:active,.vbadge:active,.spax:active{transform:scale(.97)}
+.btn:active{background-color:var(--pan)}.btn.pri:active{background-color:var(--gd);filter:brightness(1.18)}
+.nav a:active{background:#ffffff2e}.tabbar a:active,.tabbar button:active{background:var(--pan)}
+.tmc:active{filter:brightness(.92)}
+.btn:disabled,.btn[disabled]{opacity:.6;cursor:progress;transform:none}
+.side :focus-visible,.side a:focus-visible{outline-color:#fff;outline-offset:1px}
+.btn.pri:focus-visible{outline-color:var(--y)}
+.tmc:focus-visible{outline:3px solid #2563eb;outline-offset:-3px;position:relative;z-index:1}
+.skip{position:fixed;left:12px;top:-60px;z-index:50;background:var(--gd);color:#fff;border:0;padding:10px 14px;border-radius:10px;font:700 15px 'Noto Sans KR',sans-serif;cursor:pointer;transition:top .12s}.skip:focus{top:12px}
+#main:focus,.view h1:focus{outline:none}
+.view.on{animation-duration:.18s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+.dlg[open]{animation:dlgIn .16s cubic-bezier(.2,.8,.2,1)}.dlg[open]::backdrop{animation:fadeIn .16s ease}
+.dlg{max-height:92vh;max-height:92dvh;overscroll-behavior:contain}
+.sheet:not([hidden]) .shp{animation:shUp .2s cubic-bezier(.2,.8,.2,1)}.sheet:not([hidden]) .shb{animation:fadeIn .2s ease}
+.shp{overscroll-behavior:contain;max-height:86dvh}
+body.lock{overflow:hidden}
+@keyframes dlgIn{from{opacity:0;transform:translateY(10px) scale(.985)}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes shUp{from{transform:translateY(32px);opacity:.5}}
+.toast{transition:opacity .16s ease,transform .16s ease;transform:translate(-50%,6px)}.toast.on{transform:translate(-50%,0)}
+body.kb .tabbar{display:none}
+@media(hover:none){
+ .btn:hover{border-color:var(--line)}.btn.pri:hover{border-color:var(--gd)}
+ .nav a:hover{background:transparent}.nav a.on:hover{background:#fff}
+ .ain-b:hover{background:transparent}.ain-b.on:hover{background:var(--g)}
+ .spchip:hover{border-color:var(--line)}.spchip.on:hover{border-color:var(--s)}
+ .tmc:hover{background:var(--bg)}.tmc.on:hover{background:var(--k)}
+ .tfdrop:hover{border-color:var(--line);background:var(--pan)}.spax:hover{border-color:var(--line)}
+}
+@media(pointer:coarse){
+ .btn.sm,.chip,.gt,.cbtn,.ib,.ix,.mdl,.mac,.tmit,.tmtier button,.melg,.ain-b,.mode button,[data-calv],.del,[data-reuse]{min-height:44px}
+ .cbtn,.ib,.ix{min-width:44px}
+ .mav{width:44px;height:44px}
+ .chk{min-height:44px}
+ input[type=range]{height:44px}
+ .tmc,.tmt{height:34px}.tmc span{line-height:34px}
+ #v-learn a.note{display:inline-block;padding:12px 6px;margin:-12px -6px}
+ body [data-calv],body .seg button,body .gi button,body .gi .ac button,body .like,body .tmsub select{min-height:44px;height:auto}
+ .view a:not([class]){display:inline-block;padding:12px 4px;margin:-12px -4px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .btn:active,.chip:active,.gt:active,.cbtn:active,.ib:active,.ix:active,.mdl:active,.mac:active,.ain-b:active,.spchip:active,.tmit:active,.tmtier button:active,.mode button:active,.melg:active,.spnav button:active,.shg a:active,.shg button:active,.pr1:active,.mav:active,.today:active,.vbadge:active,.spax:active{transform:none}
+}
 </style>
 </head>
 <body>
+<button type="button" class="skip" data-skip="1">본문으로 건너뛰기</button>
 <div class="app">
 <aside class="side">
  <button type="button" class="logo" id="logoBtn" aria-label="서부AX 첫 페이지로 가기" title="첫 페이지"><img src="icons/logo.png" alt="" class="lgi"><span class="wm">서부<b>AX</b></span></button>
@@ -842,7 +891,7 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
  <div class="prev" id="prev"></div>
  <div class="who"><div class="me" id="meBox"></div><label for="dept">부서별 화면 보기</label><select id="dept"></select></div>
 </aside>
-<main>
+<main id="main" tabindex="-1">
  <div class="topbar">
   <a class="tb" href="#ai-mine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>나만의 프롬프트</a>
   <label for="mdlSel" class="sr">AI 모델</label><select class="tb" id="mdlSel"></select>
@@ -1782,7 +1831,7 @@ const attV=i=>{document.querySelector(`[data-atts="${i}"]`).innerHTML=atts[i].ma
 $('#fileI').addEventListener('change',async e=>{for(const f of e.target.files){let t='';if(/\.(txt|csv|md|json|tsv)$/i.test(f.name)&&f.size<300000)t=(await f.text()).slice(0,20000);atts[attFor].push({n:f.name,t})}e.target.value='';attV(attFor);if(atts[attFor].some(a=>!a.t))toast('PDF·워드·엑셀·이미지는 배포 후 Gemini로 직접 보냅니다. 지금은 파일 이름만 붙습니다')});
 const macros=()=>[...st.myp,...prompts].slice(0,9);
 const insert=(i,txt)=>{const t=$('#'+i);t.value=t.value?t.value+'\n'+txt:txt;grow(t);t.focus();if(i==='askI')hintV()};
-const dlg=(html)=>{$('#dlgF').innerHTML=html;const d=$('#dlg');try{d.showModal()}catch(e){d.setAttribute('open','')}};
+const dlg=(html)=>{$('#dlgF').innerHTML=html;const d=$('#dlg');try{d.open||d.showModal()}catch(e){d.setAttribute('open','')}d.scrollTop=0;const f=d.querySelector('input:not([type=hidden]):not(.sr),textarea,select');if(f&&!matchMedia('(pointer:coarse)').matches)f.focus({preventScroll:true})};
 const nowLocal=m=>{const d=new Date(Date.now()+m*6e4);d.setSeconds(0,0);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
 function remListHtml(){const R=[...st.rem].sort((a,b)=>a.at-b.at);return `<h2>예약 목록</h2><p class="note">이 화면이 열려 있을 때 알려 드립니다. 배포 후에는 서버에서 보냅니다.</p>${R.length?R.map(r=>`<div class="rmi"><div><b>${esc(r.t)}</b><small>${new Date(r.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit'})}${r.done?' · 알림 완료':''}</small></div><button type="button" class="btn sm" data-remx="${r.id}">삭제</button></div>`).join(''):'<div class="empty">예약된 알림이 없습니다.</div>'}<div class="acts2"><button class="btn" value="x">닫기</button></div>`}
 function notify(title,body){if(!st.noti&&title!=='예약 알림')return;if(title==='답변 완료'&&!document.hidden&&location.hash==='#chat')return;toast(`${title}: ${body}`.slice(0,80));if(document.hidden){try{if(window.Notification&&Notification.permission==='granted')new Notification(title,{body})}catch(e){}const o=document.title;document.title='● '+title;setTimeout(()=>document.title=o,6000)}}
@@ -1791,11 +1840,13 @@ setInterval(()=>{let ch=0;for(const r of st.rem)if(!r.done&&r.at<=Date.now()){r.
 const tabs=[['home','홈'],['box','AX폴더'],['challenge','챌린지'],['tools','툴 허브']];
 function tabV(k){$('#tabbar').innerHTML=tabs.map(([t,n])=>`<a href="#${t}" class="${k===t?'on':''}"${k===t?' aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ic[t]}</svg>${n}</a>`).join('')+`<button type="button" data-allm="1" class="${tabs.some(t=>t[0]===k)?'':'on'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>전체</button>`}
 function allV(){$('#allL').innerHTML=navHtml(' data-shx="1"')+`<button type="button" data-shnew="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>새 대화</button><a href="#ai-mine" data-shx="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/></svg>나만의 프롬프트</a><a href="#tune" data-shx="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>AI 튜닝룸</a><button type="button" data-kb="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>테마 변경</button><button type="button" data-kb="out" data-shx="1"><svg viewBox="0 0 24 24" fill="none" stroke="#e5533d" stroke-width="2" stroke-linecap="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>로그아웃</button>`;$('#dept2').innerHTML=dOpts(st.dept)}
-const openAll=()=>{allV();$('#allM').hidden=false};
+let allOpener=null;const openAll=()=>{allOpener=document.activeElement;allV();$('#allM').hidden=false;document.body.classList.add('lock');requestAnimationFrame(()=>{const f=$('#allM .shp a,#allM .shp button');f&&f.focus({preventScroll:true})})};
+const closeAll=()=>{if($('#allM').hidden)return;$('#allM').hidden=true;document.body.classList.remove('lock');if(allOpener&&allOpener.isConnected)allOpener.focus({preventScroll:true})};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#allM').hidden){e.preventDefault();closeAll()}});
 $('#mav').addEventListener('click',openAll);
 $('#logoBtn').addEventListener('click',()=>showLanding());
-$('#dept2').addEventListener('change',e=>{st.dept=e.target.value;$('#dept').value=st.dept;save();$('#allM').hidden=true;route()});
-document.addEventListener('click',e=>{const t=e.target.closest('[data-allm],[data-shx],[data-shnew]');if(!t)return;if(t.dataset.allm)openAll();if(t.dataset.shx)$('#allM').hidden=true;if(t.dataset.shnew){$('#allM').hidden=true;$('#newChat').click()}});
+$('#dept2').addEventListener('change',e=>{st.dept=e.target.value;$('#dept').value=st.dept;save();closeAll();route()});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-allm],[data-shx],[data-shnew]');if(!t)return;if(t.dataset.allm)openAll();if(t.dataset.shx)closeAll();if(t.dataset.shnew){closeAll();$('#newChat').click()}});
 // ---- 신입직원 온보딩 (2026.12 입문교육 기준, 개인 이름 대신 직책으로 표기) ----
 const obCat={co:['회사 행사','#8792ad'],mp:['경영기획 교육','#12358f'],tm:['부서 소개·실무','#3b82f6'],ex:['임원·경영진','#4f46e5'],fd:['현장·발령','#0e7490'],rp:['정리·보고서','#b8c4dc'],ml:['식사','#e1e7f2']};
 const obDays=[
@@ -1924,6 +1975,7 @@ const pct=(x,t)=>t?Math.round(x/t*100):0;
 const hm=m=>{const h=Math.floor(m/60),n=m%60;return (h?h+'시간':'')+(n?(h?' ':'')+n+'분':(h?'':'0분'))};
 function timeV(){
  if(!tmWk)tmWk=ymd(tmMon(day0()));
+ const og=$('#tmGrid'),osc=og?og.scrollTop:null,ae=document.activeElement,ofk=ae&&ae.dataset&&ae.dataset.tmc;
  const tab=st.tmTab||'log',mon=pd(tmWk),days=st.tmWkend?7:5;
  $('#tmWeek').innerHTML=`<button type="button" class="cbtn" data-tmw="-1" aria-label="지난주">‹</button><b>${mon.getMonth()+1}/${mon.getDate()} – ${addD(mon,6).getMonth()+1}/${addD(mon,6).getDate()} 주</b><button type="button" class="cbtn" data-tmw="1" aria-label="다음 주">›</button><button type="button" class="cbtn" data-tmw="0">이번 주</button>`;
  $('#tmTabs').innerHTML=tmTabs.map(([k,n])=>`<button type="button" role="tab" aria-selected="${k===tab}" class="gt${k===tab?' on':''}" data-tmt="${k}">${n}</button>`).join('');
@@ -1936,7 +1988,7 @@ function timeV(){
    <div class="tmits">${TM[tier].it.map((x,i)=>`<button type="button" class="tmit${br.c===tier+i?' on':''}" data-tmbrush="${tier}${i}" style="--k:${tmColor(tier,i)}"><i></i>${esc(x[0])}</button>`).join('')}</div>
    ${br.c!=='x'?`<div class="tmsub">${TM[bt].it[bi][1].length?`<label for="tmS">세부업무</label><select class="inp" id="tmS"><option value="">선택 안 함</option>${TM[bt].it[bi][1].map(s=>`<option${br.s===s?' selected':''}>${esc(s)}</option>`).join('')}</select>`:''}<label class="chk"><input type="checkbox" id="tmM"${br.m?' checked':''}>현장방문</label><span class="tmcur" style="--k:${tmColor(bt,bi)}"><i></i>${esc(TM[bt].it[bi][0])}${br.s?' · '+esc(br.s):''}</span></div>`:'<div class="tmsub"><span class="note">칸을 누르거나 끌면 기록이 지워집니다.</span></div>'}
   </div>
-  <div class="tmhint"><span>칸을 누르거나 위아래로 끌어서 칠하세요. 30분 = 1칸</span><label class="chk"><input type="checkbox" id="tmWe"${st.tmWkend?' checked':''}>주말 포함</label></div>
+  <div class="tmhint"><span>${matchMedia('(pointer:coarse)').matches?'칸을 눌러 칠하세요. 다시 누르면 지워집니다':'칸을 누르거나 위아래로 끌어서 칠하세요. 키보드는 Tab·Enter'}. 30분 = 1칸</span><label class="chk"><input type="checkbox" id="tmWe"${st.tmWkend?' checked':''}>주말 포함</label></div>
   <div class="tmg" id="tmGrid" style="grid-template-columns:54px repeat(${days},minmax(0,1fr))"><span></span>${[...Array(days)].map((_,d)=>{const x=addD(mon,d),k=ymd(x)===ymd(day0());return `<b class="tmdh${k?' td':''}">${'월화수목금토일'[d]}<small>${x.getMonth()+1}/${x.getDate()}</small></b>`}).join('')}
   ${TMS.map((s,si)=>`<span class="tmt${s[0].endsWith(':00')?'':' half'}">${s[0].endsWith(':00')?s[0]:''}</span>`+[...Array(days)].map((_,d)=>{const x=D[d+'-'+si];if(!x)return `<button type="button" class="tmc" data-tmc="${d}-${si}" aria-label="${'월화수목금토일'[d]} ${s[0]} 비어 있음"></button>`;const f=tmFind(x.c),p=D[d+'-'+(si-1)],first=!p||p.c!==x.c||p.s!==x.s;return `<button type="button" class="tmc on${first?' st':''}" data-tmc="${d}-${si}" style="--k:${f.col}" aria-label="${'월화수목금토일'[d]} ${s[0]} ${esc(f.n)}">${first?`<span>${esc(x.s||f.n)}</span>`:''}${x.m?'<em>현장</em>':''}</button>`}).join('')).join('')}</div>
   <div class="tmsum">${['v','o','w'].map(t=>`<span class="t-${t}"><b>${hm(A.a[t])}</b>${TM[t].n} ${pct(A.a[t],A.tot)}%</span>`).join('')}<span><b>${hm(A.tot)}</b>기록 합계</span></div>`;}
@@ -1966,10 +2018,13 @@ function timeV(){
   <ol class="tmhow"><li><b>STEP 1 · 기록</b><span>항목(가치업무·오버헤드·낭비)과 세부업무를 고르고 30분 칸을 칠합니다. 농장·거래처 현장에 나가 있었던 시간은 "현장방문"을 체크합니다.</span></li><li><b>STEP 2 · 공헌 기록</b><span>가치업무는 더 질문이 필요 없을 만큼 구체적인 결과물을, 이동시간은 이동 중 한 일을, 낭비는 세부 내용을 적습니다.</span></li><li><b>STEP 3 · 분석</b><span>분석 탭에서 비율을 확인하고, 가치업무는 수치나 시스템으로 표현되는 공헌을, 낭비는 제거 아이디어를 적습니다. 수치도 시스템도 없으면 공헌이 없는 것입니다.</span></li><li><b>STEP 4 · AX로 줄이기</b><span>오버헤드·낭비 시간을 AX 챌린지로 보내 업무 쪼개기와 문제 정의를 시작합니다.</span></li></ol>
   <p class="note">세부업무는 가장 가치가 높은 것, 그다음 가장 빈도가 높은 것 순서로 고릅니다. 항목 목록을 바꾸고 싶으면 AX 사무국(마케팅팀)에 제안해 주세요.</p>`;}
  $('#tmBody').innerHTML=b;
- const g=$('#tmGrid');if(g&&!timeV.sc){g.scrollTop=(8-6)*2*26;timeV.sc=1}
+ const g=$('#tmGrid');if(g){const ch=(g.querySelector('.tmc')||{}).offsetHeight||26;if(!timeV.sc){g.scrollTop=4*ch;timeV.sc=1}else if(osc!=null)g.scrollTop=osc;if(ofk){const f=g.querySelector(`[data-tmc="${ofk}"]`);f&&f.focus({preventScroll:true})}}
 }
 function tmPaint(key){const D=tmData(),br=st.tmBr||{c:'v0',s:'',m:0};if(br.c==='x'){delete D[key]}else{D[key]={c:br.c,s:br.s||'',m:br.m?1:0}}}
-document.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-tmc]');if(!c)return;e.preventDefault();const D=tmData(),br=st.tmBr||{c:'v0'},k=c.dataset.tmc,cur=D[k];tmDrag={erase:br.c!=='x'&&cur&&cur.c===br.c&&cur.s===(br.s||''),seen:new Set()};if(tmDrag.erase)delete D[k];else tmPaint(k);tmDrag.seen.add(k);save();timeV()});
+let tmPT='mouse';document.addEventListener('pointerdown',e=>{tmPT=e.pointerType||'mouse'},true);
+const tmTap=c=>{const D=tmData(),br=st.tmBr||{c:'v0'},k=c.dataset.tmc,cur=D[k];if(br.c!=='x'&&cur&&cur.c===br.c&&cur.s===(br.s||''))delete D[k];else tmPaint(k);save();timeV()};
+document.addEventListener('click',e=>{const c=e.target.closest('[data-tmc]');if(!c)return;if(tmPT==='mouse'&&e.detail>0)return;tmTap(c)});
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-tmc]');if(!c||e.pointerType!=='mouse'||e.button!==0)return;e.preventDefault();const D=tmData(),br=st.tmBr||{c:'v0'},k=c.dataset.tmc,cur=D[k];tmDrag={erase:br.c!=='x'&&cur&&cur.c===br.c&&cur.s===(br.s||''),seen:new Set()};if(tmDrag.erase)delete D[k];else tmPaint(k);tmDrag.seen.add(k);save();timeV()});
 document.addEventListener('pointerover',e=>{if(!tmDrag)return;const c=e.target.closest('[data-tmc]');if(!c)return;const k=c.dataset.tmc;if(tmDrag.seen.has(k))return;tmDrag.seen.add(k);if(tmDrag.erase)delete tmData()[k];else tmPaint(k);timeV()});
 document.addEventListener('pointerup',()=>{if(tmDrag){tmDrag=null;save()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tmt],[data-tmw],[data-tmtier],[data-tmbrush],[data-tmsave],[data-tmcopy],[data-tmsend]');if(!b||!b.closest('#v-time'))return;const d=b.dataset;
@@ -2062,6 +2117,11 @@ function route(){
  views[k]();vBadge(k);prevV();tabV(nk);window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
+document.addEventListener('click',e=>{if(e.target.closest('[data-skip]')){const v=$('.view.on'),f=v&&v.querySelector('h1');($('#main')).focus();if(f){f.setAttribute('tabindex','-1');f.focus()}}});
+const focusTop=()=>{const b=document.body;b.setAttribute('tabindex','-1');b.focus({preventScroll:true});b.removeAttribute('tabindex')};
+const isTypeField=el=>el&&(el.tagName==='TEXTAREA'||el.tagName==='SELECT'||(el.tagName==='INPUT'&&!/^(checkbox|radio|range|button|submit|file|color)$/.test(el.type)));
+document.addEventListener('focusin',e=>{if(matchMedia('(pointer:coarse)').matches&&isTypeField(e.target))document.body.classList.add('kb')});
+document.addEventListener('focusout',()=>{setTimeout(()=>{if(!isTypeField(document.activeElement))document.body.classList.remove('kb')},60)});
 $('#dept').addEventListener('change',e=>{st.dept=e.target.value;save();route()});
 $('#tq').addEventListener('input',toolsV);
 document.addEventListener('change',e=>{if(e.target.id==='hubAll'){st.hubAll=e.target.checked;save();orgV()}});
@@ -2214,7 +2274,7 @@ const themeV=()=>{st.theme?document.documentElement.setAttribute('data-theme',st
 const topV=()=>{$('#mdlSel').innerHTML=models.map(m=>`<option value="${m[0]}"${st.model===m[0]?' selected':''}>${m[1]} · ${m[2]}${m[4]?' NEW':''}</option>`).join('')};
 $('#mdlSel').addEventListener('change',e=>{st.model=e.target.value;save();if(location.hash==='#home'||!location.hash)hubV();toast(`${(models.find(m=>m[0]===st.model))[2]}로 답합니다`)});
 $('#kbB').addEventListener('click',()=>{const m=$('#kbM');m.hidden=!m.hidden;$('#kbB').setAttribute('aria-expanded',String(!m.hidden))});
-$('#enter').addEventListener('click',()=>{$('#login').hidden=true;$('#firstPage').hidden=true;st.in=true;save();if(!location.hash||location.hash==='#intro')location.hash='home';meV()});
+$('#enter').addEventListener('click',()=>{$('#login').hidden=true;focusTop();$('#firstPage').hidden=true;st.in=true;save();if(!location.hash||location.hash==='#intro')location.hash='home';meV()});
 // ---- 로그인 (회사 이메일 + 인증 코드) ----
 $('#lgD').textContent='@'+CFG.emailDomain;
 let lgStep=1;
@@ -2225,7 +2285,7 @@ $('#lgF').addEventListener('submit',async e=>{e.preventDefault();const id=$('#lg
  b.disabled=true;
  try{if(lgStep===1){await AX.requestCode(email);lgStep=2;$('#lgCW').hidden=false;$('#lgE').disabled=true;b.textContent='로그인';m.textContent=AX.live()?email+' 로 인증 코드를 보냈습니다. 10분 안에 입력해 주세요.':'시연 모드: 아무 6자리 숫자를 넣으세요.';$('#lgC').focus()}
   else{const c=$('#lgC').value.trim();if(!/^\d{6}$/.test(c)){m.textContent='인증 코드 6자리 숫자를 넣어 주세요.';return}
-   const r=await AX.verify(email,c);st.auth={token:r.token,user:r.user};st.in=true;save();$('#login').hidden=true;$('#firstPage').hidden=true;lgReset();meV();loadTools();if(!location.hash||location.hash==='#intro')location.hash='home';else route();toast((r.user.name||id)+'님, 로그인했습니다')}}
+   const r=await AX.verify(email,c);st.auth={token:r.token,user:r.user};st.in=true;save();$('#login').hidden=true;focusTop();$('#firstPage').hidden=true;lgReset();meV();loadTools();if(!location.hash||location.hash==='#intro')location.hash='home';else route();toast((r.user.name||id)+'님, 로그인했습니다')}}
  catch(err){m.textContent=err.message}finally{b.disabled=false}});
 function meV(){const u=st.auth&&st.auth.user,i=u?(u.name||u.email)[0].toUpperCase():'?',
  html=u?`<i>${esc(i)}</i><div><b>${esc(u.name||u.email.split('@')[0])}</b><small>${esc(u.team||u.email)}</small></div><button type="button" class="melg" data-logout="1">로그아웃</button>`:`<i>?</i><div><b>둘러보기 중</b><small>읽기 전용</small></div><button type="button" class="melg" data-login="1">로그인</button>`;
@@ -2329,7 +2389,7 @@ async function toolDel(){const id=$('.tdf').dataset.tid,o=toolById(id);if(!o)ret
  if(!confirm(`"${o.n}" 툴을 툴 허브에서 삭제할까요? 삭제 기록은 남습니다.`))return;
  try{await AX.deleteTool(o,$('#eNote').value.trim());if(toolsDB)toolsDB=toolsDB.filter(t=>t.id!==id);$('#dlg').close();toolsV();toast('삭제했습니다')}catch(err){$('#eMsg').textContent=err.message}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tedit],[data-tadd],[data-tsv],[data-tdel],[data-login],[data-logout]');if(!b)return;const d=b.dataset;
- if(d.login){$('#allM')&&($('#allM').hidden=true);loginOpen()}
+ if(d.login){closeAll();loginOpen()}
  if(d.logout)logoutNow();
  if(d.tadd&&canEdit())toolDlg(null);
  if(d.tedit&&canEdit()){const o=toolById(d.tedit);if(o)toolDlg(o)}
