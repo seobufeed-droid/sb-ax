@@ -111,6 +111,33 @@ http.createServer(async (req, res) => {
         return send(res, 200, t);
       }
     }
+    // 월간 마감 리포트 (부서 담당자가 HTML 업로드). 보기·받기는 로그인 필요, 올리기는 같은 팀 또는 admin
+    if (p === '/reports' && req.method === 'GET') {
+      const u = who(req); if (!u) return err(res, 401, '로그인이 필요합니다');
+      const ym = url.searchParams.get('month') || ''; if (!/^\d{4}-\d{2}$/.test(ym)) return err(res, 400, '월을 확인해 주세요');
+      db.reports = db.reports || {}; return send(res, 200, db.reports[ym] || {});
+    }
+    const rf = p.match(/^\/reports\/file\/([\w-]+)$/);
+    if (rf && req.method === 'GET') {
+      const u = who(req); if (!u) return err(res, 401, '로그인이 필요합니다');
+      const meta = Object.values(db.reports || {}).flatMap(m => Object.values(m).flat()).find(f => f.id === rf[1]), path = new URL(rf[1], UP);
+      if (!meta || !existsSync(path)) return err(res, 404, '파일이 없습니다');
+      res.writeHead(200, { 'Content-Type': 'application/octet-stream', 'Content-Disposition': `attachment; filename*=UTF-8''${encodeURIComponent(meta.name)}`, 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': 'sandbox', 'Access-Control-Allow-Origin': ORIGIN, 'Access-Control-Allow-Credentials': 'true', 'Vary': 'Origin' });
+      return res.end(readFileSync(path));
+    }
+    const ru = p.match(/^\/reports\/(\d{4}-\d{2})\/([^/]+)$/);
+    if (ru && req.method === 'POST') {
+      const u = who(req); if (!u) return err(res, 401, '로그인이 필요합니다');
+      const ym = ru[1], team = decodeURIComponent(ru[2]);
+      if (u.role !== 'admin' && u.team && u.team !== team) return err(res, 403, '내 팀 리포트만 올릴 수 있습니다');
+      let f; try { f = multipart(await readBuf(req), req.headers['content-type']); } catch { return err(res, 413, '파일이 20MB를 넘습니다'); }
+      if (!f || !f.data.length) return err(res, 400, '파일이 없습니다');
+      if (!/\.html?$/i.test(f.name)) return err(res, 400, 'HTML 파일만 올릴 수 있습니다');
+      db.reports = db.reports || {}; const M = db.reports[ym] || (db.reports[ym] = {}), L = M[team] || [];
+      const meta = { id: 'r' + Date.now().toString(36) + randomBytes(3).toString('hex'), name: f.name.slice(0, 120), size: f.data.length, ver: (L[0] ? L[0].ver : 0) + 1, at: new Date().toISOString(), by: u.email };
+      writeFileSync(new URL(meta.id, UP), f.data); M[team] = [meta, ...L]; persist();   // 이전 버전도 보관
+      return send(res, 200, M);
+    }
     // 공장 가동 · 사료 출고 (생산·출고 담당자 매일 입력). 읽기는 누구나, 쓰기는 editor 이상
     if (p === '/ops') {
       db.ops = db.ops || {};

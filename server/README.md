@@ -29,6 +29,9 @@ window.SEOBU_AX = { apiBase: 'https://ax-api.sbfeed.co.kr/v1', emailDomain: 'sbf
 | `POST /tools/:id/files` | editor 이상 | `multipart/form-data` (`file`) | 바뀐 `Tool` (같은 이름·HTML은 새 버전으로 교체) |
 | `DELETE /tools/:id/files/:fileId` | editor 이상 | – | 바뀐 `Tool` |
 | `GET /files/:fileId` | 필요 | – | 파일 내용 (첨부 다운로드) |
+| `GET /reports?month=2026-11` | 필요 | – | `{ "마케팅팀": [{ id, name, size, ver, at, by }] }` (최신 버전이 앞) |
+| `POST /reports/:month/:team` | 같은 팀 또는 admin | `multipart/form-data` (`file`, .html) | 그 달 전체 목록 |
+| `GET /reports/file/:id` | 필요 | – | 리포트 HTML (첨부 다운로드) |
 | `GET /ops` | 불필요 | – | `{ "2026-12-03": { status: ok·warn·stop, rate, prod, memo, ship, shipL, shipP, trucks, by } }` |
 | `POST /ops` | editor 이상 | `{ d, status, rate, prod, memo, ship, shipL, shipP, trucks }` | 갱신된 전체 |
 | `GET /indicators/manual` | 불필요 | – | `{ pig: [{d, v, src, by}], egg_l: [...], broiler: [...], spent: [...] }` |
@@ -79,3 +82,9 @@ AX_ORIGIN=http://localhost:5173 AX_SECRET=긴임의문자열 node server/referen
 ## 오늘의 공장 · 출고 (홈)
 - 공장 가동 상태(정상·주의·정지 → 신호등 초록·노랑·빨강), 가동률, 생산량, 메모와 사료 출고량(양계·양돈·벌크차 대수)을 생산·출고 담당자가 매일 입력합니다.
 - ERP나 생산 시스템에서 바로 가져오려면, 매일 마감 후 `POST /ops`로 같은 값을 넣는 배치를 만들면 됩니다.
+
+## 월간 마감 리포트
+- 부서 담당자가 매달 마감 대시보드(HTML)를 올리면, 전 직원이 '월간 리포트' 메뉴에서 대시보드로 봅니다.
+- 기본 화면은 지난달 마감이고, 제출 마감은 다음 달 5일입니다 (`index.html`의 `RP_DUE`).
+- `ax_user.team`이 조직도 팀명과 같아야 내 팀 칸에 올릴 수 있습니다. 관리자는 모든 팀에 올릴 수 있습니다.
+- 다시 올리면 새 버전이 되고, 이전 버전도 보관해 화면에서 골라 볼 수 있습니다.

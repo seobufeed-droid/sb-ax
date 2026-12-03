@@ -445,6 +445,31 @@ mark{background:var(--yt);color:inherit;border-radius:3px}
 .ppre mark,.sub mark{background:#ffe7a3;color:#5a3d00;border-radius:3px;padding:0 2px}
 .pact{display:flex;gap:6px;justify-content:flex-end}
 @media(max-width:900px){.aiw{grid-template-columns:minmax(0,1fr)}.ain{display:none}#pfSel{display:block;flex:1;min-width:0}.aibar{flex-wrap:wrap}.aibar .search{flex-basis:100%}}
+/* 월간 마감 리포트 */
+.rph{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}.rph h1{margin:0 0 4px}
+.rpm{display:flex;align-items:center;gap:6px}.rpm b{font-size:17px;padding:0 6px;white-space:nowrap}
+.rpsum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--pan);margin-bottom:18px}
+.rpbar b{font:900 26px/1 Inter,sans-serif;color:var(--g)}.rpbar span{color:var(--mut)}.rpbar .pb{margin-top:8px}
+.rpdue{text-align:center;padding:8px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}.rpdue small{display:block;font-size:12px;color:var(--mut)}.rpdue b{display:block;font-size:17px}.rpdue span{font-size:13px;font-weight:800;color:var(--g)}
+.rpdue.soon span{color:#d97706}.rpdue.late span{color:#dc2626}
+.rptip{grid-column:1/-1;margin:0}
+.rpg{margin-bottom:16px}.rpg h2{font-size:14px;color:var(--mut);margin:0 0 8px}
+.rpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.rpc{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1.5px dashed var(--line);border-radius:14px;background:var(--bg);min-height:130px;transition:border-color .12s,background-color .12s}
+.rpc.ok{border-style:solid;border-color:color-mix(in srgb,#16a34a 45%,var(--line))}.rpc.late{border-color:#f3c4bb}
+.rpc.drop{border-color:var(--g);background:var(--gt);outline:3px solid var(--g)}
+.rpct{display:flex;justify-content:space-between;align-items:center;gap:8px}.rpct b{font-size:15px}
+.rpst{font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px;background:var(--pan);color:var(--mut);white-space:nowrap}
+.rpc.ok .rpst{background:#dcfce7;color:#15803d}.rpc.late .rpst{background:#fdeae6;color:#b91c1c}
+:root[data-theme=dark] .rpc.ok .rpst{background:#14532d;color:#bbf7d0}
+.rpopen{display:flex;gap:10px;align-items:center;text-align:left;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--pan);cursor:pointer;color:var(--ink);min-height:52px;transition:border-color .12s,transform .08s}
+.rpopen svg{width:26px;height:26px;color:var(--g);flex:none}.rpopen b{display:block;font-size:14px}.rpopen small{display:block;font-size:12px;color:var(--mut)}
+@media(hover:hover){.rpopen:hover{border-color:var(--g)}}.rpopen:active{transform:scale(.98)}
+.rpnone{margin:0;font-size:13px;color:var(--mut);flex:1}
+.rpup{align-self:flex-start;position:relative;display:inline-flex;align-items:center}
+.rpup:focus-within{outline:3px solid #2563eb;outline-offset:2px}
+.rpver{min-height:36px;width:auto}
+@media(max-width:760px){.rpsum{grid-template-columns:minmax(0,1fr)}.rpdue{text-align:left;display:flex;gap:10px;align-items:baseline}.rpgrid{grid-template-columns:minmax(0,1fr)}}
 /* 샘플 표시 */
 .smp{font-style:normal;font-size:11px;font-weight:800;color:#7c5a00;background:#ffefc2;border-radius:5px;padding:1px 6px;margin-right:4px;letter-spacing:.02em}
 .mkerr.smpn{background:#fff8e6;color:#6b5200}:root[data-theme=dark] .mkerr.smpn{background:#3a3220;color:#f3dfa5}
@@ -1207,6 +1232,12 @@ body.kb .tabbar{display:none}
  </section>
 
  <!-- 추진현황 -->
+ <section class="view" id="v-report">
+  <div class="rph"><div><h1>월간 마감 리포트</h1><p class="sub" style="margin:0">부서별 월 마감 대시보드를 한곳에서 봅니다. 담당자가 HTML 리포트를 올리면 바로 대시보드로 열립니다.</p></div>
+  <div class="rpm" id="rpMonth"></div></div>
+  <div id="rpBody"></div>
+ </section>
+
  <section class="view" id="v-progress">
   <h1>AX 추진현황</h1>
   <p class="sub">몇 개를 만들었는지보다 몇 개가 현장에 정착했는지, 시간을 얼마나 아꼈는지를 봅니다.</p>
@@ -1469,13 +1500,13 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic={home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',challenge:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',tools:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',ai:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',progress:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',learn:'<path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v6c3 2.5 9 2.5 12 0v-6"/>',rules:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',voice:'<path d="M4 5h16v11H9l-5 4z"/>'};
 document.querySelectorAll('form.askbox').forEach(f=>{const i=f.dataset.i;f.innerHTML=`<div class="atts" data-atts="${i}"></div><div class="ar"><label for="${i}" class="sr">물어보세요</label><textarea id="${i}" rows="1" placeholder="${f.dataset.ph}"></textarea><button class="send" type="submit" aria-label="보내기"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 11.5L21 3l-6.5 18-3.2-7.3z"/></svg></button></div><div class="ab"><button type="button" class="ib" data-plus="${i}" aria-label="기능 더보기" aria-haspopup="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="ib" data-attach="${i}" aria-label="파일 첨부"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11.5l-8.3 8.3a5 5 0 01-7-7L13 4.5a3.3 3.3 0 014.7 4.7l-8.3 8.3a1.7 1.7 0 01-2.4-2.4l7.6-7.6"/></svg></button><button type="button" class="mac" data-mac="${i}"><kbd>Alt</kbd>매크로</button></div>`});
-ic.spirit='<path d="M12 3l9 16H3z"/><path d="M12 9.5l3.6 6.5H8.4z"/>';ic.time='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';ic.box='<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>';ic.search='<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>';
-const menu=[['home','홈'],['spirit','서부 Core-Value'],['box','내 AX폴더'],['search','검색'],['challenge','AX 챌린지'],['time','시간 분석'],['tools','AX 툴 허브'],['ai','AI 업무도구'],['progress','AX 추진현황'],['learn','배움·사례'],['rules','AX 원칙'],['voice','열린 제안']];
+ic.report='<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 16v-3M12 16V9M16 16v-5"/>';ic.spirit='<path d="M12 3l9 16H3z"/><path d="M12 9.5l3.6 6.5H8.4z"/>';ic.time='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';ic.box='<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>';ic.search='<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>';
+const menu=[['home','홈'],['spirit','서부 Core-Value'],['box','내 AX폴더'],['search','검색'],['challenge','AX 챌린지'],['time','시간 분석'],['tools','AX 툴 허브'],['ai','AI 업무도구'],['progress','AX 추진현황'],['learn','배움·사례'],['report','월간 리포트'],['rules','AX 원칙'],['voice','열린 제안']];
 // 서부 가치관 기준 메뉴 구조: 기본 메뉴 + 5대 가치별 실천 메뉴
-const VG=[['정직','기본이다','#8cc0f5',0,['rules','progress']],['성실','자산이다','#5fd1ab',1,['learn']],['창의','미래이다','#f7b955',3,['challenge']],['도전','기회창출이다','#b0a8f5',4,['tools','ai']],['섬김','존중이다','#f59b9b',2,['voice']]];
+const VG=[['정직','기본이다','#8cc0f5',0,['rules','progress']],['성실','자산이다','#5fd1ab',1,['report','learn']],['창의','미래이다','#f7b955',3,['challenge']],['도전','기회창출이다','#b0a8f5',4,['tools','ai']],['섬김','존중이다','#f59b9b',2,['voice']]];
 const VTOP=['home','spirit','box','search'];
-const VMAP={rules:[0,1],progress:[0,0],time:[3,0],learn:[1,2],voice:[2,0],challenge:[3,0],tools:[4,1],ai:[4,1],onboard:[1,2]};
-const VWHY={rules:'AI를 쓸 때도 사실과 의견을 구분하고, 정보를 지키는 기준입니다.',progress:'정착률과 중단된 과제까지 숨기지 않고 공개합니다.',time:'내 시간을 정직하게 돌아보고, 더 좋은 방법을 찾을 곳을 고릅니다.',learn:'교육과 사례로 함께 배우고, 배운 것을 팀에 공유합니다.',voice:'직원의 목소리를 끝까지 듣고 응답합니다.',challenge:'더 좋은 방법을 고민해 문제로 정의하고 제안합니다.',tools:'AX 기반으로 일하는 방식을 바꾸는 도구를 함께 만듭니다.',ai:'반복업무는 AI 팀원에게 맡기고 더 가치 있는 일에 집중합니다.',onboard:'신입 직원이 교육에 적극 참여하고 빠르게 자리 잡도록 돕습니다.'};
+const VMAP={report:[1,0],rules:[0,1],progress:[0,0],time:[3,0],learn:[1,2],voice:[2,0],challenge:[3,0],tools:[4,1],ai:[4,1],onboard:[1,2]};
+const VWHY={report:'업무 결과를 매달 마감 리포트로 관련자 모두에게 투명하게 공유합니다.',rules:'AI를 쓸 때도 사실과 의견을 구분하고, 정보를 지키는 기준입니다.',progress:'정착률과 중단된 과제까지 숨기지 않고 공개합니다.',time:'내 시간을 정직하게 돌아보고, 더 좋은 방법을 찾을 곳을 고릅니다.',learn:'교육과 사례로 함께 배우고, 배운 것을 팀에 공유합니다.',voice:'직원의 목소리를 끝까지 듣고 응답합니다.',challenge:'더 좋은 방법을 고민해 문제로 정의하고 제안합니다.',tools:'AX 기반으로 일하는 방식을 바꾸는 도구를 함께 만듭니다.',ai:'반복업무는 AI 팀원에게 맡기고 더 가치 있는 일에 집중합니다.',onboard:'신입 직원이 교육에 적극 참여하고 빠르게 자리 잡도록 돕습니다.'};
 const mName=k=>(menu.find(m=>m[0]===k)||[,k])[1];
 const navA=(k,x='',g)=>`<a href="#${k}" data-k="${k}"${x}${g?` title="${g[0]}은 ${g[1]}"`:''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ic[k]}</svg>${mName(k)}${g?`<i class="vd" style="--c:${g[2]}" aria-hidden="true"></i>`:''}</a>`;
 const navHtml=x=>VTOP.map(k=>navA(k,x)).join('')+'<hr class="nsep">'+VG.map(g=>g[4].map(k=>navA(k,x,g)).join('')).join('');
@@ -2306,7 +2337,47 @@ function spiritV(){const tab=st.spTab||'val';
  $('#spBody').innerHTML=b}
 document.addEventListener('click',e=>{if(e.target.closest('[data-spposter]')){dlg(`<div class="spdlg"><div class="spdlgh"><h2>서부그룹 가치관 포스터</h2><div><button type="button" class="btn sm" data-spzoom="1">원본 크기</button><button class="btn sm" value="x">닫기</button></div></div><div class="spow" id="spow">${spPoster()}</div></div>`);$('#dlg').classList.add('wide');return}if(e.target.closest('[data-spzoom]')){const w=$('#spow');w.classList.toggle('z');e.target.textContent=w.classList.contains('z')?'화면에 맞추기':'원본 크기';return}const t=e.target.closest('[data-spt],[data-spv]');if(!t||!t.closest('#v-spirit'))return;if(t.dataset.spt)st.spTab=t.dataset.spt;else st.spv=+t.dataset.spv;save();spiritV()});
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.spg');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();st.spv=+t.dataset.spv;save();spiritV();const g=document.querySelector(`.spg[data-spv="${st.spv}"]`);g&&g.focus()}});
-const views={home,spirit:spiritV,time:timeV,onboard:onboardV,box:boxV,search:searchV,tune:tuneV,chat:chatV,challenge:challengeV,tools:toolsV,ai:aiV,progress:progV,learn:learnV,rules:rulesV,voice:voiceV};
+// ---- 월간 마감 리포트 (부서 담당자가 HTML 대시보드 업로드) ----
+const RP_DUE=5; // 다음 달 5일까지 제출
+const rpTeams=()=>PGRPf().filter(g=>g[0]!=='전사 공통'&&g[0]!=='경영진·공통').map(g=>[g[0],g[1]]);
+const ymOf=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+const ymAdd=(ym,n)=>{const [y,m]=ym.split('-').map(Number);return ymOf(new Date(y,m-1+n,1))};
+const ymLabel=ym=>{const [y,m]=ym.split('-');return `${y}년 ${+m}월`};
+const rpDue=ym=>{const [y,m]=ym.split('-').map(Number);return new Date(y,m,RP_DUE,23,59)};
+let rpYM=null,rpData={};
+const rpList=(ym,t)=>((rpData[ym]||{})[t]||[]);
+const rpCanUp=t=>canEdit()&&(!AX.live()||st.auth.user.role==='admin'||!st.auth.user.team||st.auth.user.team===t);
+async function rpLoad(ym){if(AX.live()){try{rpData[ym]=await AX.req('/reports?month='+ym)}catch(e){rpData[ym]=rpData[ym]||{}}}else rpData[ym]=(st.reports||{})[ym]||{}}
+async function reportV(){if(!rpYM)rpYM=ymAdd(ymOf(day0()),-1);await rpLoad(rpYM);rpRender()}
+function rpRender(){const ym=rpYM,G=rpTeams(),all=G.flatMap(g=>g[1]),done=all.filter(t=>rpList(ym,t).length),due=rpDue(ym),now=new Date(),dd=Math.ceil((due-now)/864e5),late=now>due;
+ $('#rpMonth').innerHTML=`<button type="button" class="cbtn" data-rpm="-1" aria-label="이전 달">‹</button><b>${ymLabel(ym)} 마감</b><button type="button" class="cbtn" data-rpm="1" aria-label="다음 달"${ym>=ymOf(day0())?' disabled':''}>›</button>`;
+ const pct=Math.round(done.length/all.length*100);
+ $('#rpBody').innerHTML=`<div class="rpsum"><div class="rpbar"><div><b>${done.length}</b><span> / ${all.length}개 팀 제출</span></div><div class="pb"><i style="width:${pct}%"></i></div></div>
+  <div class="rpdue${late?' late':dd<=3?' soon':''}"><small>제출 마감</small><b>${due.getMonth()+1}/${due.getDate()}(${'일월화수목금토'[due.getDay()]})</b><span>${late?'마감 지남':dd===0?'오늘 마감':`D-${dd}`}</span></div>
+  ${canEdit()?'<p class="note rptip">내 팀 칸에 HTML 파일을 끌어 놓거나 \'올리기\'를 누르면 바로 등록됩니다. 다시 올리면 새 버전으로 바뀝니다.</p>':'<p class="note rptip">담당자는 회사 이메일로 로그인하면 리포트를 올릴 수 있습니다.</p>'}</div>
+  ${G.map(([g,ts])=>`<div class="rpg"><h2>${esc(g)}</h2><div class="rpgrid">${ts.map(t=>{const L=rpList(ym,t),f=L[0],up=rpCanUp(t);
+   return `<div class="rpc${f?' ok':late?' late':''}"${up?` data-rpdrop="${esc(t)}"`:''}><div class="rpct"><b>${esc(t)}</b><span class="rpst">${f?'제출 완료':late?'미제출 · 마감 지남':'미제출'}</span></div>
+    ${f?`<button type="button" class="rpopen" data-rpview="${esc(t)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 16v-3M12 16V9M16 16v-5"/></svg><span><b>대시보드 열기</b><small>v${f.ver} · ${esc(tfWhen(f))}</small></span></button>`:`<p class="rpnone">${up?(matchMedia('(pointer:coarse)').matches?'올리기를 눌러 HTML 리포트를 고르세요':'HTML 리포트를 여기로 끌어 놓으세요'):'아직 올라온 리포트가 없습니다'}</p>`}
+    ${up?`<label class="btn sm rpup">${f?'새 버전 올리기':'올리기'}<input type="file" accept=".html,.htm" class="sr" data-rpin="${esc(t)}"></label>`:''}</div>`}).join('')}</div></div>`).join('')}`}
+async function rpUpload(t,file){const ym=rpYM;if(!/\.html?$/i.test(file.name)){toast('HTML 파일(.html)만 올릴 수 있습니다');return}if(file.size>TF_MAX){toast('20MB를 넘는 파일은 올릴 수 없습니다');return}
+ try{if(AX.live()){const fd=new FormData();fd.append('file',file,file.name);rpData[ym]=await (await AX.raw(`/reports/${ym}/${encodeURIComponent(t)}`,{method:'POST',body:fd})).json()}
+  else{const R=st.reports||(st.reports={}),M=R[ym]||(R[ym]={}),L=M[t]||[],meta={id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:file.name,size:file.size,ver:(L[0]?L[0].ver:0)+1,at:new Date().toISOString(),by:st.auth.user.email};
+   await tfIDB('readwrite',s=>s.put(file,meta.id));M[t]=[meta,...L].slice(0,6);for(const old of L.slice(5))try{await tfIDB('readwrite',s=>s.delete(old.id))}catch(e){}save();rpData[ym]=M}
+  rpRender();toast(`${t} ${ymLabel(ym)} 리포트를 올렸습니다`)}catch(e){toast(e.message||'올리지 못했습니다')}}
+const rpBlob=async f=>{if(AX.live())return (await AX.raw('/reports/file/'+encodeURIComponent(f.id))).blob();const b=await tfIDB('readonly',s=>s.get(f.id));if(!b)throw new Error('이 브라우저에 파일이 없습니다 (시연 모드는 올린 브라우저에서만 보입니다)');return b};
+async function rpView(t,vi=0){const ym=rpYM,L=rpList(ym,t),f=L[vi];if(!f)return;const done=rpTeams().flatMap(g=>g[1]).filter(x=>rpList(ym,x).length),i=done.indexOf(t),pv=done[i-1],nx=done[i+1];
+ try{const html=await (await rpBlob(f)).text();
+  dlg(`<div class="tfapp"><div class="spdlgh"><h2>${esc(t)} · ${ymLabel(ym)} 마감 <small>v${f.ver} · ${esc(tfWhen(f))}</small></h2><div>${L.length>1?`<select class="inp rpver" aria-label="버전 선택" data-rpvt="${esc(t)}">${L.map((x,j)=>`<option value="${j}"${j===vi?' selected':''}>v${x.ver} · ${esc(tfWhen(x))}</option>`).join('')}</select>`:''}${pv?`<button type="button" class="btn sm" data-rpview="${esc(pv)}" aria-label="이전 팀">‹ ${esc(pv)}</button>`:''}${nx?`<button type="button" class="btn sm" data-rpview="${esc(nx)}" aria-label="다음 팀">${esc(nx)} ›</button>`:''}<button type="button" class="btn sm" data-rpget="${esc(t)}" data-rpv="${vi}">파일 받기</button><button class="btn sm" value="x">닫기</button></div></div><iframe id="tfFrame" title="${esc(t)} ${ymLabel(ym)} 마감 리포트" sandbox="allow-scripts allow-popups allow-modals allow-downloads"></iframe><p class="note">부서가 올린 HTML은 서부AX와 분리된 안전한 창에서 열립니다.</p></div>`);
+  $('#dlg').classList.add('wide','full');$('#tfFrame').srcdoc=html}catch(e){toast(e.message)}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-rpm],[data-rpview],[data-rpget]');if(!b)return;const d=b.dataset;
+ if(d.rpm){rpYM=ymAdd(rpYM,+d.rpm);reportV()}
+ if(d.rpview)rpView(d.rpview);
+ if(d.rpget){const f=rpList(rpYM,d.rpget)[+d.rpv||0];if(!f)return;try{const bl=await rpBlob(f),u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=`${d.rpget}_${rpYM}_v${f.ver}.html`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}catch(err){toast(err.message)}}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.rpin&&t.files[0]){rpUpload(t.dataset.rpin,t.files[0]);t.value=''}if(t.dataset&&t.dataset.rpvt)rpView(t.dataset.rpvt,+t.value)});
+document.addEventListener('dragover',e=>{if(!hasFiles(e))return;const z=e.target.closest('[data-rpdrop]');if(z){e.preventDefault();e.dataTransfer.dropEffect='copy';z.classList.add('drop')}else if(e.target.closest('#v-report'))e.preventDefault()});
+document.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.closest('[data-rpdrop]');if(z&&!z.contains(e.relatedTarget))z.classList.remove('drop')});
+document.addEventListener('drop',e=>{if(!hasFiles(e))return;const z=e.target.closest('[data-rpdrop]');if(!z){if(e.target.closest('#v-report'))e.preventDefault();return}e.preventDefault();z.classList.remove('drop');const f=e.dataTransfer.files[0];if(f)rpUpload(z.dataset.rpdrop,f)});
+const views={home,report:reportV,spirit:spiritV,time:timeV,onboard:onboardV,box:boxV,search:searchV,tune:tuneV,chat:chatV,challenge:challengeV,tools:toolsV,ai:aiV,progress:progV,learn:learnV,rules:rulesV,voice:voiceV};
 function vBadge(k){const m=VMAP[k],sec=$('#v-'+k);if(!sec)return;let b=sec.querySelector('.vbadge');if(!m){b&&b.remove();return}
  const v=SPV[m[0]],q=v.p[m[1]];if(!b){b=document.createElement('a');b.className='vbadge';const h1=sec.querySelector('h1');h1.parentNode.insertBefore(b,h1)}
  b.href='#spirit';b.dataset.vgo=m[0];b.style.cssText=`--a:${v.c[0]};--b:${v.c[3]};--s:${v.c[2]}`;
