@@ -1,5 +1,14 @@
 # 서부AX 회사 서버 연결 안내
 
+> **지금 운영 방식 (2026-12): Vercel 서버**
+> - 서버 코드: `api/ax.js` (Vercel Functions). 화면의 `config.js` 가 `apiBase: '/api/ax'` 로 이 서버를 씁니다.
+> - 저장소: Vercel Blob **비공개** 스토어 `seobuax-data` (서울 icn1). 툴 목록·사용자·리포트 목록은 `data/*.json`, 올린 파일은 `files/<id>` 에 저장. 로그인한 임직원만 받을 수 있습니다.
+> - 로그인: `AX_ACCESS_CODE`(사내 접속코드) + @sbfeed.co.kr 메일. `RESEND_API_KEY`·`AX_MAIL_FROM`(예: `서부AX <noreply@feedsol.co.kr>`)을 넣으면 메일 인증코드 방식으로 바뀝니다.
+> - 관리자: `AX_ADMINS` 에 메일을 쉼표로. 관리자는 `GET /users`, `PUT /users/:email`(역할·팀·사용 중지)을 쓸 수 있습니다. 직원은 `POST /auth/profile {name, team}` 으로 내 이름·팀을 정합니다.
+> - 파일 한도: Vercel 함수 요청 한도 때문에 파일당 4MB.
+> - 상태 확인: `GET /api/ax/health`
+> - 아래 API 표와 권한 규칙은 그대로입니다. 사내 서버로 옮길 때는 같은 API를 구현하고 `config.js` 의 `apiBase` 만 바꾸면 됩니다.
+
 서부AX 화면(index.html)은 그대로 두고, **`config.js`의 `apiBase`에 회사 서버 주소를 넣으면** 로그인과 툴 허브 수정이 회사 서버로 연결됩니다.
 `apiBase`가 비어 있으면 시연 모드입니다. 시연 모드에서는 인증 코드에 아무 6자리나 넣어도 되고, 수정 내용은 각자 브라우저에만 저장됩니다.
 

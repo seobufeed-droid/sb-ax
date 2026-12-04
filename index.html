@@ -1509,7 +1509,7 @@ body.kb .tabbar{display:none}
    <b>사내 계정 로그인</b>
    <label for="lgE">회사 이메일</label>
    <div class="lge"><input id="lgE" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="아이디"><span id="lgD">@sbfeed.co.kr</span></div>
-   <div id="lgCW" hidden><label for="lgC">메일로 받은 인증 코드 6자리</label><input id="lgC" class="lgc" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></div>
+   <div id="lgCW" hidden><label for="lgC" id="lgCL">메일로 받은 인증 코드 6자리</label><input id="lgC" class="lgc" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></div>
    <p class="lmsg" id="lgMsg" role="status"></p>
    <button class="btn pri" id="lgBtn" type="submit" style="width:100%;min-height:50px;font-size:16px">인증 코드 받기</button>
   </form>
@@ -1919,7 +1919,7 @@ const CI={seobu:['brand/ci-seobu.png','서부사료(주)'],feedsol:['brand/ci-fe
 const tCover=t=>{const a=TAPP[t[0]];if(!a||!a.ci)return '';const c=CI[a.ci];return `<div class="tcov ci-${a.ci}"><img src="${c[0]}" alt="${c[1]}" loading="lazy" decoding="async">${a.priv?'<span class="tpriv" title="회사 내부 자료라 사내 서버에서만 열립니다">사내 전용</span>':''}</div>`};
 async function tappOpen(name){const a=TAPP[name];if(!a||!a.u)return false;
  let ok=true;if(a.priv){try{const r=await fetch(a.u,{method:'HEAD',cache:'no-store'});ok=r.ok&&/html/.test(r.headers.get('content-type')||'')}catch(e){ok=false}}
- if(!ok){dlg(`<h2>${esc(name)}</h2><p>회사 내부 수치가 들어 있는 툴이라 공개 서버에는 올리지 않았습니다.</p><p class="note">사내 서버에 연결되면 로그인한 임직원에게 바로 열립니다. 지금 보려면 마케팅팀에 요청해 주세요.</p><div class="acts2"><button class="btn" value="x">닫기</button></div>`);return true}
+ if(!ok){dlg(`<h2>${esc(name)}</h2>${AX.live()?`<p>회사 내부 자료라 공개 저장소에는 두지 않습니다. 아직 서버에 HTML 파일이 올라가지 않았습니다.</p><p class="note">${canEdit()?'툴 허브에서 이 툴의 <b>수정</b>을 눌러 HTML 파일을 끌어 넣으면, 비공개 저장소에 올라가 로그인한 임직원에게만 열립니다.':'마케팅팀이 파일을 올리면 바로 열립니다.'}</p>`:`<p>회사 내부 수치가 들어 있는 툴이라 공개 서버에는 올리지 않았습니다.</p><p class="note">사내 서버에 연결되면 로그인한 임직원에게 바로 열립니다. 지금 보려면 마케팅팀에 요청해 주세요.</p>`}<div class="acts2"><button class="btn" value="x">닫기</button></div>`);return true}
  dlg(`<div class="tfapp"><div class="spdlgh"><h2>${esc(name)}${a.priv?' <small>사내 전용</small>':''}</h2><div><a class="btn sm" href="${a.u}" target="_blank" rel="noopener">새 창</a><button class="btn sm" value="x">닫기</button></div></div><iframe id="tfFrame" title="${esc(name)}" src="${a.u}"></iframe></div>`);
  $('#dlg').classList.add('wide','full');return true}
 const grpTeams={마케팅:['마케팅팀'],영업:SALES,생산:['생산본부','생산공무팀'],품질:['품질경영팀'],'R&D':['연구개발팀'],경영지원:['경영기획팀','재무팀','구매팀','사업지원/법무팀','전산팀']};
@@ -2424,7 +2424,7 @@ function rpRender(){const ym=rpYM,G=rpTeams(),all=G.flatMap(g=>g[1]),done=all.fi
    return `<div class="rpc${f?' ok':late?' late':''}"${up?` data-rpdrop="${esc(t)}"`:''}><div class="rpct"><b>${esc(t)}</b><span class="rpst">${f?'제출 완료':late?'미제출 · 마감 지남':'미제출'}</span></div>
     ${f?`<button type="button" class="rpopen" data-rpview="${esc(t)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 16v-3M12 16V9M16 16v-5"/></svg><span><b>대시보드 열기</b><small>v${f.ver} · ${esc(tfWhen(f))}</small></span></button>`:`<p class="rpnone">${up?(matchMedia('(pointer:coarse)').matches?'올리기를 눌러 HTML 리포트를 고르세요':'HTML 리포트를 여기로 끌어 놓으세요'):'아직 올라온 리포트가 없습니다'}</p>`}
     ${up?`<label class="btn sm rpup">${f?'새 버전 올리기':'올리기'}<input type="file" accept=".html,.htm" class="sr" data-rpin="${esc(t)}"></label>`:''}</div>`}).join('')}</div></div>`).join('')}`}
-async function rpUpload(t,file){const ym=rpYM;if(!/\.html?$/i.test(file.name)){toast('HTML 파일(.html)만 올릴 수 있습니다');return}if(file.size>TF_MAX){toast('20MB를 넘는 파일은 올릴 수 없습니다');return}
+async function rpUpload(t,file){const ym=rpYM;if(!/\.html?$/i.test(file.name)){toast('HTML 파일(.html)만 올릴 수 있습니다');return}if(file.size>TF_MAX()){toast(TF_MAXL()+'를 넘는 파일은 올릴 수 없습니다');return}
  try{if(AX.live()){const fd=new FormData();fd.append('file',file,file.name);rpData[ym]=await (await AX.raw(`/reports/${ym}/${encodeURIComponent(t)}`,{method:'POST',body:fd})).json()}
   else{const R=st.reports||(st.reports={}),M=R[ym]||(R[ym]={}),L=M[t]||[],meta={id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:file.name,size:file.size,ver:(L[0]?L[0].ver:0)+1,at:new Date().toISOString(),by:st.auth.user.email};
    await tfIDB('readwrite',s=>s.put(file,meta.id));M[t]=[meta,...L].slice(0,6);for(const old of L.slice(5))try{await tfIDB('readwrite',s=>s.delete(old.id))}catch(e){}save();rpData[ym]=M}
@@ -2626,13 +2626,16 @@ $('#enter').addEventListener('click',()=>{$('#login').hidden=true;focusTop();$('
 // ---- 로그인 (회사 이메일 + 인증 코드) ----
 $('#lgD').textContent='@'+CFG.emailDomain;
 let lgStep=1;
-const lgReset=()=>{lgStep=1;$('#lgCW').hidden=true;$('#lgC').value='';$('#lgBtn').textContent='인증 코드 받기';$('#lgE').disabled=false};
+let lgMode='code';
+const lgReset=()=>{lgStep=1;lgMode='code';$('#lgCW').hidden=true;$('#lgC').value='';$('#lgCL').textContent='메일로 받은 인증 코드 6자리';const ci=$('#lgC');ci.inputMode='numeric';ci.maxLength=6;ci.placeholder='000000';ci.autocomplete='one-time-code';ci.type='text';$('#lgBtn').textContent='인증 코드 받기';$('#lgE').disabled=false};
 const loginOpen=msg=>{lgReset();$('#lgMsg').textContent=msg||(AX.live()?'':'회사 서버 연결 전 시연 모드: 코드 받기 후 아무 6자리 숫자를 넣으면 됩니다.');$('#login').hidden=false;$('#lgE').focus()};
 $('#lgF').addEventListener('submit',async e=>{e.preventDefault();const id=$('#lgE').value.trim().replace(/@.*$/,'').toLowerCase(),email=id+'@'+CFG.emailDomain,m=$('#lgMsg'),b=$('#lgBtn');
  if(!/^[a-z0-9._-]{2,40}$/.test(id)){m.textContent='회사 이메일 아이디를 정확히 입력해 주세요 (@ 앞부분).';$('#lgE').focus();return}
  b.disabled=true;
- try{if(lgStep===1){await AX.requestCode(email);lgStep=2;$('#lgCW').hidden=false;$('#lgE').disabled=true;b.textContent='로그인';m.textContent=AX.live()?email+' 로 인증 코드를 보냈습니다. 10분 안에 입력해 주세요.':'시연 모드: 아무 6자리 숫자를 넣으세요.';$('#lgC').focus()}
-  else{const c=$('#lgC').value.trim();if(!/^\d{6}$/.test(c)){m.textContent='인증 코드 6자리 숫자를 넣어 주세요.';return}
+ try{if(lgStep===1){const rq=await AX.requestCode(email);lgMode=rq&&rq.mode==='access'?'access':'code';lgStep=2;$('#lgCW').hidden=false;$('#lgE').disabled=true;b.textContent='로그인';
+   if(lgMode==='access'){const ci=$('#lgC');$('#lgCL').textContent='사내 접속코드';ci.inputMode='text';ci.maxLength=40;ci.placeholder='AX 전략본부에서 받은 접속코드';ci.autocomplete='off';ci.type='password';m.textContent='사내 접속코드를 입력해 주세요. 코드는 AX 전략본부에서 안내합니다.'}
+   else m.textContent=AX.live()?email+' 로 인증 코드를 보냈습니다. 10분 안에 입력해 주세요.':'시연 모드: 아무 6자리 숫자를 넣으세요.';$('#lgC').focus()}
+  else{const c=$('#lgC').value.trim();if(lgMode==='access'?c.length<4:!/^\d{6}$/.test(c)){m.textContent=lgMode==='access'?'사내 접속코드를 넣어 주세요.':'인증 코드 6자리 숫자를 넣어 주세요.';return}
    const r=await AX.verify(email,c);st.auth={token:r.token,user:r.user};st.in=true;save();$('#login').hidden=true;focusTop();$('#firstPage').hidden=true;lgReset();meV();loadTools();if(!location.hash||location.hash==='#intro')location.hash='home';else route();toast((r.user.name||id)+'님, 로그인했습니다')}}
  catch(err){m.textContent=err.message}finally{b.disabled=false}});
 function meV(){const u=st.auth&&st.auth.user,i=u?(u.name||u.email)[0].toUpperCase():'?',
@@ -2654,7 +2657,7 @@ function toolDlg(o){const nw=!o;o=o||{n:'',x:'',g:[st.dept],s:'PoC',p:20,h:0,m:(
   <div class="two"><div class="fld"><label for="eM">만든 곳</label><input class="inp" id="eM" value="${esc(o.m||'')}" maxlength="40"></div>
   <div class="fld"><label for="eU">주간 사용자 (명)</label><input class="inp" id="eU" type="number" min="0" max="999" value="${+o.u||0}"></div></div>
   <div class="fld"><label for="eL">툴 주소 (열기 버튼이 이동할 곳)</label><input class="inp" id="eL" type="url" value="${esc(o.url||'')}" placeholder="https://"></div>
-  <div class="fld"><span class="flbl">툴 파일 · 자료</span><label class="tfdrop" id="tfDrop"><input type="file" id="tfIn" multiple accept="${TF_ACCEPT}" class="sr"><b>파일을 여기로 끌어 놓거나 눌러서 고르세요</b><span>HTML은 툴 화면으로 열리고, 엑셀·PPT·워드·한글·PDF는 자료로 올라갑니다. 파일당 20MB, 같은 이름이면 새 버전으로 바뀝니다.</span></label><div class="tflist" id="tfList"></div></div>
+  <div class="fld"><span class="flbl">툴 파일 · 자료</span><label class="tfdrop" id="tfDrop"><input type="file" id="tfIn" multiple accept="${TF_ACCEPT}" class="sr"><b>파일을 여기로 끌어 놓거나 눌러서 고르세요</b><span>HTML은 툴 화면으로 열리고, 엑셀·PPT·워드·한글·PDF는 자료로 올라갑니다. 파일당 ${TF_MAXL()}, 같은 이름이면 새 버전으로 바뀝니다.</span></label><div class="tflist" id="tfList"></div></div>
   <fieldset class="tdg"><legend>쓰는 부서</legend>${depts.map(d=>`<label class="chk"><input type="checkbox" name="eG" value="${esc(d)}"${(o.g||[]).includes(d)?' checked':''}>${esc(d)}</label>`).join('')}</fieldset>
   <fieldset class="tdg"><legend>툴 허브에 보일 팀</legend>${allTeams().map(t=>`<label class="chk"><input type="checkbox" name="eT" value="${esc(t)}"${tm.includes(t)?' checked':''}>${t===ALL?'전사 공통':esc(t)}</label>`).join('')}</fieldset>
   <label class="chk"><input type="checkbox" id="eF"${o.f?' checked':''}>현장 직원이 만든 툴</label>
@@ -2684,7 +2687,7 @@ async function toolSave(){const w=$('.tdf'),id=w.dataset.tid,old=id?toolById(id)
  catch(err){msg.textContent=err.message;b.disabled=false}}
 // ---- 툴 파일 (HTML · 엑셀 · PPT · 워드 · 한글 · PDF) ----
 const TF_EXT={html:'HTML',htm:'HTML',xlsx:'엑셀',xls:'엑셀',xlsm:'엑셀',csv:'엑셀',pptx:'PPT',ppt:'PPT',docx:'워드',doc:'워드',hwp:'한글',hwpx:'한글',pdf:'PDF'};
-const TF_ACCEPT=Object.keys(TF_EXT).map(x=>'.'+x).join(','),TF_MAX=20*1024*1024;
+const TF_ACCEPT=Object.keys(TF_EXT).map(x=>'.'+x).join(','),TF_MAX=()=>AX.live()?4.4*1024*1024:20*1024*1024,TF_MAXL=()=>AX.live()?'4MB':'20MB';
 const tfExt=n=>(String(n).split('.').pop()||'').toLowerCase(),tfKind=n=>['html','htm'].includes(tfExt(n))?'app':'doc';
 const tfSize=b=>b>=1048576?(b/1048576).toFixed(1)+'MB':Math.max(1,Math.round(b/1024))+'KB';
 const tfWhen=f=>{const d=new Date(f.at);return `${d.getMonth()+1}/${d.getDate()} · ${(f.by||'').split('@')[0]}`};
@@ -2692,7 +2695,7 @@ let tfQueue=[];
 const tfDB=()=>new Promise((res,rej)=>{const q=indexedDB.open('seobuAXfiles',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
 const tfIDB=async(mode,fn)=>{const db=await tfDB();return new Promise((res,rej)=>{const tx=db.transaction('f',mode),q=fn(tx.objectStore('f'));tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>rej(tx.error)})};
 const tfSync=sv=>{if(toolsDB){const i=toolsDB.findIndex(t=>t.id===sv.id);if(i>-1)toolsDB[i]=sv;else toolsDB.unshift(sv)}};
-const tfCheck=f=>!TF_EXT[tfExt(f.name)]?`${f.name}: 올릴 수 없는 형식입니다 (HTML·엑셀·PPT·워드·한글·PDF만)`:f.size>TF_MAX?`${f.name}: 20MB를 넘습니다`:f.size===0?`${f.name}: 빈 파일입니다`:'';
+const tfCheck=f=>!TF_EXT[tfExt(f.name)]?`${f.name}: 올릴 수 없는 형식입니다 (HTML·엑셀·PPT·워드·한글·PDF만)`:f.size>TF_MAX()?`${f.name}: ${TF_MAXL()}를 넘습니다`:f.size===0?`${f.name}: 빈 파일입니다`:'';
 Object.assign(AX,{
  async raw(path,o={}){const a=st.auth&&st.auth.token,r=await fetch(CFG.apiBase.replace(/\/$/,'')+path,{method:o.method||'GET',credentials:'include',headers:a?{Authorization:'Bearer '+a}:{},body:o.body});
   if(r.status===401){st.auth=null;save();meV();throw new Error('로그인이 만료되었습니다. 다시 로그인해 주세요')}

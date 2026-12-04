@@ -1,0 +1,10 @@
+{
+  "name": "sb-ax",
+  "private": true,
+  "type": "module",
+  "description": "서부AX — 서부사료 사내 AI·업무 플랫폼 (정적 화면 + Vercel Functions 서버)",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@vercel/blob": "latest"
+  }
+}
