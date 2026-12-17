@@ -1,5 +1,6 @@
-// 서부AX — 물어보세요 → Gemini 중계 (Vercel Serverless Function)
-// 필요한 환경변수: GEMINI_API_KEY
+// 서부AX — 물어보세요 → Gemini·Claude 중계 (Vercel Serverless Function)
+// 환경변수: GEMINI_API_KEY (빠른 답변·깊은 분석), ANTHROPIC_API_KEY (최신 모델 = Claude, Gemini 장애 시 예비)
+// 선택: CLAUDE_MODEL (기본 claude-sonnet-5-5)
 // 선택: GEMINI_MODEL_FLASH, GEMINI_MODEL_PRO, GEMINI_MODEL_NEW (기본값은 아래)
 // API 키는 서버에만 두고 브라우저로 보내지 않습니다.
 // AX_SECRET 이 있으면 서부AX에 로그인한 임직원만 쓸 수 있습니다 (공개 사이트에서 키 남용 방지).
@@ -19,8 +20,9 @@ function loggedIn(req) {
 const MODELS = {
   flash: process.env.GEMINI_MODEL_FLASH || 'gemini-3.5-flash',
   pro: process.env.GEMINI_MODEL_PRO || 'gemini-3.1-pro-preview',
-  neo: process.env.GEMINI_MODEL_NEW || 'gemini-3.7-flash',
+  neo: 'claude',
 };
+const CLAUDE = process.env.CLAUDE_MODEL || 'claude-sonnet-5-5';
 const FALLBACK = ['gemini-flash-latest', 'gemini-3.5-flash'];
 
 const BASE = '너는 서부사료(주) 사내 AX 플랫폼 "서부AX"의 AI다. 한국어로 답한다.';
@@ -28,8 +30,8 @@ const BASE = '너는 서부사료(주) 사내 AX 플랫폼 "서부AX"의 AI다. 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
   if (!loggedIn(req)) return res.status(401).json({ error: '로그인하면 AI 답변을 받을 수 있습니다' });
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) return res.status(503).json({ error: 'AI 키가 아직 연결되지 않았습니다' });
+  const key = process.env.GEMINI_API_KEY, akey = process.env.ANTHROPIC_API_KEY;
+  if (!key && !akey) return res.status(503).json({ error: 'AI 키가 아직 연결되지 않았습니다' });
 
   const b = req.body || {};
   const q = String(b.q || '').slice(0, 40000);
@@ -60,6 +62,38 @@ export default async function handler(req, res) {
   }
   contents.push({ role: 'user', parts });
 
+  // ---- Claude ----
+  const askClaude = async () => {
+    const msgs = [];
+    for (const c of contents) {
+      const role = c.role === 'model' ? 'assistant' : 'user', text = c.parts.map(p => p.text || '').join('\n').trim();
+      if (!text) continue;
+      if (msgs.length && msgs[msgs.length - 1].role === role) msgs[msgs.length - 1].content += '\n\n' + text; else msgs.push({ role, content: text });
+    }
+    while (msgs.length && msgs[0].role !== 'user') msgs.shift();
+    const yurl = /^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(yt) ? yt : '';
+    if (yurl && msgs.length) msgs[msgs.length - 1].content += `\n\n(참고 유튜브 링크: ${yurl} — 이 모델은 영상을 직접 볼 수 없습니다)`;
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'x-api-key': akey, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+      body: JSON.stringify({ model: CLAUDE, max_tokens: 4096, system: sys, messages: msgs }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      const m = j?.error?.message || '';
+      throw new Error(r.status === 401 ? 'Claude 키가 올바르지 않습니다' : r.status === 429 ? 'AI 사용량 한도에 걸렸습니다. 잠시 후 다시 시도해 주세요' : 'Claude 답변을 받지 못했습니다' + (m ? ` (${m.slice(0, 120)})` : ''));
+    }
+    return (j.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
+  };
+  const viaClaude = async note => {
+    try { const text = await askClaude(); return res.status(200).json({ text: (text || '답변을 만들지 못했습니다.') + (note || ''), model: CLAUDE }); }
+    catch (e) { return res.status(502).json({ error: e.message || 'Claude에 연결하지 못했습니다' }); }
+  };
+  if (model === 'claude' || !key) {
+    if (!akey) return res.status(503).json({ error: 'Claude 키가 아직 연결되지 않았습니다' });
+    return viaClaude();
+  }
+
   const call = m => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
@@ -77,11 +111,13 @@ export default async function handler(req, res) {
         : r.status === 403 ? 'AI 키에 이 모델 사용 권한이 없습니다'
         : r.status === 429 ? 'AI 사용량 한도에 걸렸습니다. 잠시 후 다시 시도해 주세요'
         : 'AI 답변을 받지 못했습니다' + (m ? ` (${m.slice(0, 120)})` : '');
+      if (akey && r.status !== 429) return viaClaude('\n\n_(Gemini 연결 문제로 Claude가 대신 답했습니다)_');
       return res.status(502).json({ error: why });
     }
     const text = (j.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('');
     return res.status(200).json({ text: text || '답변을 만들지 못했습니다. 질문을 바꿔 다시 물어봐 주세요.', model: used });
   } catch (e) {
+    if (akey) return viaClaude('\n\n_(Gemini 연결 문제로 Claude가 대신 답했습니다)_');
     return res.status(502).json({ error: 'Gemini에 연결하지 못했습니다' });
   }
 }
