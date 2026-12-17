@@ -2101,9 +2101,9 @@ async function ask(q,ex={}){
  if(location.hash!=='#chat')location.hash='chat';else chatV();
  let reply;
  try{
-  const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:q+(ex.text||''),yt:ex.yt||'',events:c.mode==='사내'?events.map(e=>e[0]+' '+e[1]+' '+e[2]).join('\n'):'',mode:c.mode,model:st.model,dept:st.dept,history:hist,tone:T.tone,name:T.name,guide:c.mode==='사내'?T.guide:''})});
-  const j=r.ok&&(r.headers.get('content-type')||'').includes('json')?await r.json():null;
-  if(j&&j.text)reply={r:'a',t:j.text};else throw 0;
+  const tk=st.auth&&st.auth.token,r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json',...(tk?{Authorization:'Bearer '+tk}:{})},body:JSON.stringify({q:q+(ex.text||''),yt:ex.yt||'',events:c.mode==='사내'?events.map(e=>e[0]+' '+e[1]+' '+e[2]).join('\n'):'',mode:c.mode,model:st.model,dept:st.dept,history:hist,tone:T.tone,name:T.name,guide:c.mode==='사내'?T.guide:''})});
+  const j=(r.headers.get('content-type')||'').includes('json')?await r.json().catch(()=>null):null;
+  if(r.ok&&j&&j.text)reply={r:'a',t:j.text};else if(j&&j.error&&AX.live())reply={r:'a',html:1,t:`<b>${esc(j.error)}</b>${r.status===401?'<br>왼쪽 아래 <b>로그인</b>을 눌러 회사 메일로 로그인해 주세요.':''}`};else throw 0;
  }catch(e){
   const m=matches(q);
   const evAns=/일정/.test(q)?`<br><br><b>참고로 서부AX에 등록된 일정입니다.</b><br>${events.map(e=>{const d=new Date(e[0]+'T00:00:00');return `• ${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]}) ${esc(e[1])} · ${esc(e[2])}`}).join('<br>')}`:'';
