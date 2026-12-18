@@ -1080,6 +1080,26 @@ body.kb .tabbar{display:none}
  /* 하단 탭과 겹치지 않게 */
  main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 }
+
+/* 첫 화면 질문창: Gemini·Claude 선택 */
+.ldask{margin-top:48px;border-radius:18px;padding:8px 8px 8px 8px;background:rgba(143,196,255,.08);border:1px solid rgba(143,196,255,.3);display:flex;align-items:center;gap:10px;transition:border-color .15s,background .15s;backdrop-filter:blur(6px)}
+.ldask:focus-within{border-color:rgba(143,196,255,.75);background:rgba(143,196,255,.12)}
+.ldai{display:flex;flex:none;padding:3px;border-radius:12px;background:rgba(3,16,39,.55);border:1px solid rgba(255,255,255,.12)}
+.ldai button{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 13px;border:0;border-radius:9px;background:none;color:#9fb3d8;font:600 14px inherit;cursor:pointer;transition:background .15s,color .15s}
+.ldai button.on{background:#e9f1ff;color:#031027}
+.ldai button:focus-visible,.ldgo:focus-visible{outline:2px solid #8fc4ff;outline-offset:2px}
+.ldai i{width:9px;height:9px;border-radius:50%;flex:none}
+.ldai .dg{background:conic-gradient(#4285f4 0 25%,#34a853 0 50%,#fbbc05 0 75%,#ea4335 0)}
+.ldai .dc{background:#d97757}
+.ldin{flex:1;min-width:0;display:flex}
+.ldin input{flex:1;min-width:0;background:none;border:0;outline:0;color:#eaf1ff;font-size:17px;padding:0 6px;min-height:44px}
+.ldin input::placeholder{color:#8ea6cf}
+.ldgo{width:46px;height:46px;flex:none;border:0;border-radius:13px;background:#8fc4ff;display:grid;place-items:center;cursor:pointer;transition:transform .12s,background .15s}
+.ldgo:hover{background:#a9d2ff}.ldgo:active{transform:scale(.95)}
+.ldaih{margin:10px 4px 0;font-size:13.5px;color:#8ea6cf}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:600px){.ldask{flex-wrap:wrap;gap:6px;margin-top:36px}.ldai{width:100%}.ldai button{flex:1;justify-content:center}.ldin{order:2}.ldgo{order:3;width:44px;height:44px}.ldin input{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.ldask,.ldai button,.ldgo{transition:none}}
 </style>
 </head>
 <body>
@@ -1455,7 +1475,7 @@ body.kb .tabbar{display:none}
 <h1 style="margin: 18px 0 0; font-size: 76px; line-height: 1.12; letter-spacing: -0.035em; font-weight: 900; color: #ffffff">서부사료 사내<br>AI &amp; 업무 플랫폼,<br><span style="color: #8fc4ff">서부AX</span></h1>
 <p style="margin: 26px 0 0; font-size: 21px; line-height: 1.6; color: #c9d8f5; font-weight: 300">현장의 문제를 직원이 직접 정의하고, AI로 풀고, 정착한 툴을 전사가 함께 씁니다.</p>
 <div style="display: flex; gap: 12px; margin-top: 40px; flex-wrap: wrap"><a href="#" data-enter="1" style="min-height: 60px; padding: 0 34px; border-radius: 10px; background: #ffffff; color: #031027; font-size: 18px; font-weight: 700; display: inline-flex; align-items: center">서부AX 시작하기</a><a href="#" data-ld="feat" style="min-height: 60px; padding: 0 34px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.5); color: #ffffff; font-size: 18px; font-weight: 500; display: inline-flex; align-items: center">둘러보기</a></div>
-<div style="margin-top: 48px; border-radius: 16px; padding: 14px 14px 14px 22px; background: rgba(143,196,255,0.08); border: 1px solid rgba(143,196,255,0.3); display: flex; align-items: center; gap: 12px"><span style="flex: 1; font-size: 17px; color: #b3c6ea">이번 달 회사 주요 일정을 알려주세요.</span><span style="font-size: 13px; color: #c9d8f5; border: 1px solid rgba(255,255,255,0.3); border-radius: 12px; padding: 3px 10px">Gemini</span><span style="width: 44px; height: 44px; border-radius: 12px; background: #8fc4ff; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="#031027" aria-hidden="true"><path d="M3 11.5L21 3l-6.5 18-3.2-7.3z"/></svg></span></div>
+<form class="ldask" id="ldAsk" autocomplete="off"><div class="ldai" role="radiogroup" aria-label="답할 AI 고르기"><button type="button" role="radio" class="on" aria-checked="true" data-ai="flash"><i class="dg" aria-hidden="true"></i>Gemini</button><button type="button" role="radio" aria-checked="false" data-ai="neo"><i class="dc" aria-hidden="true"></i>Claude</button></div><label class="ldin"><span class="sr">질문</span><input id="ldQ" type="text" placeholder="이번 달 회사 일정을 알려주세요." maxlength="300" enterkeyhint="send"></label><button type="submit" class="ldgo" aria-label="물어보기"><svg width="20" height="20" viewBox="0 0 24 24" fill="#031027" aria-hidden="true"><path d="M3 11.5L21 3l-6.5 18-3.2-7.3z"/></svg></button></form><p class="ldaih" id="ldAiH">Gemini · 빠르고 가벼운 답변, 일정·규정 찾기에 좋아요</p>
 </div>
 </div>
 </section>
@@ -2518,7 +2538,7 @@ function route(){
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));
  const nk=k==='chat'?'home':k==='onboard'?'tools':k==='time'?'challenge':k;
  document.querySelectorAll('#nav a').forEach(a=>{const on=a.dataset.k===nk;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
- views[k]();vBadge(k);prevV();tabV(nk);window.scrollTo(0,0);pcPlace(k);
+ views[k]();vBadge(k);prevV();tabV(nk);window.scrollTo(0,0);pcPlace(k);if(k==='home'&&st.pendQ)setTimeout(pendFill,60);
 }
 window.addEventListener('hashchange',route);
 // ---- PC: 개인/사내 전환을 위쪽 막대로, 검색 단축키 ----
@@ -2828,6 +2848,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tedit],[da
 document.addEventListener('change',e=>{if(e.target.id==='hubEd'){st.hubEdit=e.target.checked;save();toolsV()}});
 $('#firstPage').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();if(a.dataset.ld){const t=$('#ld-'+a.dataset.ld);t&&$('#firstPage').scrollTo({top:t.offsetTop-10,behavior:'smooth'})}if(a.dataset.enter){if(st.in){$('#firstPage').hidden=true;location.hash='home'}else{$('#login').hidden=false;$('#enter').focus()}}});
 const showLanding=()=>{$('#firstPage').hidden=false;$('#firstPage').scrollTop=0};
+// 첫 화면 질문창: AI 고르고 물어보면 로그인 뒤 홈 질문창에 그대로 이어짐
+const LDAI={flash:'Gemini · 빠르고 가벼운 답변, 일정·규정 찾기에 좋아요',neo:'Claude · 긴 문서 정리와 보고서·메일 글쓰기에 강해요'};
+const ldAiSet=k=>{document.querySelectorAll('#ldAsk .ldai button').forEach(b=>{const on=b.dataset.ai===k;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});$('#ldAiH').textContent=LDAI[k]||LDAI.flash};
+ldAiSet(st.model==='neo'?'neo':'flash');
+$('#ldAsk').addEventListener('click',e=>{const b=e.target.closest('.ldai button');if(!b)return;st.model=b.dataset.ai;save();ldAiSet(b.dataset.ai);try{topV()}catch(x){}});
+$('#ldAsk').addEventListener('keydown',e=>{const b=e.target.closest('.ldai button');if(!b||!/^Arrow(Left|Right)$/.test(e.key))return;e.preventDefault();const o=b.parentNode.querySelector(`button:not([data-ai="${b.dataset.ai}"])`);o.click();o.focus()});
+$('#ldAsk').addEventListener('submit',e=>{e.preventDefault();const q=$('#ldQ').value.trim()||$('#ldQ').placeholder;st.pendQ=q;save();
+ if(st.in){$('#firstPage').hidden=true;location.hash='home';setTimeout(pendFill,80)}else{$('#login').hidden=false;$('#enter').focus()}});
+function pendFill(){if(!st.pendQ||!st.in)return;const i=$('#askI');if(!i)return;i.value=st.pendQ;st.pendQ='';save();i.dispatchEvent(new Event('input',{bubbles:true}));i.focus();toast(((models.find(m=>m[0]===st.model)||models[0])[2])+'로 물어볼 준비가 됐어요. 보내기를 누르세요')}
+
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#plusM').hidden=true;$('#kbM').hidden=true}});
 // ---- 앱 설치 ----
 let instEvt=null;
