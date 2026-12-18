@@ -1053,6 +1053,33 @@ body.kb .tabbar{display:none}
 }
 @media (min-width:1100px) and (prefers-reduced-motion:reduce){.topbar,.card,.happ{transition:none}}
 .ldfig .ldbody{transform-box:fill-box;transform-origin:50% 100%;animation:ldBreath 5.5s ease-in-out infinite}@keyframes ldBreath{50%{transform:scaleY(1.006) rotate(.25deg)}}@media (prefers-reduced-motion:reduce){.ldfig .ldbody{animation:none}}
+
+/* ===== 모바일 최적화 (한 손 조작·짧은 스크롤) ===== */
+@media (max-width:760px){
+ /* 홈: 개인/사내 전환을 인사말 오른쪽으로 */
+ #v-home .hub{position:relative}
+ #v-home .hub>.mode{position:absolute;right:0;top:12px;margin:0;z-index:1}
+ #v-home .hub>.mode button{min-height:36px;padding:0 13px;font-size:13.5px}
+ #v-home .hello{margin-top:14px;padding-right:118px}
+ .hsub{font-size:14px}
+ /* 오늘의 Core-Value: 두 줄까지만 */
+ .today .tdb>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ /* 모델 선택: 한 줄 가로 스크롤 */
+ .models{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px -16px 0;padding:2px 16px 4px;scroll-padding:0 16px}
+ .models::-webkit-scrollbar{display:none}
+ .models .mdl{flex:none}
+ /* 시세 카드: 묶음마다 옆으로 넘기기 */
+ .mkgrid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:0 16px 6px;scroll-padding:0 16px;gap:8px}
+ .mkgrid::-webkit-scrollbar{display:none}
+ .mkgrid>*{flex:0 0 calc(50% - 22px);min-width:150px;scroll-snap-align:start}
+ /* 열린 제안: 입력 → 목록 한 줄로 */
+ #v-voice .grid2{grid-template-columns:minmax(0,1fr)!important}
+ /* 본문 제목 간격 */
+ .view>h1{font-size:24px;margin-top:6px}
+ .view>.sub{font-size:14.5px;line-height:1.55}
+ /* 하단 탭과 겹치지 않게 */
+ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 <body>
