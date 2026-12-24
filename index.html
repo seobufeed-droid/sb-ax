@@ -1158,13 +1158,42 @@ body.kb .tabbar{display:none}
 .sgr{display:grid;grid-template-columns:minmax(120px,1.2fr) minmax(80px,2fr) 120px 52px minmax(120px,1fr);gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:none;border:0;font:inherit;color:inherit;text-align:left;width:100%}
 .sgr.l0{background:var(--pan);font-size:15px}.sgr.l1{background:color-mix(in srgb,var(--pan) 55%,transparent);font-weight:700}.sgr.l2 .sgn{padding-left:18px;font-weight:600}.sgr.l3 .sgn{padding-left:36px;color:var(--mut)}button.sgr{cursor:pointer}button.sgr:hover{background:var(--pan)}
 .sgr .sbar{width:100%}.sgv{font-size:13px;color:var(--mut);white-space:nowrap}.sgv b{color:var(--ink)}.sgp{font-weight:800;font-size:13.5px;text-align:right}.sgp.ok{color:#0a7a2f}.sgt{font-size:12.5px;color:var(--mut)}.sgt small{display:block}.sgt .neg{color:#c62828}
-.splan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.sph{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}.sph.now{border-color:color-mix(in srgb,var(--g) 50%,var(--line));box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 12%,transparent)}
-.sph h3{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sph ol{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
-.sph li{display:flex;align-items:center;gap:8px;font-size:14px}.sph li span{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:800;background:var(--pan);color:var(--mut)}
-.sph li.done span{background:#1f4fd8;color:#fff}.sph li em{font-style:normal;font-size:11px;color:#1f4fd8;background:#eaf0ff;border-radius:6px;padding:1px 6px;margin-left:auto}
-.sph p{font-size:12.5px;color:var(--mut);margin:4px 0 0;line-height:1.5}.sph p b{color:var(--ink);margin-right:4px}
-.sdec{margin:0;padding-left:18px;font-size:14px;line-height:1.7}
+.spl-top{margin:0 0 14px}.spl-src{font-size:13px;color:var(--mut);margin:0 0 12px}
+.spl-step{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;counter-reset:s}
+.spl-step li{position:relative;display:flex;align-items:center;gap:10px;padding:0 12px 0 0}
+.spl-step li:not(:last-child)::after{content:"";flex:1;height:2px;background:var(--line);min-width:16px;margin-left:4px}
+.spl-step li.ok:not(:last-child)::after{background:#16a34a}
+.spl-dot{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--pan);color:var(--mut);border:2px solid var(--line)}
+.spl-step li.go .spl-dot{background:var(--g);color:#fff;border-color:var(--g);box-shadow:0 0 0 4px color-mix(in srgb,var(--g) 15%,transparent)}
+.spl-step li.ok .spl-dot{background:#16a34a;color:#fff;border-color:#16a34a}
+.spl-st{flex:none;display:flex;flex-direction:column;line-height:1.3}.spl-st b{font-size:14px;white-space:nowrap}.spl-st small{font-size:12px;color:var(--mut);white-space:nowrap}
+.spl-step li.wait .spl-st b{color:var(--mut)}
+.splan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.sph{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:12px;border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg)}
+.sph.go{border-color:color-mix(in srgb,var(--g) 45%,var(--line));box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 10%,transparent),0 8px 22px rgba(18,53,143,.07)}
+.sph.wait{background:color-mix(in srgb,var(--pan) 45%,var(--bg))}
+.sph-h{display:flex;align-items:center;gap:8px}.sph-h h3{flex:1;font-size:16px;margin:0}
+.sph-n{flex:none;font-size:12px;font-weight:800;color:var(--g);background:var(--gt);border-radius:8px;padding:3px 8px}
+.sph.wait .sph-n{color:var(--mut);background:var(--pan)}
+.sph-tag{flex:none;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.sph-tag.go,.sph-tag.p1{background:#eaf0ff;color:#1f4fd8}.sph-tag.ok{background:#e7f6ec;color:#0a7a2f}.sph-tag.wait,.sph-tag.p2,.sph-tag.p3{background:var(--pan);color:var(--mut)}
+.sph-pg{display:flex;align-items:center;gap:10px}.sph-pg .sbar{flex:1}.sph-pg small{font-size:12px;color:var(--mut);white-space:nowrap}.sph-pg b{color:var(--ink)}
+.sph-f{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.sph-f li{display:flex;align-items:center;gap:10px;font-size:14px;padding:6px 8px;border-radius:10px;min-height:38px}
+.sph-f li.done{background:color-mix(in srgb,#1f4fd8 6%,transparent)}
+.sph-i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:800;background:var(--pan);color:var(--mut)}
+.sph-f li.done .sph-i{background:#1f4fd8;color:#fff;font-size:12px}
+.sph-t{flex:1;min-width:0}.sph-f li.done .sph-t{font-weight:600}
+.sph-f em{flex:none;font-style:normal;font-size:11px;font-weight:700;color:#1f4fd8;white-space:nowrap}
+.sph-m{margin:0;display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.sph-m dt{font-size:12px;font-weight:800;color:var(--mut);margin:0 0 3px}.sph-m dd{margin:0;font-size:13.5px;line-height:1.5}
+.sph-m ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}.sph-m ul li{position:relative;padding-left:20px}
+.sph-m ul li::before{content:"";position:absolute;left:2px;top:4px;width:11px;height:11px;border-radius:3px;border:2px solid #b7c2d8}
+.spl-dec{margin-top:16px}.spl-dec ol{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.spl-dec li{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.spl-dec li .sph-tag{margin-top:2px}.spl-dec b{display:block;font-size:14px}.spl-dec small{display:block;font-size:12.5px;color:var(--mut);line-height:1.45;margin-top:1px}
+@media (max-width:1100px){.splan{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sph.go{grid-column:1/-1}.sph.go .sph-f{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.spl-step{grid-template-columns:minmax(0,1fr);gap:10px}.spl-step li::after{display:none}.sph.go .sph-f{grid-template-columns:minmax(0,1fr)}.spl-dec ol{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){
  .sboard{grid-template-columns:minmax(0,1fr)}.svl{grid-template-columns:minmax(0,1fr)}.splan{grid-template-columns:minmax(0,1fr)}
  .srole select{min-width:0;flex:1}.srole{flex:1}.shd .btn{flex:none}.srole{flex:1 1 100%}.sacts{width:100%}.sacts .btn{flex:1}
@@ -2763,10 +2792,21 @@ function sHist(){
  const L=sDoc.history.slice().sort((a,b)=>b.at.localeCompare(a.at));
  return `<p class="note">단가와 여신 한도를 누가, 언제, 얼마에서 얼마로, 왜 바꿨는지 남깁니다. 지울 수 없습니다.</p>${L.length?`<div class="tbl"><table><thead><tr><th>날짜</th><th>거래처</th><th>항목</th><th>바꾼 값</th><th>이유</th><th>바꾼 사람</th></tr></thead><tbody>${L.map(h=>`<tr><td>${h.at.slice(5).replace('-','.')}</td><td>${esc(sAccN(h.acc))}</td><td>${h.field==='price'?'단가':'여신 한도'}</td><td>${h.field==='price'?`${h.before} → <b>${h.after}</b>원`:`${f0n(h.before/100)} → <b>${f0n(h.after/100)}</b>백만`}</td><td>${esc(h.reason)}</td><td>${esc(sWhoName(h.by))}</td></tr>`).join('')}</tbody></table></div>`:'<p class="sempty">아직 변경 이력이 없습니다</p>'}`}
 function sPlan(){
- const ph={1:['1차 · 함께 쓰는 기반','양계·양돈 영업사원 1명씩, 관리자 1명, 마케팅팀','역할별로 다른 사람 자료가 열리지 않음 · 시범 사원이 2주 연속 방문일지를 여기에만 작성'],2:['2차 · 결재와 자동화','영업부 전체','자동 수집한 월 물량·매출이 마감 자료와 일치 · 단가 변경이 모두 결재 기록을 가짐'],3:['3차 · AI와 외부 협업','영업부 전체와 대리점 1곳','AI가 뽑은 가축수·할 일은 담당자 확인 후에만 저장 · 대리점 계정에서 본사 손익이 열리지 않음']};
- return `<p class="note">기획서 「서부 세일즈 플랫폼 기능 기획서」(2026.12.24) 기준입니다. 앞 단계의 통과 기준을 채운 뒤 다음 단계로 갑니다. 1차가 끝나기 전에는 실제 손익 자료를 넣지 않습니다.</p>
- <div class="splan">${[1,2,3].map(n=>`<section class="sph ${n===1?'now':''}"><h3>${ph[n][0]} ${n===1?'<span class="spill">지금 단계</span>':''}</h3><ol>${SC.FEATURES.map((f,i)=>[f,i]).filter(([f])=>f[0]===n).map(([f,i])=>`<li class="${f[2]?'done':''}"><span>${i+1}</span>${f[1]}${f[2]?'<em>시범 화면</em>':''}</li>`).join('')}</ol><p><b>시범 범위</b> ${ph[n][1]}</p><p><b>통과 기준</b> ${ph[n][2]}</p></section>`).join('')}</div>
- <div class="panel" style="margin-top:14px"><h2>1차 전에 정할 것</h2><ul class="sdec"><li>대리점주 계정: 회사 메일이 없어 초대 방식과 본인 확인 방법을 따로 정해야 합니다</li><li>시범 참여자: 양계와 양돈에서 누가 먼저 쓸지</li><li>결재 기준: 단가 인하 폭·여신 증액 규모별 승인자 (2차)</li><li>매출 back data 거래처 코드: 이름이 달라도 같은 농장으로 묶을 기준 (2차)</li><li>AI에 보낼 정보: 농장주 연락처·단가·미수금을 가리고 보낼지 (3차)</li></ul><p class="note">로그인과 저장은 서부AX의 회사 메일 로그인과 Vercel 서버를 그대로 씁니다. 만들지 않을 것: 메신저·메일·캘린더, 화면 캡처 방지(대신 조회 기록·워터마크).</p></div>`}
+ const ph={1:['함께 쓰는 기반','양계·양돈 영업사원 1명씩, 관리자 1명, 마케팅팀','역할별로 다른 사람 자료가 열리지 않음 · 시범 사원이 2주 연속 방문일지를 여기에만 작성'],2:['결재와 자동화','영업부 전체','자동 수집한 월 물량·매출이 마감 자료와 일치 · 단가 변경이 모두 결재 기록을 가짐'],3:['AI와 외부 협업','영업부 전체와 대리점 1곳','AI가 뽑은 가축수·할 일은 담당자 확인 후에만 저장 · 대리점 계정에서 본사 손익이 열리지 않음']};
+ const F=SC.FEATURES.map((f,i)=>({n:i+1,p:f[0],t:f[1],d:!!f[2]})),cur=1;
+ const st=n=>n<cur?['완료','ok']:n===cur?['진행 중','go']:['대기','wait'];
+ const dec=[['대리점주 계정','회사 메일이 없어 초대 방식과 본인 확인 방법을 따로 정합니다',1],['시범 참여자','양계와 양돈에서 누가 먼저 쓸지 정합니다',1],['결재 기준','단가 인하 폭·여신 증액 규모별 승인자',2],['거래처 코드','매출 back data에서 이름이 달라도 같은 농장으로 묶을 기준',2],['AI에 보낼 정보','농장주 연락처·단가·미수금을 가리고 보낼지',3]];
+ return `<div class="spl-top">
+  <p class="spl-src">「서부 세일즈 플랫폼 기능 기획서」(2026.12.24) 기준 · 앞 단계의 통과 기준을 채워야 다음 단계로 갑니다</p>
+  <ol class="spl-step" aria-label="구축 단계 진행">${[1,2,3].map(n=>{const f=F.filter(x=>x.p===n),dn=f.filter(x=>x.d).length,[l,c]=st(n);return `<li class="${c}" ${n===cur?'aria-current="step"':''}><span class="spl-dot">${n}</span><span class="spl-st"><b>${n}차 · ${ph[n][0]}</b><small>${l} · 기능 ${f.length}개${dn?` · 시범 화면 ${dn}`:''}</small></span></li>`}).join('')}</ol></div>
+ <div class="splan">${[1,2,3].map(n=>{const f=F.filter(x=>x.p===n),dn=f.filter(x=>x.d).length,[l,c]=st(n),pct=Math.round(dn/f.length*100);return `<div class="sph ${c}">
+  <div class="sph-h"><span class="sph-n">${n}차</span><h3>${ph[n][0]}</h3><span class="sph-tag ${c}">${l}</span></div>
+  <div class="sph-pg"><span class="sbar ${pct===100?'ok':''}" aria-hidden="true"><i style="width:${pct}%"></i></span><small>시범 화면 <b>${dn}</b>/${f.length}</small></div>
+  <ol class="sph-f">${f.map(x=>`<li class="${x.d?'done':''}"><span class="sph-i" aria-hidden="true">${x.d?'✓':x.n}</span><span class="sph-t">${esc(x.t)}</span>${x.d?'<em>시범 화면</em>':''}</li>`).join('')}</ol>
+  <dl class="sph-m"><div><dt>시범 범위</dt><dd>${ph[n][1]}</dd></div><div><dt>통과 기준</dt><dd><ul>${ph[n][2].split(' · ').map(x=>`<li>${x}</li>`).join('')}</ul></dd></div></dl>
+ </div>`}).join('')}</div>
+ <section class="panel spl-dec"><h2>단계 전에 정할 것</h2><ol>${dec.map(d=>`<li><span class="sph-tag p${d[2]}">${d[2]}차</span><div><b>${d[0]}</b><small>${d[1]}</small></div></li>`).join('')}</ol>
+ <p class="note">로그인과 저장은 서부AX의 회사 메일 로그인과 Vercel 서버를 그대로 씁니다. 1차가 끝나기 전에는 실제 손익 자료를 넣지 않습니다. 만들지 않을 것: 메신저·메일·캘린더, 화면 캡처 방지(대신 조회 기록·워터마크).</p></section>`}
 
 document.addEventListener('click',async e=>{
  const v=e.target.closest('#v-sales,#dlg');if(!v||!sDoc)return;
