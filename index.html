@@ -2108,7 +2108,7 @@ const TAPP={
  '배합사료 업계(3C) 분석':{u:'tools/private/industry-3c.html',ci:'seobu',priv:1},
  '사료업계 10년 재무 추적':{u:'tools/finance.html',ci:'seobu'},
  '대리점 파트너 관리':{u:'tools/dealer.html',ci:'seobu'},
- '서부 영업 매뉴얼':{u:'tools/private/sales-manual.html',ci:'seobu',priv:1}};
+ '서부 영업 매뉴얼':{u:'tools/sales-manual.html',ci:'seobu'}};
 const CI={seobu:['brand/ci-seobu.png','서부사료(주)'],feedsol:['brand/ci-feedsol.png','FEEDSOL 피드쏠']};
 const tCover=t=>{const a=TAPP[t[0]];if(!a||!a.ci)return '';const c=CI[a.ci];return `<div class="tcov ci-${a.ci}"><img src="${c[0]}" alt="${c[1]}" loading="lazy" decoding="async">${a.priv?'<span class="tpriv" title="회사 내부 자료라 사내 서버에서만 열립니다">사내 전용</span>':''}</div>`};
 function openToolByName(n){const L={'신입직원 온보딩':'onboard','시간 분석':'time'}[n],TO=toolsNow().find(o=>o.n===n)||{},U=TO.url,AP=(TO.files||[]).find(f=>f.kind==='app');if(L)location.hash=L;else if(AP)tfOpenApp(AP,TO);else if(TAPP[n]&&TAPP[n].u)tappOpen(n);else if(U&&/^https?:\/\//.test(U))window.open(U,'_blank','noopener');else toast(`${n}: 실제 배포 시 해당 툴 주소로 연결됩니다`)}
@@ -2677,7 +2677,7 @@ function sRender(){
  el.innerHTML=`<div class="shd">
   <div class="srole">${canSwitch?`<label for="sAs">보는 사람</label><select id="sAs" class="inp">${roleOpts.map(o=>`<option value="${o[0]}" ${o[0]===sAsStr(w)?'selected':''}>${o[1]}</option>`).join('')}</select>`:`<span class="spill">${esc(C.ROLES[w.role])}${w.rep?' · '+esc(sRep(w.rep)):''}</span>`}
    ${d.sample?'<span class="smp" title="가상 농장과 가상 숫자입니다">시범 데이터</span>':''}</div>
-  <div class="sacts">${w.role==='dealer'?'':'<button class="btn" type="button" data-sv="manual" title="양돈·양계·대리점·계열화 영업 매뉴얼 (사내 전용)">영업 매뉴얼</button>'}<button class="btn pri" type="button" data-sv="new" ${C.can.visits(w)?'':'hidden'}>+ 방문일지</button></div></div>
+  <div class="sacts">${w.role==='dealer'?'':'<button class="btn" type="button" data-sv="manual" title="양돈·양계·대리점·계열화 영업 매뉴얼">영업 매뉴얼</button>'}<button class="btn pri" type="button" data-sv="new" ${C.can.visits(w)?'':'hidden'}>+ 방문일지</button></div></div>
   <p class="note sperm">${esc(sPermLine(w))}</p>
   <div class="stabs" role="tablist" aria-label="세일즈 화면">${tabsL.map(t=>`<button type="button" role="tab" aria-selected="${t[0]===sTab}" class="${t[0]===sTab?'on':''}" data-st="${t[0]}">${t[1]}</button>`).join('')}</div>
   <div id="sBody">${({board:sBoard,acc:sAccs,goal:sGoal,hist:sHist,plan:sPlan,roles:()=>'<p class="note">불러오는 중…</p>'})[sTab]()}</div>`;
