@@ -1101,7 +1101,7 @@ body.kb .tabbar{display:none}
 @media (max-width:600px){.ldask{flex-wrap:wrap;gap:6px;margin-top:36px}.ldai{width:100%}.ldai button{flex:1;justify-content:center}.ldin{order:2}.ldgo{order:3;width:44px;height:44px}.ldin input{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.ldask,.ldai button,.ldgo{transition:none}}
 /* ===== 세일즈 ===== */
-.shd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 6px}
+.sacts{display:flex;gap:6px;flex:none}.shd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 6px}
 .srole{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.srole label{font-size:13px;color:var(--mut);font-weight:600}.srole select{width:auto;min-width:220px;min-height:40px}
 .spill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--pan);color:var(--g)}
 .sperm{margin:0 0 12px}
@@ -1167,7 +1167,7 @@ body.kb .tabbar{display:none}
 .sdec{margin:0;padding-left:18px;font-size:14px;line-height:1.7}
 @media (max-width:760px){
  .sboard{grid-template-columns:minmax(0,1fr)}.svl{grid-template-columns:minmax(0,1fr)}.splan{grid-template-columns:minmax(0,1fr)}
- .srole select{min-width:0;flex:1}.srole{flex:1}.shd .btn{flex:none}
+ .srole select{min-width:0;flex:1}.srole{flex:1}.shd .btn{flex:none}.srole{flex:1 1 100%}.sacts{width:100%}.sacts .btn{flex:1}
  .sgr{grid-template-columns:minmax(0,1fr) 64px 44px;gap:6px}.sgr .sgb,.sgr .sgt:empty{display:none}.sgr .sgt{grid-column:1/-1;font-size:12px}.sgr.l2 .sgn{padding-left:10px}.sgr.l3 .sgn{padding-left:20px}
  .sfil .inp{max-width:none}.sacl{grid-template-columns:minmax(0,1fr)}
 }
@@ -1718,6 +1718,7 @@ const tools0=[
 ['사료가격 대시보드','축종별 월 가중평균 판매단가 추이를 봅니다.',['마케팅','경영지원'],'정착',100,12,'마케팅팀',20,0],
 ['매출DB 주간 업데이트','금요일 매출 back data를 구글 시트·BigQuery로 자동 정리합니다.',['마케팅','영업'],'정착',100,16,'마케팅팀',9,0],
 ['서부 세일즈포스','영업사원별 목표·실적·방문 활동을 관리하는 앱입니다.',['영업'],'PoC',45,0,'마케팅팀',0,0],
+['서부 영업 매뉴얼','양돈·양계·대리점·계열화 영업의 6단계 체계, 축종별 가이드, 역할극, 워크시트를 담은 사내 교육용 매뉴얼입니다.',['영업','마케팅'],'시범',90,0,'마케팅팀',0,0],
 ['방역 AX 통합패키지','특별방역기간 고객 농장의 발생 현황·출입 기록·방역 정책·경로 점검을 모바일 앱으로 처리합니다.',['영업','품질'],'시범',70,10,'마케팅팀',14,0],
 ['피드쏠 FEEDSOL','농장주가 생산성·손익·급여 가이드를 보는 고객 플랫폼입니다.',['마케팅','영업','R&D'],'PoC',55,0,'마케팅팀',0,0],
 ['양계 시황 리포트','계란·육계·병아리 시세, 환율, 가축질병, 업계 뉴스를 날씨처럼 한눈에 보는 주간 리포트입니다.',['마케팅','영업','생산','품질','R&D','경영지원'],'정착',100,8,'마케팅팀',60,0],
@@ -2043,6 +2044,7 @@ const toolTeams={
  '사료가격 대시보드':['마케팅팀','경영기획팀','경영진'],
  '매출DB 주간 업데이트':['마케팅팀','경영기획팀','전산팀'],
  '서부 세일즈포스':[...SALES],
+ '서부 영업 매뉴얼':[...SALES,'마케팅팀','경영진'],
  '방역 AX 통합패키지':[...SALES,'품질경영팀'],
  '피드쏠 FEEDSOL':['마케팅팀',...SALES,'연구개발팀','전산팀'],
  '양계 시황 리포트':[ALL],
@@ -2076,9 +2078,11 @@ const TAPP={
  '월간 실적 현황':{u:'tools/private/sales-month.html',ci:'seobu',priv:1},
  '배합사료 업계(3C) 분석':{u:'tools/private/industry-3c.html',ci:'seobu',priv:1},
  '사료업계 10년 재무 추적':{u:'tools/finance.html',ci:'seobu'},
- '대리점 파트너 관리':{u:'tools/dealer.html',ci:'seobu'}};
+ '대리점 파트너 관리':{u:'tools/dealer.html',ci:'seobu'},
+ '서부 영업 매뉴얼':{u:'tools/private/sales-manual.html',ci:'seobu',priv:1}};
 const CI={seobu:['brand/ci-seobu.png','서부사료(주)'],feedsol:['brand/ci-feedsol.png','FEEDSOL 피드쏠']};
 const tCover=t=>{const a=TAPP[t[0]];if(!a||!a.ci)return '';const c=CI[a.ci];return `<div class="tcov ci-${a.ci}"><img src="${c[0]}" alt="${c[1]}" loading="lazy" decoding="async">${a.priv?'<span class="tpriv" title="회사 내부 자료라 사내 서버에서만 열립니다">사내 전용</span>':''}</div>`};
+function openToolByName(n){const L={'신입직원 온보딩':'onboard','시간 분석':'time'}[n],TO=toolsNow().find(o=>o.n===n)||{},U=TO.url,AP=(TO.files||[]).find(f=>f.kind==='app');if(L)location.hash=L;else if(AP)tfOpenApp(AP,TO);else if(TAPP[n]&&TAPP[n].u)tappOpen(n);else if(U&&/^https?:\/\//.test(U))window.open(U,'_blank','noopener');else toast(`${n}: 실제 배포 시 해당 툴 주소로 연결됩니다`)}
 async function tappOpen(name){const a=TAPP[name];if(!a||!a.u)return false;
  let ok=true;if(a.priv){try{const r=await fetch(a.u,{method:'HEAD',cache:'no-store'});ok=r.ok&&/html/.test(r.headers.get('content-type')||'')}catch(e){ok=false}}
  if(!ok){dlg(`<h2>${esc(name)}</h2>${AX.live()?`<p>회사 내부 자료라 공개 저장소에는 두지 않습니다. 아직 서버에 HTML 파일이 올라가지 않았습니다.</p><p class="note">${canEdit()?'툴 허브에서 이 툴의 <b>수정</b>을 눌러 HTML 파일을 끌어 넣으면, 비공개 저장소에 올라가 로그인한 임직원에게만 열립니다.':'마케팅팀이 파일을 올리면 바로 열립니다.'}</p>`:`<p>회사 내부 수치가 들어 있는 툴이라 공개 서버에는 올리지 않았습니다.</p><p class="note">사내 서버에 연결되면 로그인한 임직원에게 바로 열립니다. 지금 보려면 마케팅팀에 요청해 주세요.</p>`}<div class="acts2"><button class="btn" value="x">닫기</button></div>`);return true}
@@ -2644,7 +2648,7 @@ function sRender(){
  el.innerHTML=`<div class="shd">
   <div class="srole">${canSwitch?`<label for="sAs">보는 사람</label><select id="sAs" class="inp">${roleOpts.map(o=>`<option value="${o[0]}" ${o[0]===sAsStr(w)?'selected':''}>${o[1]}</option>`).join('')}</select>`:`<span class="spill">${esc(C.ROLES[w.role])}${w.rep?' · '+esc(sRep(w.rep)):''}</span>`}
    ${d.sample?'<span class="smp" title="가상 농장과 가상 숫자입니다">시범 데이터</span>':''}</div>
-  <button class="btn pri" type="button" data-sv="new" ${C.can.visits(w)?'':'hidden'}>+ 방문일지</button></div>
+  <div class="sacts">${w.role==='dealer'?'':'<button class="btn" type="button" data-sv="manual" title="양돈·양계·대리점·계열화 영업 매뉴얼 (사내 전용)">영업 매뉴얼</button>'}<button class="btn pri" type="button" data-sv="new" ${C.can.visits(w)?'':'hidden'}>+ 방문일지</button></div></div>
   <p class="note sperm">${esc(sPermLine(w))}</p>
   <div class="stabs" role="tablist" aria-label="세일즈 화면">${tabsL.map(t=>`<button type="button" role="tab" aria-selected="${t[0]===sTab}" class="${t[0]===sTab?'on':''}" data-st="${t[0]}">${t[1]}</button>`).join('')}</div>
   <div id="sBody">${({board:sBoard,acc:sAccs,goal:sGoal,hist:sHist,plan:sPlan,roles:()=>'<p class="note">불러오는 중…</p>'})[sTab]()}</div>`;
@@ -2771,6 +2775,7 @@ document.addEventListener('click',async e=>{
  if(t.dataset.ssp!==undefined){sSp=t.dataset.ssp;sRender();return}
  if(t.dataset.sacc){if($('#dlg').open&&!$('#dlg .sdet'))$('#dlg').close();sDetail(t.dataset.sacc);return}
  if(t.dataset.stask){sTaskDlg(t.dataset.stask);return}
+ if(t.dataset.sv==='manual'){openToolByName('서부 영업 매뉴얼');return}
  if(t.dataset.sv==='new'){sVisitForm(sAcc);return}
  if(t.dataset.sv==='task'){sTaskForm(sAcc);return}
  if(t.dataset.schg){sChangeDlg(t.dataset.schg);return}
@@ -2850,7 +2855,7 @@ document.addEventListener('click',e=>{
  if(d.like){const id=+d.like,v=st.voices.find(x=>x.id===id),i=st.liked.indexOf(id);if(i<0){st.liked.push(id);v.l++}else{st.liked.splice(i,1);v.l--}save();voiceV()}
  if(d.pins!=null){const k=d.pins,txt=k[0]==='m'?st.myp[+k.slice(1)][2]:prompts[+k][2];location.hash='home';setTimeout(()=>insert('askI',txt),120);toast('질문창에 넣었습니다. ____ 부분을 채워 주세요')}
  if(d.copy){const k=d.copy,txt=k[0]==='m'?st.myp[+k.slice(1)][2]:prompts[+k][2];navigator.clipboard?navigator.clipboard.writeText(txt).then(()=>toast('복사했습니다'),()=>toast('복사가 막혀 있어요. 직접 선택해 복사해 주세요')):toast('복사가 막혀 있어요. 직접 선택해 복사해 주세요')}
- if(d.open){const L={'신입직원 온보딩':'onboard','시간 분석':'time'}[d.open],TO=toolsNow().find(o=>o.n===d.open)||{},U=TO.url,AP=(TO.files||[]).find(f=>f.kind==='app');if(L)location.hash=L;else if(AP)tfOpenApp(AP,TO);else if(TAPP[d.open]&&TAPP[d.open].u)tappOpen(d.open);else if(U&&/^https?:\/\//.test(U))window.open(U,'_blank','noopener');else toast(`${d.open}: 실제 배포 시 해당 툴 주소로 연결됩니다`)}
+ if(d.open)openToolByName(d.open)
  if(d.apply){b.textContent='신청됨';b.disabled=true;toast('교육 신청이 접수되었습니다')}
 });
 // 허브·대화·내 AX폴더·튜닝룸 클릭
