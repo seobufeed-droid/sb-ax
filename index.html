@@ -1100,6 +1100,78 @@ body.kb .tabbar{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:600px){.ldask{flex-wrap:wrap;gap:6px;margin-top:36px}.ldai{width:100%}.ldai button{flex:1;justify-content:center}.ldin{order:2}.ldgo{order:3;width:44px;height:44px}.ldin input{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.ldask,.ldai button,.ldgo{transition:none}}
+/* ===== 세일즈 ===== */
+.shd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 6px}
+.srole{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.srole label{font-size:13px;color:var(--mut);font-weight:600}.srole select{width:auto;min-width:220px;min-height:40px}
+.spill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--pan);color:var(--g)}
+.sperm{margin:0 0 12px}
+.stabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto;scrollbar-width:none}.stabs::-webkit-scrollbar{display:none}
+.stabs button{flex:none;border:0;background:none;padding:10px 14px;min-height:44px;font:600 15px inherit;color:var(--mut);border-bottom:2.5px solid transparent;margin-bottom:-1px;cursor:pointer}
+.stabs button.on{color:var(--ink);border-bottom-color:var(--g)}
+.stabs button:focus-visible{outline:2px solid var(--g);outline-offset:-2px;border-radius:6px}
+.sboard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.scol{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+.scol h3{font-size:14px;margin:2px 2px 10px;display:flex;align-items:center;gap:6px}.scol h3 span{font-size:12px;background:var(--bg);border-radius:999px;padding:0 8px;color:var(--mut)}
+.scol.warn h3 span{background:#fdecec;color:#c62828}
+.stask{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font:inherit;color:inherit;cursor:pointer;min-height:56px;transition:border-color .12s,box-shadow .12s}
+.stask:hover{border-color:color-mix(in srgb,var(--g) 40%,var(--line))}.stask:active{transform:scale(.99)}
+.stask.done{opacity:.6}.stt{flex:1;min-width:0}.stt b{display:block;font-size:14.5px;line-height:1.35}.stt small{display:block;font-size:12px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sst{flex:none;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:7px}
+.sst.rq{background:#eaf0ff;color:#1f4fd8}.sst.go{background:#fff4e0;color:#9a5b00}.sst.ok{background:#e7f6ec;color:#0a7a2f}.sst.hd{background:#eef0f4;color:#5b6270}
+.sdl{flex:none;font-size:12px;color:var(--mut);white-space:nowrap}.sdl.over{color:#c62828}.sdl.today{color:#9a5b00}
+.sempty{font-size:13px;color:var(--mut);padding:10px 4px;margin:0}
+.sh3{font-size:15px;margin:22px 0 10px}
+.svl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.svc{display:flex;gap:12px;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;color:inherit;cursor:pointer}
+.svc:hover{border-color:color-mix(in srgb,var(--g) 40%,var(--line))}
+.svd{flex:none;font-weight:800;font-size:13px;color:var(--g);min-width:40px}.svc p{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink)}.svc small{color:var(--mut);font-size:12px}
+.snx{display:block;margin-top:4px;color:var(--g)!important;font-weight:600}
+.smy{display:flex;align-items:center;gap:14px;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:12px}
+.smy small{display:block;font-size:12px;color:var(--mut)}.smy b{font-size:20px}.smy em{font-style:normal;font-size:13px;color:var(--mut);margin-left:4px;font-weight:500}.smy .sbar{flex:1}.smyp{font-weight:800;font-size:15px}
+.sbar{display:inline-block;height:8px;border-radius:4px;background:var(--line);overflow:hidden;min-width:60px;vertical-align:middle}.sbar i{display:block;height:100%;border-radius:4px;background:#1f4fd8}.sbar.mid i{background:#e2a300}.sbar.low i{background:#e0623d}.sbar.ok i{background:#16a34a}
+.sfil{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.sfil .inp{max-width:320px}
+.sacl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.sac{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;font:inherit;color:inherit;cursor:pointer;transition:border-color .12s,box-shadow .12s}
+.sac:hover{border-color:color-mix(in srgb,var(--g) 40%,var(--line));box-shadow:0 6px 18px rgba(18,53,143,.08)}.sac:active{transform:scale(.99)}
+.sach{display:flex;align-items:center;justify-content:space-between;gap:8px}.sach b{font-size:16px}.sac small{color:var(--mut);font-size:12.5px}
+.sacg{display:flex;align-items:center;gap:8px}.sacg .sbar{flex:1}.sacg em{font-style:normal;font-size:12.5px;color:var(--mut);white-space:nowrap}
+.sacm{display:flex;flex-wrap:wrap;gap:6px}.sacm span{font-size:11.5px;background:var(--pan);border-radius:7px;padding:2px 8px;color:var(--mut)}.sacm .sopen{background:#fff4e0;color:#9a5b00}
+.ssp{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:7px;vertical-align:middle}
+.s-산란{background:#fff4d6;color:#8a5a00}.s-육계{background:#ffe8dc;color:#a2401c}.s-종계{background:#efe6ff;color:#5b3aa8}.s-양돈{background:#ffe3ea;color:#a3204a}
+.sdet .skv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0 12px}
+.skv>div{background:var(--pan);border-radius:12px;padding:10px 12px}.skv small{display:block;font-size:12px;color:var(--mut)}.skv b{font-size:18px}.skv em{font-style:normal;font-size:12px;color:var(--mut);margin-left:2px;font-weight:500}.skv .sbar{width:100%;margin-top:6px}
+.dlg.swide{width:min(680px,96vw)}
+.skv .slink{display:block;margin-top:2px}
+.slink{border:0;background:none;color:var(--g);font:600 13px inherit;padding:2px 0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.sact{display:flex;gap:8px;flex-wrap:wrap}
+.stl{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line)}
+.stl li{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;padding:0 0 14px}
+.stl li::before{content:"";position:absolute;left:-21px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid #1f4fd8}
+.stl li.k-task::before{border-color:#e2a300}.stl li.k-chg::before{border-color:#c62828}.stl li.k-cmt::before{border-color:#8a93a6}
+.stl time{font-size:12.5px;font-weight:700;color:var(--mut);padding-top:1px}.stl p{margin:3px 0 0;font-size:14px;line-height:1.5}.stl b{font-size:13.5px}
+.sseg{display:flex;gap:6px;margin:8px 0 4px;flex-wrap:wrap}.sseg button{flex:1;min-width:64px;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;font:700 14px inherit;color:var(--mut);cursor:pointer}
+.sseg button.on.rq{background:#eaf0ff;color:#1f4fd8;border-color:#bcd0ff}.sseg button.on.go{background:#fff4e0;color:#9a5b00;border-color:#f3d39a}.sseg button.on.ok{background:#e7f6ec;color:#0a7a2f;border-color:#a8dfb9}.sseg button.on.hd{background:#eef0f4;color:#3a4152;border-color:#cfd4dd}
+.scm{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}.scm li{background:var(--pan);border-radius:10px;padding:8px 12px}.scm li.sys{background:none;padding:2px 12px}.scm li.sys p{font-size:12.5px;color:var(--mut)}.scm small{font-size:12px;color:var(--mut)}.scm p{margin:2px 0 0;font-size:14px}
+.scmf{display:flex;gap:8px}.scmf .inp{flex:1}
+.sreq{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-top:6px}
+.sgoal{display:grid;gap:4px}
+.sgr{display:grid;grid-template-columns:minmax(120px,1.2fr) minmax(80px,2fr) 120px 52px minmax(120px,1fr);gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:none;border:0;font:inherit;color:inherit;text-align:left;width:100%}
+.sgr.l0{background:var(--pan);font-size:15px}.sgr.l1{background:color-mix(in srgb,var(--pan) 55%,transparent);font-weight:700}.sgr.l2 .sgn{padding-left:18px;font-weight:600}.sgr.l3 .sgn{padding-left:36px;color:var(--mut)}button.sgr{cursor:pointer}button.sgr:hover{background:var(--pan)}
+.sgr .sbar{width:100%}.sgv{font-size:13px;color:var(--mut);white-space:nowrap}.sgv b{color:var(--ink)}.sgp{font-weight:800;font-size:13.5px;text-align:right}.sgp.ok{color:#0a7a2f}.sgt{font-size:12.5px;color:var(--mut)}.sgt small{display:block}.sgt .neg{color:#c62828}
+.splan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sph{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}.sph.now{border-color:color-mix(in srgb,var(--g) 50%,var(--line));box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 12%,transparent)}
+.sph h3{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sph ol{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.sph li{display:flex;align-items:center;gap:8px;font-size:14px}.sph li span{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:800;background:var(--pan);color:var(--mut)}
+.sph li.done span{background:#1f4fd8;color:#fff}.sph li em{font-style:normal;font-size:11px;color:#1f4fd8;background:#eaf0ff;border-radius:6px;padding:1px 6px;margin-left:auto}
+.sph p{font-size:12.5px;color:var(--mut);margin:4px 0 0;line-height:1.5}.sph p b{color:var(--ink);margin-right:4px}
+.sdec{margin:0;padding-left:18px;font-size:14px;line-height:1.7}
+@media (max-width:760px){
+ .sboard{grid-template-columns:minmax(0,1fr)}.svl{grid-template-columns:minmax(0,1fr)}.splan{grid-template-columns:minmax(0,1fr)}
+ .srole select{min-width:0;flex:1}.srole{flex:1}.shd .btn{flex:none}
+ .sgr{grid-template-columns:minmax(0,1fr) 64px 44px;gap:6px}.sgr .sgb,.sgr .sgt:empty{display:none}.sgr .sgt{grid-column:1/-1;font-size:12px}.sgr.l2 .sgn{padding-left:10px}.sgr.l3 .sgn{padding-left:20px}
+ .sfil .inp{max-width:none}.sacl{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.stask,.sac{transition:none}.stask:active,.sac:active{transform:none}}
 </style>
 </head>
 <body>
@@ -1344,6 +1416,11 @@ body.kb .tabbar{display:none}
  </section>
 
  <!-- 추진현황 -->
+ <section class="view" id="v-sales">
+  <h1>세일즈</h1>
+  <p class="sub">거래처 농장을 중심으로 방문일지 → 업무 요청 → 목표가 이어집니다. 지금은 1차(기능 1~6) 시범 화면이고, 가상 농장 데이터로 동작합니다.</p>
+  <div id="salesB"></div>
+ </section>
  <section class="view" id="v-report">
   <div class="rph"><div><h1>월간 마감 리포트</h1><p class="sub" style="margin:0">부서별 월 마감 대시보드를 한곳에서 봅니다. 담당자가 HTML 리포트를 올리면 바로 대시보드로 열립니다.</p></div>
   <div class="rpm" id="rpMonth"></div></div>
@@ -1617,15 +1694,15 @@ body.kb .tabbar{display:none}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ic={home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',challenge:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',tools:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',ai:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',progress:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',learn:'<path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v6c3 2.5 9 2.5 12 0v-6"/>',rules:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',voice:'<path d="M4 5h16v11H9l-5 4z"/>'};
+const ic={sales:'<path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',challenge:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',tools:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',ai:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',progress:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',learn:'<path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v6c3 2.5 9 2.5 12 0v-6"/>',rules:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',voice:'<path d="M4 5h16v11H9l-5 4z"/>'};
 document.querySelectorAll('form.askbox').forEach(f=>{const i=f.dataset.i;f.innerHTML=`<div class="atts" data-atts="${i}"></div><div class="ar"><label for="${i}" class="sr">물어보세요</label><textarea id="${i}" rows="1" placeholder="${f.dataset.ph}"></textarea><button class="send" type="submit" aria-label="보내기"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 11.5L21 3l-6.5 18-3.2-7.3z"/></svg></button></div><div class="ab"><button type="button" class="ib" data-plus="${i}" aria-label="기능 더보기" aria-haspopup="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="ib" data-attach="${i}" aria-label="파일 첨부"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11.5l-8.3 8.3a5 5 0 01-7-7L13 4.5a3.3 3.3 0 014.7 4.7l-8.3 8.3a1.7 1.7 0 01-2.4-2.4l7.6-7.6"/></svg></button><button type="button" class="mac" data-mac="${i}"><kbd>Alt</kbd>매크로</button></div>`});
 ic.report='<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 16v-3M12 16V9M16 16v-5"/>';ic.spirit='<path d="M12 3l9 16H3z"/><path d="M12 9.5l3.6 6.5H8.4z"/>';ic.time='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';ic.box='<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>';ic.search='<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>';
-const menu=[['home','홈'],['spirit','서부 Core-Value'],['box','내 AX폴더'],['search','검색'],['challenge','AX 챌린지'],['time','시간 분석'],['tools','AX 툴 허브'],['ai','AI 업무도구'],['progress','AX 추진현황'],['learn','배움·사례'],['report','월간 리포트'],['rules','AX 원칙'],['voice','열린 제안']];
+const menu=[['home','홈'],['spirit','서부 Core-Value'],['box','내 AX폴더'],['search','검색'],['challenge','AX 챌린지'],['time','시간 분석'],['tools','AX 툴 허브'],['ai','AI 업무도구'],['progress','AX 추진현황'],['learn','배움·사례'],['report','월간 리포트'],['sales','세일즈'],['rules','AX 원칙'],['voice','열린 제안']];
 // 서부 가치관 기준 메뉴 구조: 기본 메뉴 + 5대 가치별 실천 메뉴
-const VG=[['정직','기본이다','#8cc0f5',0,['rules','progress']],['성실','자산이다','#5fd1ab',1,['report','learn']],['창의','미래이다','#f7b955',3,['challenge']],['도전','기회창출이다','#b0a8f5',4,['tools','ai']],['섬김','존중이다','#f59b9b',2,['voice']]];
+const VG=[['정직','기본이다','#8cc0f5',0,['rules','progress']],['성실','자산이다','#5fd1ab',1,['report','learn']],['창의','미래이다','#f7b955',3,['challenge']],['도전','기회창출이다','#b0a8f5',4,['sales','tools','ai']],['섬김','존중이다','#f59b9b',2,['voice']]];
 const VTOP=['home','spirit','box','search'];
-const VMAP={report:[1,0],rules:[0,1],progress:[0,0],time:[3,0],learn:[1,2],voice:[2,0],challenge:[3,0],tools:[4,1],ai:[4,1],onboard:[1,2]};
-const VWHY={report:'업무 결과를 매달 마감 리포트로 관련자 모두에게 투명하게 공유합니다.',rules:'AI를 쓸 때도 사실과 의견을 구분하고, 정보를 지키는 기준입니다.',progress:'정착률과 중단된 과제까지 숨기지 않고 공개합니다.',time:'내 시간을 정직하게 돌아보고, 더 좋은 방법을 찾을 곳을 고릅니다.',learn:'교육과 사례로 함께 배우고, 배운 것을 팀에 공유합니다.',voice:'직원의 목소리를 끝까지 듣고 응답합니다.',challenge:'더 좋은 방법을 고민해 문제로 정의하고 제안합니다.',tools:'AX 기반으로 일하는 방식을 바꾸는 도구를 함께 만듭니다.',ai:'반복업무는 AI 팀원에게 맡기고 더 가치 있는 일에 집중합니다.',onboard:'신입 직원이 교육에 적극 참여하고 빠르게 자리 잡도록 돕습니다.'};
+const VMAP={sales:[4,0],report:[1,0],rules:[0,1],progress:[0,0],time:[3,0],learn:[1,2],voice:[2,0],challenge:[3,0],tools:[4,1],ai:[4,1],onboard:[1,2]};
+const VWHY={sales:'방문일지 하나가 업무 요청·목표·보고로 이어져, 농장의 기회를 놓치지 않게 합니다.',report:'업무 결과를 매달 마감 리포트로 관련자 모두에게 투명하게 공유합니다.',rules:'AI를 쓸 때도 사실과 의견을 구분하고, 정보를 지키는 기준입니다.',progress:'정착률과 중단된 과제까지 숨기지 않고 공개합니다.',time:'내 시간을 정직하게 돌아보고, 더 좋은 방법을 찾을 곳을 고릅니다.',learn:'교육과 사례로 함께 배우고, 배운 것을 팀에 공유합니다.',voice:'직원의 목소리를 끝까지 듣고 응답합니다.',challenge:'더 좋은 방법을 고민해 문제로 정의하고 제안합니다.',tools:'AX 기반으로 일하는 방식을 바꾸는 도구를 함께 만듭니다.',ai:'반복업무는 AI 팀원에게 맡기고 더 가치 있는 일에 집중합니다.',onboard:'신입 직원이 교육에 적극 참여하고 빠르게 자리 잡도록 돕습니다.'};
 const mName=k=>(menu.find(m=>m[0]===k)||[,k])[1];
 const navA=(k,x='',g)=>`<a href="#${k}" data-k="${k}"${x}${g?` title="${g[0]}은 ${g[1]}"`:''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ic[k]}</svg>${mName(k)}${g?`<i class="vd" style="--c:${g[2]}" aria-hidden="true"></i>`:''}</a>`;
 const navHtml=x=>VTOP.map(k=>navA(k,x)).join('')+'<hr class="nsep">'+VG.map(g=>g[4].map(k=>navA(k,x,g)).join('')).join('');
@@ -2527,7 +2604,183 @@ document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.
 document.addEventListener('dragover',e=>{if(!hasFiles(e))return;const z=e.target.closest('[data-rpdrop]');if(z){e.preventDefault();e.dataTransfer.dropEffect='copy';z.classList.add('drop')}else if(e.target.closest('#v-report'))e.preventDefault()});
 document.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.closest('[data-rpdrop]');if(z&&!z.contains(e.relatedTarget))z.classList.remove('drop')});
 document.addEventListener('drop',e=>{if(!hasFiles(e))return;const z=e.target.closest('[data-rpdrop]');if(!z){if(e.target.closest('#v-report'))e.preventDefault();return}e.preventDefault();z.classList.remove('drop');const f=e.dataTransfer.files[0];if(f)rpUpload(z.dataset.rpdrop,f)});
-const views={home,report:reportV,spirit:spiritV,time:timeV,onboard:onboardV,box:boxV,search:searchV,tune:tuneV,chat:chatV,challenge:challengeV,tools:toolsV,ai:aiV,progress:progV,learn:learnV,rules:rulesV,voice:voiceV};
+
+// ===================== 세일즈 (1차 기능 1~6) =====================
+let SC=null,sDoc=null,sTab='board',sQ='',sSp='',sAcc=null,sBusy=false;
+const SAS_DEF={role:'rep',rep:'rA'};
+const sWho=()=>st.salesAs||SAS_DEF;
+const sAsStr=w=>w.role==='rep'?'rep:'+w.rep:w.role==='dealer'?'dealer:'+w.dealer:w.role;
+async function sCore(){if(!SC)SC=await import('./sales-core.js');return SC}
+async function sLoad(){
+ const C=await sCore();
+ if(AX.live()){const a=st.auth&&st.auth.token&&st.salesAs?'?as='+encodeURIComponent(sAsStr(st.salesAs)):'';sDoc=await AX.req('/sales'+a);return}
+ if(!st.sales||st.sales.v!==1)st.sales=C.seed(ymd(day0()));
+ sDoc={...C.view(st.sales,sWho()),admin:true}}
+async function sOp(op){
+ if(sBusy)return false;sBusy=true;
+ try{const C=await sCore();
+  if(AX.live()){const a=st.salesAs?'?as='+encodeURIComponent(sAsStr(st.salesAs)):'';sDoc=await AX.req('/sales'+a,{method:'POST',body:{op}})}
+  else{C.apply(st.sales,sWho(),op,ymd(day0()));save();sDoc={...C.view(st.sales,sWho()),admin:true}}
+  return true}catch(e){toast(e.message||'저장하지 못했습니다');return false}finally{sBusy=false}}
+const sRep=id=>(sDoc.reps.find(r=>r.id===id)||{}).name||id;
+const sWhoName=k=>!k?'':k==='mgr'?'관리자':sDoc.reps.some(r=>r.id===k)?sRep(k):sDoc.dealers.some(d=>d.id===k)?(sDoc.dealers.find(d=>d.id===k).name):k;
+const sAccN=id=>(sDoc.accounts.find(a=>a.id===id)||{}).name||'(볼 수 없는 거래처)';
+const sDday=d=>{const n=Math.round((new Date(d+'T00:00:00')-day0())/864e5);return n<0?`<b class="sdl over">${-n}일 지남</b>`:n===0?'<b class="sdl today">오늘</b>':`<span class="sdl">D-${n}</span>`};
+const sStC={요청:'rq',진행:'go',완료:'ok',보류:'hd'};
+const sPct=(a,g)=>g?Math.round(a/g*100):0;
+const sBar=(a,g)=>{const p=sPct(a,g);return `<span class="sbar ${p>=100?'ok':p>=85?'mid':'low'}" role="img" aria-label="달성률 ${p}%"><i style="width:${Math.min(p,100)}%"></i></span>`};
+
+async function salesV(){
+ const el=$('#salesB');if(!el)return;
+ if(AX.live()&&!(st.auth&&st.auth.token)){el.innerHTML='<div class="panel"><h2>로그인이 필요합니다</h2><p class="note">세일즈는 회사 메일로 로그인한 임직원만 쓸 수 있고, 역할에 따라 보이는 거래처가 다릅니다.</p></div>';return}
+ if(!sDoc){el.innerHTML='<p class="note" style="padding:20px 0">불러오는 중…</p>';try{await sLoad()}catch(e){el.innerHTML=`<div class="panel"><h2>세일즈를 열 수 없습니다</h2><p class="note">${esc(e.message)}</p></div>`;return}}
+ sRender()}
+function sRender(){
+ const el=$('#salesB'),d=sDoc,w=d.who,C=SC;if(!el||!d)return;
+ const roleOpts=[['rep:rA','영업사원 · 영업 A (양계)'],['rep:rC','영업사원 · 영업 C (양돈)'],['mgr','관리자·경영진'],['mkt','마케팅팀'],['dealer:dA','대리점주 · 대리점 가']];
+ const canSwitch=!AX.live()||d.admin||d.sample;
+ const tabsL=[['board','내 현황판'],['acc','거래처'],...(d.goals?[['goal','목표']]:[]),['hist','변경 이력'],['plan','구축 단계'],...(AX.live()&&d.admin?[['roles','역할 배정']]:[])];
+ if(!tabsL.some(t=>t[0]===sTab))sTab='board';
+ el.innerHTML=`<div class="shd">
+  <div class="srole">${canSwitch?`<label for="sAs">보는 사람</label><select id="sAs" class="inp">${roleOpts.map(o=>`<option value="${o[0]}" ${o[0]===sAsStr(w)?'selected':''}>${o[1]}</option>`).join('')}</select>`:`<span class="spill">${esc(C.ROLES[w.role])}${w.rep?' · '+esc(sRep(w.rep)):''}</span>`}
+   ${d.sample?'<span class="smp" title="가상 농장과 가상 숫자입니다">시범 데이터</span>':''}</div>
+  <button class="btn pri" type="button" data-sv="new" ${C.can.visits(w)?'':'hidden'}>+ 방문일지</button></div>
+  <p class="note sperm">${esc(sPermLine(w))}</p>
+  <div class="stabs" role="tablist" aria-label="세일즈 화면">${tabsL.map(t=>`<button type="button" role="tab" aria-selected="${t[0]===sTab}" class="${t[0]===sTab?'on':''}" data-st="${t[0]}">${t[1]}</button>`).join('')}</div>
+  <div id="sBody">${({board:sBoard,acc:sAccs,goal:sGoal,hist:sHist,plan:sPlan,roles:()=>'<p class="note">불러오는 중…</p>'})[sTab]()}</div>`;
+ if(sTab==='roles')sRoles();
+ if(sAcc)sDetail(sAcc,true)}
+async function sRoles(){
+ const b=$('#sBody');let U=[];try{U=await AX.req('/users')}catch(e){b.innerHTML=`<p class="note">${esc(e.message)}</p>`;return}
+ const opt=u=>[['','권한 없음'],...sDoc.reps.map(r=>['rep:'+r.id,'영업사원 · '+r.name+' ('+r.team+')']),['mgr','관리자·경영진'],['mkt','마케팅팀'],...sDoc.dealers.map(x=>['dealer:'+x.id,'대리점주 · '+x.name])].map(([v,l])=>{const cur=u.srole==='rep'?'rep:'+u.srep:u.srole==='dealer'?'dealer:'+u.sdealer:u.srole;return `<option value="${v}" ${v===cur?'selected':''}>${esc(l)}</option>`}).join('');
+ b.innerHTML=`<p class="note">로그인한 임직원에게 세일즈 역할을 정합니다. 영업사원은 연결한 담당 이름(영업 A 등)의 거래처만 봅니다. 시범 단계라 담당 이름은 가상입니다.</p><div class="tbl"><table><thead><tr><th>임직원</th><th>마지막 로그인</th><th>세일즈 역할</th></tr></thead><tbody>${U.filter(u=>u.active).map(u=>`<tr><td><b>${esc(u.name)}</b><br><small>${esc(u.email)}</small></td><td>${esc((u.last||'').slice(0,10))}</td><td><select class="inp" data-srole="${esc(u.email)}" aria-label="${esc(u.name)} 세일즈 역할">${opt(u)}</select></td></tr>`).join('')}</tbody></table></div>`;
+ b.querySelectorAll('[data-srole]').forEach(s=>s.onchange=async()=>{const [r,id]=s.value.split(':');try{await AX.req('/users/'+encodeURIComponent(s.dataset.srole),{method:'PUT',body:{srole:r||'',srep:r==='rep'?id:'',sdealer:r==='dealer'?id:''}});toast('역할을 바꿨습니다')}catch(e){toast(e.message)}})}
+function sPermLine(w){return {rep:'본인 담당 거래처만 보고 입력합니다. 단가·여신은 이유와 함께 바꾸면 이력이 남습니다.',mgr:'모든 거래처를 보고, 단가·여신 변경과 담당 배정을 할 수 있습니다.',mkt:'모든 거래처를 보고 목표를 정합니다. 단가·여신은 조회만 합니다.',dealer:'본인 농장 정보와 요청만 보입니다. 방문일지·손익·단가는 보이지 않습니다.'}[w.role]||''}
+
+function sTaskRow(t){const done=t.status==='완료';return `<button type="button" class="stask ${done?'done':''}" data-stask="${t.id}"><span class="sst ${sStC[t.status]}">${t.status}</span><span class="stt"><b>${esc(t.title)}</b><small>${esc(sAccN(t.acc))} · ${esc(sWhoName(t.from))} → ${esc(sWhoName(t.to))}${t.comments.filter(c=>!c.sys).length?` · 댓글 ${t.comments.filter(c=>!c.sys).length}`:''}</small></span>${done?'':sDday(t.due)}</button>`}
+function sBoard(){
+ const d=sDoc,me=d.me,open=d.tasks.filter(t=>t.status!=='완료'),today=ymd(day0());
+ const mine=open.filter(t=>t.to===me),asked=open.filter(t=>t.from===me&&t.to!==me),over=open.filter(t=>t.due<today&&(t.to===me||t.from===me||d.who.role==='mgr'||d.who.role==='mkt'));
+ const col=(h,L,empty,cls='')=>`<section class="scol ${cls}"><h3>${h} <span>${L.length}</span></h3>${L.length?L.sort((a,b)=>a.due.localeCompare(b.due)).map(sTaskRow).join(''):`<p class="sempty">${empty}</p>`}</section>`;
+ const recent=d.visits.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);
+ const R=d.goals?SC.rollup(d):null;
+ return `${R&&(d.who.role==='rep')?sMyGoal(R):''}<div class="sboard">${col('내가 할 일',mine,'받은 요청이 없습니다')}${col('내가 요청한 일',asked,'요청한 일이 없습니다')}${col('기한 지난 일',over,'기한 지난 일이 없습니다','warn')}</div>
+ ${SC.can.visits(d.who)?`<h3 class="sh3">최근 방문일지</h3>${recent.length?`<div class="svl">${recent.map(sVisitCard).join('')}</div>`:'<p class="sempty">아직 방문일지가 없습니다</p>'}`:''}`}
+function sMyGoal(R){const x=R.byRep[sDoc.who.rep];if(!x)return '';return `<div class="smy"><div><small>이번 달 내 물량</small><b>${f0n(x.actual)}<em>/ ${f0n(x.goal)}톤</em></b></div>${sBar(x.actual,x.goal)}<span class="smyp">${sPct(x.actual,x.goal)}%</span></div>`}
+const f0n=n=>Math.round(n).toLocaleString('ko-KR');
+function sVisitCard(v){return `<button type="button" class="svc" data-sacc="${v.acc}"><span class="svd">${v.date.slice(5).replace('-','.')}</span><span><b>${esc(sAccN(v.acc))}</b> <small>${esc(sWhoName(v.by))}</small><p>${esc(v.text)}</p>${v.next?`<small class="snx">다음 할 일 · ${esc(v.next)}</small>`:''}</span></button>`}
+
+function sAccs(){
+ const d=sDoc,q=sQ.trim(),L=d.accounts.filter(a=>(!sSp||a.sp===sSp)&&(!q||(a.name+a.region+sRep(a.rep)).includes(q)));
+ return `<div class="sfil"><input class="inp" id="sQ" type="search" placeholder="농장명·지역·담당자 검색" value="${esc(sQ)}" aria-label="거래처 검색"><div class="chips" role="group" aria-label="축종">${['',...SC.SP].map(s=>`<button type="button" class="chip ${s===sSp?'on':''}" data-ssp="${s}">${s||'전체'}</button>`).join('')}</div></div>
+ <div class="sacl">${L.length?L.map(a=>{const open=d.tasks.filter(t=>t.acc===a.id&&t.status!=='완료').length,last=d.visits.filter(v=>v.acc===a.id).sort((x,y)=>y.date.localeCompare(x.date))[0];
+  return `<button type="button" class="sac" data-sacc="${a.id}"><span class="sach"><b>${esc(a.name)}</b><span class="ssp s-${a.sp}">${a.sp}</span></span><small>${esc(a.region)} · ${esc(a.head)} · ${esc(sRep(a.rep))}</small>
+  ${a.goal!=null?`<span class="sacg">${sBar(a.actual,a.goal)}<em>${f0n(a.actual)} / ${f0n(a.goal)}톤</em></span>`:''}
+  <span class="sacm">${a.recv!=null?`<span>미수 ${f0n(a.recv/100)}백만</span>`:''}${open?`<span class="sopen">진행 업무 ${open}</span>`:''}${last?`<span>최근 방문 ${last.date.slice(5).replace('-','.')}</span>`:''}</span></button>`}).join(''):'<p class="sempty">조건에 맞는 거래처가 없습니다</p>'}</div>`}
+
+function sTimeline(a){
+ const d=sDoc,ev=[];
+ d.visits.filter(v=>v.acc===a.id).forEach(v=>ev.push({at:v.date,k:'visit',h:`<b>방문</b> · ${esc(sWhoName(v.by))}<p>${esc(v.text)}</p>${v.next?`<small class="snx">다음 할 일 · ${esc(v.next)}</small>`:''}`}));
+ d.tasks.filter(t=>t.acc===a.id).forEach(t=>{ev.push({at:t.at,k:'task',h:`<b>업무 요청</b> · ${esc(sWhoName(t.from))} → ${esc(sWhoName(t.to))} <span class="sst ${sStC[t.status]}">${t.status}</span><p><button type="button" class="slink" data-stask="${t.id}">${esc(t.title)}</button> · 마감 ${t.due.slice(5).replace('-','.')}</p>`});
+  t.comments.filter(c=>!c.sys).forEach(c=>ev.push({at:c.at,k:'cmt',h:`<b>댓글</b> · ${esc(sWhoName(c.by))} <small>(${esc(t.title)})</small><p>${esc(c.text)}</p>`}))});
+ d.history.filter(h=>h.acc===a.id).forEach(h=>ev.push({at:h.at,k:'chg',h:`<b>${h.field==='price'?'단가 변경':'여신 한도 변경'}</b> · ${esc(sWhoName(h.by))}<p>${h.field==='price'?`${h.before}원 → <b>${h.after}원</b>/kg`:`${f0n(h.before/100)} → <b>${f0n(h.after/100)}</b>백만원`} · ${esc(h.reason)}</p>`}));
+ ev.sort((x,y)=>y.at.localeCompare(x.at));
+ return ev.length?`<ol class="stl">${ev.map(e=>`<li class="k-${e.k}"><time>${e.at.slice(5).replace('-','.')}</time><div>${e.h}</div></li>`).join('')}</ol>`:'<p class="sempty">아직 기록이 없습니다</p>'}
+function sDetail(id,refresh){
+ const d=sDoc,a=d.accounts.find(x=>x.id===id);if(!a){sAcc=null;return}
+ sAcc=id;const w=d.who;
+ const html=`<div class="sdet"><div class="spdlgh"><h2>${esc(a.name)} <span class="ssp s-${a.sp}">${a.sp}</span></h2><button class="btn sm" value="x">닫기</button></div>
+ <p class="note">${esc(a.region)} · ${esc(a.head)} · 담당 ${esc(sRep(a.rep))}</p>
+ <div class="skv">
+  ${a.goal!=null?`<div><small>이번 달 물량</small><b>${f0n(a.actual)}<em>/${f0n(a.goal)}톤</em></b>${sBar(a.actual,a.goal)}</div>`:''}
+  ${a.margin!=null?`<div><small>kg당 공헌이익</small><b>${a.margin}<em>원</em></b></div>`:''}
+  ${a.price!=null?`<div><small>단가</small><b>${a.price}<em>원/kg</em></b>${SC.can.change(w,a)?'<button type="button" class="slink" data-schg="price">바꾸기</button>':''}</div>`:''}
+  ${a.credit!=null?`<div><small>여신 한도</small><b>${f0n(a.credit/100)}<em>백만</em></b>${SC.can.change(w,a)?'<button type="button" class="slink" data-schg="credit">바꾸기</button>':''}</div>`:''}
+  ${a.recv!=null?`<div><small>미수금</small><b>${f0n(a.recv/100)}<em>백만</em></b></div>`:''}
+ </div>
+ <div class="sact">${SC.can.visits(w)&&SC.can.write(w,a)?'<button type="button" class="btn pri" data-sv="new">방문일지 쓰기</button>':''}${SC.can.write(w,a)?'<button type="button" class="btn" data-sv="task">업무 요청</button>':''}</div>
+ <h3 class="sh3">거래처 타임라인</h3>${sTimeline(a)}</div>`;
+ if(refresh){if($('#dlg').open&&$('#dlg .sdet'))dlg(html);return}
+ dlg(html);$('#dlg').classList.add('swide');$('#dlg').addEventListener('close',()=>{sAcc=null;$('#dlg').classList.remove('swide')},{once:true})}
+
+function sToOpts(sel){const d=sDoc;return `<optgroup label="부서">${SC.DEPTS.map(x=>`<option ${x===sel?'selected':''}>${x}</option>`).join('')}</optgroup><optgroup label="영업 담당">${d.reps.map(r=>`<option value="${r.id}" ${r.id===sel?'selected':''}>${esc(r.name)} (${r.team})</option>`).join('')}</optgroup>`}
+function sVisitForm(acc){
+ const d=sDoc,L=d.accounts.filter(a=>SC.can.write(d.who,a));if(!L.length){toast('방문일지를 쓸 수 있는 거래처가 없습니다');return}
+ const today=ymd(day0()),due=ymd(addD(day0(),7));
+ dlg(`<h2>방문일지</h2><div class="frm">
+ <div class="two"><div class="fld"><label for="svA">거래처</label><select class="inp" id="svA">${L.map(a=>`<option value="${a.id}" ${a.id===acc?'selected':''}>${esc(a.name)} · ${a.sp}</option>`).join('')}</select></div><div class="fld"><label for="svD">방문일</label><input class="inp" id="svD" type="date" value="${today}"></div></div>
+ <div class="fld"><label for="svT">무엇을 보고 들었나요</label><textarea class="inp" id="svT" placeholder="예: 산란율 92%, 노계 출하 2주 뒤 예정. 사료 입자가 굵다는 얘기를 들음." required></textarea></div>
+ <div class="fld"><label for="svN">다음 할 일 <small>(선택)</small></label><input class="inp" id="svN" placeholder="예: 품질팀에 입자도 분석 요청"></div>
+ <label class="chk"><input type="checkbox" id="svR"> 이 방문에서 업무 요청 만들기</label>
+ <div id="svRW" class="sreq" hidden><div class="fld"><label for="svRT">요청할 일</label><input class="inp" id="svRT" placeholder="예: 사료 입자도 분석"></div>
+  <div class="two"><div class="fld"><label for="svRO">받을 사람·부서</label><select class="inp" id="svRO">${sToOpts('품질경영팀')}</select></div><div class="fld"><label for="svRD">마감일</label><input class="inp" id="svRD" type="date" value="${due}"></div></div></div>
+ </div><div class="acts2"><button class="btn" value="x">취소</button><button class="btn pri" type="button" id="svGo">저장</button></div>`);
+ $('#svR').onchange=e=>{$('#svRW').hidden=!e.target.checked;if(e.target.checked&&!$('#svRT').value)$('#svRT').value=$('#svN').value};
+ $('#svT').focus();
+ $('#svGo').onclick=async()=>{const op={type:'visit',acc:$('#svA').value,date:$('#svD').value,text:$('#svT').value,next:$('#svN').value};
+  if($('#svR').checked)op.task={title:$('#svRT').value,to:$('#svRO').value,due:$('#svRD').value};
+  if(await sOp(op)){$('#dlg').close();toast(op.task?'방문일지와 업무 요청을 저장했습니다':'방문일지를 저장했습니다');sRender();if(sAcc)sDetail(sAcc)}}}
+function sTaskForm(acc){
+ const due=ymd(addD(day0(),7)),dealer=sDoc.who.role==='dealer',a=sDoc.accounts.find(x=>x.id===acc);
+ dlg(`<h2>업무 요청 · ${esc(a.name)}</h2><div class="frm"><div class="fld"><label for="stT">요청할 일</label><input class="inp" id="stT" placeholder="예: 다음 주 사료 2톤 추가 출고" required></div>
+ <div class="two"><div class="fld"><label for="stO">받을 사람·부서</label><select class="inp" id="stO">${dealer?`<option value="${a.rep}">${esc(sRep(a.rep))} (담당)</option>`:sToOpts(a.rep)}</select></div><div class="fld"><label for="stD">마감일</label><input class="inp" id="stD" type="date" value="${due}"></div></div>
+ <div class="fld"><label for="stN">자세한 내용 <small>(선택)</small></label><textarea class="inp" id="stN"></textarea></div></div>
+ <div class="acts2"><button class="btn" value="x">취소</button><button class="btn pri" type="button" id="stGo">요청하기</button></div>`);
+ $('#stT').focus();
+ $('#stGo').onclick=async()=>{if(await sOp({type:'task',acc,title:$('#stT').value,to:$('#stO').value,due:$('#stD').value,note:$('#stN').value})){$('#dlg').close();toast('업무를 요청했습니다');sRender();sDetail(acc)}}}
+function sTaskDlg(id){
+ const t=sDoc.tasks.find(x=>x.id===id);if(!t)return;
+ dlg(`<div class="spdlgh"><h2>${esc(t.title)}</h2><button class="btn sm" value="x">닫기</button></div>
+ <p class="note">${esc(sAccN(t.acc))} · ${esc(sWhoName(t.from))} → ${esc(sWhoName(t.to))} · 마감 ${t.due} ${t.status!=='완료'?sDday(t.due):''}</p>
+ <div class="sseg" role="radiogroup" aria-label="상태">${SC.ST.map(s=>`<button type="button" role="radio" aria-checked="${s===t.status}" class="${s===t.status?'on':''} ${sStC[s]}" data-sstat="${s}">${s}</button>`).join('')}</div>
+ <h3 class="sh3">댓글·기록</h3>${t.comments.length?`<ol class="scm">${t.comments.map(c=>`<li class="${c.sys?'sys':''}"><small>${esc(sWhoName(c.by))} · ${c.at.slice(5).replace('-','.')}</small><p>${esc(c.text)}</p></li>`).join('')}</ol>`:'<p class="sempty">아직 댓글이 없습니다</p>'}
+ <div class="scmf"><input class="inp" id="scmI" placeholder="진행 상황이나 질문을 남기세요" aria-label="댓글"><button class="btn" type="button" id="scmGo">남기기</button></div>`);
+ $('#dlg').dataset.stask=id;
+ $('#scmGo').onclick=async()=>{const v=$('#scmI').value.trim();if(!v)return;if(await sOp({type:'comment',id,text:v})){sRender();sTaskDlg(id)}};
+ $('#scmI').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#scmGo').click()}}}
+function sChangeDlg(field){
+ const a=sDoc.accounts.find(x=>x.id===sAcc);const isP=field==='price';
+ dlg(`<h2>${isP?'단가':'여신 한도'} 바꾸기 · ${esc(a.name)}</h2><div class="frm">
+ <div class="fld"><label for="scV">${isP?'새 단가 (원/kg)':'새 여신 한도 (백만원)'}</label><input class="inp" id="scV" type="number" inputmode="numeric" value="${isP?a.price:Math.round(a.credit/100)}"></div>
+ <div class="fld"><label for="scR">바꾸는 이유</label><input class="inp" id="scR" placeholder="${isP?'예: 선입금 전환 조건':'예: 모돈 증두에 따른 임시 증액'}"></div>
+ <p class="note">누가·언제·얼마에서 얼마로 바꿨는지 변경 이력에 남습니다. 결재 절차는 2차에 붙습니다.</p></div>
+ <div class="acts2"><button class="btn" value="x">취소</button><button class="btn pri" type="button" id="scGo">바꾸기</button></div>`);
+ $('#scV').select();
+ $('#scGo').onclick=async()=>{let v=+$('#scV').value;if(!isP)v=v*100;if(await sOp({type:'change',acc:a.id,field,value:v,reason:$('#scR').value})){const id=a.id;$('#dlg').close();toast('바꾸고 이력에 남겼습니다');sRender();sDetail(id)}}}
+
+function sGoal(){
+ const d=sDoc,R=SC.rollup(d),edit=d.who.role==='mgr'||d.who.role==='mkt';
+ const row=(lvl,name,x,tg,attr)=>`<div class="sgr l${lvl}"><span class="sgn">${name}</span><span class="sgb">${sBar(x.actual,x.goal)}</span><span class="sgv"><b>${f0n(x.actual)}</b> / ${f0n(x.goal)}톤</span><span class="sgp ${sPct(x.actual,x.goal)>=100?'ok':''}">${sPct(x.actual,x.goal)}%</span>${tg!=null?`<span class="sgt">${edit?`<button type="button" class="slink" ${attr}>목표 ${f0n(tg)}톤</button>`:`목표 ${f0n(tg)}톤`}${tg!==x.goal?` <small class="${x.goal<tg?'neg':''}">배분 ${x.goal<tg?'부족 ':'초과 '}${f0n(Math.abs(tg-x.goal))}</small>`:''}</span>`:'<span class="sgt"></span>'}</div>`;
+ let h=`<p class="note">거래처 목표를 담당자 → 팀 → 전사로 합산합니다. 실적도 거래처에서 거꾸로 모입니다. (실적 자동 수집은 2차)</p><div class="sgoal">${row(0,'<b>전사</b>',R.tot,R.target,'data-sgoal=""')}`;
+ for(const [team,t] of Object.entries(R.byTeam)){h+=row(1,`${team}팀`,t,t.target,`data-sgoal="team:${team}"`);
+  for(const r of t.reps){h+=row(2,esc(r.rep.name),r,null);for(const a of r.accs)h+=`<button type="button" class="sgr l3" data-sacc="${a.id}"><span class="sgn">${esc(a.name)}</span><span class="sgb">${sBar(a.actual,a.goal)}</span><span class="sgv"><b>${f0n(a.actual)}</b> / ${f0n(a.goal)}톤</span><span class="sgp">${sPct(a.actual,a.goal)}%</span><span class="sgt"></span></button>`}}
+ return h+'</div>'}
+function sHist(){
+ const L=sDoc.history.slice().sort((a,b)=>b.at.localeCompare(a.at));
+ return `<p class="note">단가와 여신 한도를 누가, 언제, 얼마에서 얼마로, 왜 바꿨는지 남깁니다. 지울 수 없습니다.</p>${L.length?`<div class="tbl"><table><thead><tr><th>날짜</th><th>거래처</th><th>항목</th><th>바꾼 값</th><th>이유</th><th>바꾼 사람</th></tr></thead><tbody>${L.map(h=>`<tr><td>${h.at.slice(5).replace('-','.')}</td><td>${esc(sAccN(h.acc))}</td><td>${h.field==='price'?'단가':'여신 한도'}</td><td>${h.field==='price'?`${h.before} → <b>${h.after}</b>원`:`${f0n(h.before/100)} → <b>${f0n(h.after/100)}</b>백만`}</td><td>${esc(h.reason)}</td><td>${esc(sWhoName(h.by))}</td></tr>`).join('')}</tbody></table></div>`:'<p class="sempty">아직 변경 이력이 없습니다</p>'}`}
+function sPlan(){
+ const ph={1:['1차 · 함께 쓰는 기반','양계·양돈 영업사원 1명씩, 관리자 1명, 마케팅팀','역할별로 다른 사람 자료가 열리지 않음 · 시범 사원이 2주 연속 방문일지를 여기에만 작성'],2:['2차 · 결재와 자동화','영업부 전체','자동 수집한 월 물량·매출이 마감 자료와 일치 · 단가 변경이 모두 결재 기록을 가짐'],3:['3차 · AI와 외부 협업','영업부 전체와 대리점 1곳','AI가 뽑은 가축수·할 일은 담당자 확인 후에만 저장 · 대리점 계정에서 본사 손익이 열리지 않음']};
+ return `<p class="note">기획서 「서부 세일즈 플랫폼 기능 기획서」(2026.12.24) 기준입니다. 앞 단계의 통과 기준을 채운 뒤 다음 단계로 갑니다. 1차가 끝나기 전에는 실제 손익 자료를 넣지 않습니다.</p>
+ <div class="splan">${[1,2,3].map(n=>`<section class="sph ${n===1?'now':''}"><h3>${ph[n][0]} ${n===1?'<span class="spill">지금 단계</span>':''}</h3><ol>${SC.FEATURES.map((f,i)=>[f,i]).filter(([f])=>f[0]===n).map(([f,i])=>`<li class="${f[2]?'done':''}"><span>${i+1}</span>${f[1]}${f[2]?'<em>시범 화면</em>':''}</li>`).join('')}</ol><p><b>시범 범위</b> ${ph[n][1]}</p><p><b>통과 기준</b> ${ph[n][2]}</p></section>`).join('')}</div>
+ <div class="panel" style="margin-top:14px"><h2>1차 전에 정할 것</h2><ul class="sdec"><li>대리점주 계정: 회사 메일이 없어 초대 방식과 본인 확인 방법을 따로 정해야 합니다</li><li>시범 참여자: 양계와 양돈에서 누가 먼저 쓸지</li><li>결재 기준: 단가 인하 폭·여신 증액 규모별 승인자 (2차)</li><li>매출 back data 거래처 코드: 이름이 달라도 같은 농장으로 묶을 기준 (2차)</li><li>AI에 보낼 정보: 농장주 연락처·단가·미수금을 가리고 보낼지 (3차)</li></ul><p class="note">로그인과 저장은 서부AX의 회사 메일 로그인과 Vercel 서버를 그대로 씁니다. 만들지 않을 것: 메신저·메일·캘린더, 화면 캡처 방지(대신 조회 기록·워터마크).</p></div>`}
+
+document.addEventListener('click',async e=>{
+ const v=e.target.closest('#v-sales,#dlg');if(!v||!sDoc)return;
+ const t=e.target.closest('[data-st],[data-sacc],[data-stask],[data-sv],[data-ssp],[data-schg],[data-sstat],[data-sgoal]');if(!t)return;
+ if(t.dataset.st){sTab=t.dataset.st;sRender();return}
+ if(t.dataset.ssp!==undefined){sSp=t.dataset.ssp;sRender();return}
+ if(t.dataset.sacc){if($('#dlg').open&&!$('#dlg .sdet'))$('#dlg').close();sDetail(t.dataset.sacc);return}
+ if(t.dataset.stask){sTaskDlg(t.dataset.stask);return}
+ if(t.dataset.sv==='new'){sVisitForm(sAcc);return}
+ if(t.dataset.sv==='task'){sTaskForm(sAcc);return}
+ if(t.dataset.schg){sChangeDlg(t.dataset.schg);return}
+ if(t.dataset.sstat){const id=$('#dlg').dataset.stask;if(await sOp({type:'status',id,status:t.dataset.sstat})){toast('상태를 '+t.dataset.sstat+'(으)로 바꿨습니다');sRender();sTaskDlg(id)}return}
+ if(t.dataset.sgoal!==undefined){const k=t.dataset.sgoal,team=k.startsWith('team:')?k.slice(5):'';const cur=team?sDoc.goals.team[team]:sDoc.goals.company;dlg(`<h2>${team?esc(team)+'팀':'전사'} 이번 달 목표</h2><div class="frm"><div class="fld"><label for="sgV">목표 물량 (톤)</label><input class="inp" id="sgV" type="number" inputmode="numeric" value="${cur}"></div><p class="note">아래 담당자·거래처 목표의 합과 다르면 '배분 부족/초과'로 표시됩니다.</p></div><div class="acts2"><button class="btn" value="x">취소</button><button class="btn pri" type="button" id="sgGo">저장</button></div>`);$('#sgV').select();$('#sgGo').onclick=async()=>{if(await sOp({type:'goal',team,value:$('#sgV').value})){$('#dlg').close();toast('목표를 바꿨습니다');sRender()}};return}
+});
+document.addEventListener('change',async e=>{if(e.target.id==='sAs'){const [r,id]=e.target.value.split(':');st.salesAs={role:r,rep:r==='rep'?id:'',dealer:r==='dealer'?id:''};save();sDoc=null;sAcc=null;await salesV()}});
+document.addEventListener('input',e=>{if(e.target.id==='sQ'){sQ=e.target.value;const b=$('#sBody');if(b){const pos=e.target.selectionStart;b.innerHTML=sAccs();const q=$('#sQ');q.focus();q.setSelectionRange(pos,pos)}}});
+
+const views={sales:salesV,home,report:reportV,spirit:spiritV,time:timeV,onboard:onboardV,box:boxV,search:searchV,tune:tuneV,chat:chatV,challenge:challengeV,tools:toolsV,ai:aiV,progress:progV,learn:learnV,rules:rulesV,voice:voiceV};
 function vBadge(k){const m=VMAP[k],sec=$('#v-'+k);if(!sec)return;let b=sec.querySelector('.vbadge');if(!m){b&&b.remove();return}
  const v=SPV[m[0]],q=v.p[m[1]];if(!b){b=document.createElement('a');b.className='vbadge';const h1=sec.querySelector('h1');h1.parentNode.insertBefore(b,h1)}
  b.href='#spirit';b.dataset.vgo=m[0];b.style.cssText=`--a:${v.c[0]};--b:${v.c[3]};--s:${v.c[2]}`;

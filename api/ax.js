@@ -12,6 +12,7 @@
 import { createHmac, randomBytes, randomInt, timingSafeEqual, createHash } from 'node:crypto';
 import { getJSON, putJSON, putFile, getFile, delFile } from './_lib/store.js';
 import SEED from './_lib/seed.js';
+import * as SALES from '../sales-core.js';
 
 const DOMAIN = (process.env.AX_DOMAIN || 'sbfeed.co.kr').toLowerCase();
 const SECRET = process.env.AX_SECRET || '';
@@ -37,7 +38,7 @@ const sign = s => createHmac('sha256', SECRET).update(s).digest('base64url');
 const makeToken = email => { const p = b64(JSON.stringify({ e: email, x: Date.now() + SESSION_H * 36e5, n: randomBytes(6).toString('hex') })); return p + '.' + sign(p); };
 const readToken = t => { const [p, s] = String(t || '').split('.'); if (!p || !s || !safeEq(sign(p), s)) return null; try { const o = JSON.parse(Buffer.from(p, 'base64url').toString()); return o.x > Date.now() ? o : null; } catch { return null; } };
 
-const pub = u => ({ email: u.email, name: u.name, team: u.team || '', role: u.role });
+const pub = u => ({ email: u.email, name: u.name, team: u.team || '', role: u.role, srole: u.srole || '', srep: u.srep || '', sdealer: u.sdealer || '' });
 async function who(req) {
   const t = (req.headers.authorization || '').replace(/^Bearer /, '');
   const o = readToken(t); if (!o) return null;
@@ -163,6 +164,9 @@ async function route(req, res, p, q) {
     if (b.team !== undefined) t.team = String(b.team).slice(0, 30);
     if (b.name) t.name = String(b.name).slice(0, 20);
     if (b.active !== undefined) t.active = !!b.active;
+    if (b.srole !== undefined) t.srole = ['rep', 'mgr', 'mkt', 'dealer', ''].includes(b.srole) ? b.srole : '';
+    if (b.srep !== undefined) t.srep = String(b.srep).slice(0, 20);
+    if (b.sdealer !== undefined) t.sdealer = String(b.sdealer).slice(0, 20);
     await putJSON('users', users); return send(res, 200, { ...pub(t), active: t.active !== false });
   }
 
@@ -253,6 +257,24 @@ async function route(req, res, p, q) {
       }
       await putJSON('ind', ind); return send(res, 200, ind);
     }
+  }
+
+  // 세일즈 (1차: 역할 권한·공용 저장·변경 이력·업무 요청·타임라인·현황판·목표)
+  if (p === '/sales') {
+    const u = await need(req);
+    let w = u.srole ? { role: u.srole, rep: u.srep, dealer: u.sdealer } : (u.role === 'admin' ? { role: 'mgr' } : null);
+    let doc = await getJSON('sales', null); if (!doc) { doc = SALES.seed(); await putJSON('sales', doc); }
+    // 역할 미리보기: 관리자는 언제나, 그 밖의 임직원은 시범(가상) 데이터일 때만. as=rep:rA / dealer:dA / mkt / mgr
+    const as = q.get('as'), preview = u.role === 'admin' || doc.sample;
+    if (preview && as) { const [r, id] = as.split(':'); if (SALES.ROLES[r]) w = { role: r, rep: r === 'rep' ? id : '', dealer: r === 'dealer' ? id : '' }; }
+    if (!w && doc.sample) w = { role: 'rep', rep: 'rA' };
+    if (!w) E(403, '세일즈 권한이 아직 없습니다. AX 전략본부에 역할 배정을 요청해 주세요');
+    if (M === 'POST') {
+      const b = await json(req);
+      try { SALES.apply(doc, w, b.op || {}); } catch (e) { E(400, e.message); }
+      await putJSON('sales', doc);
+    }
+    return send(res, 200, { ...SALES.view(doc, w), admin: u.role === 'admin' });
   }
 
   // 툴 허브
