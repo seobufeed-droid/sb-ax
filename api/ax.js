@@ -263,7 +263,7 @@ async function route(req, res, p, q) {
   if (p === '/sales') {
     const u = await need(req);
     let w = u.srole ? { role: u.srole, rep: u.srep, dealer: u.sdealer } : (u.role === 'admin' ? { role: 'mgr' } : null);
-    let doc = await getJSON('sales', null); if (!doc) { doc = SALES.seed(); await putJSON('sales', doc); }
+    let doc = await getJSON('sales', null); if (!doc) { doc = SALES.seed(); await putJSON('sales', doc); } else if (SALES.upgrade(doc)) await putJSON('sales', doc);
     // 역할 미리보기: 관리자는 언제나, 그 밖의 임직원은 시범(가상) 데이터일 때만. as=rep:rA / dealer:dA / mkt / mgr
     const as = q.get('as'), preview = u.role === 'admin' || doc.sample;
     if (preview && as) { const [r, id] = as.split(':'); if (SALES.ROLES[r]) w = { role: r, rep: r === 'rep' ? id : '', dealer: r === 'dealer' ? id : '' }; }
