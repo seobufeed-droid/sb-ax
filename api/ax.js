@@ -13,6 +13,7 @@ import { createHmac, randomBytes, randomInt, timingSafeEqual, createHash } from 
 import { getJSON, putJSON, putFile, getFile, delFile } from './_lib/store.js';
 import SEED from './_lib/seed.js';
 import * as SALES from '../sales-core.js';
+import * as SLIP from '../slip-core.js';
 
 const DOMAIN = (process.env.AX_DOMAIN || 'sbfeed.co.kr').toLowerCase();
 const SECRET = process.env.AX_SECRET || '';
@@ -38,7 +39,7 @@ const sign = s => createHmac('sha256', SECRET).update(s).digest('base64url');
 const makeToken = email => { const p = b64(JSON.stringify({ e: email, x: Date.now() + SESSION_H * 36e5, n: randomBytes(6).toString('hex') })); return p + '.' + sign(p); };
 const readToken = t => { const [p, s] = String(t || '').split('.'); if (!p || !s || !safeEq(sign(p), s)) return null; try { const o = JSON.parse(Buffer.from(p, 'base64url').toString()); return o.x > Date.now() ? o : null; } catch { return null; } };
 
-const pub = u => ({ email: u.email, name: u.name, team: u.team || '', role: u.role, srole: u.srole || '', srep: u.srep || '', sdealer: u.sdealer || '' });
+const pub = u => ({ email: u.email, name: u.name, team: u.team || '', role: u.role, srole: u.srole || '', srep: u.srep || '', sdealer: u.sdealer || '', slip: u.slip || '' });
 async function who(req) {
   const t = (req.headers.authorization || '').replace(/^Bearer /, '');
   const o = readToken(t); if (!o) return null;
@@ -104,6 +105,36 @@ const FL = { n: '이름', x: '설명', s: '단계', p: '진척률', h: '절감 �
 const loadTools = async () => { let t = await getJSON('tools', null); if (!t) { t = SEED.map(x => ({ ...x })); await putJSON('tools', t); } return t; };
 async function addLog(entry) { const L = await getJSON('toollog', []); L.push(entry); await putJSON('toollog', L.slice(-2000)); }
 
+// ---- 전표 증빙 읽기 (Gemini → 실패 시 Claude) ----
+const kstDay = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
+const RPROMPT = `이 이미지는 한국의 영수증·카드전표·세금계산서·계산서·현금영수증 중 하나다. 보이는 값만 읽어 JSON 하나로 답한다. 추측하지 말고 안 보이면 빈 문자열이나 0.
+{"doc":"법인카드|세금계산서|계산서|현금영수증|간이영수증 중 하나(카드 매출전표는 법인카드)","date":"YYYY-MM-DD","time":"HH:MM","vendor":"가맹점·공급자 상호","bizno":"공급자 사업자번호 숫자 10자리","supply":공급가액 숫자,"vat":부가세 숫자,"total":합계 숫자,"item":"주요 품목 한 줄","approval":"카드 승인번호","tax":"과세|면세"}`;
+async function readReceipt(buf, mime) {
+  const data = buf.toString('base64'), gk = process.env.GEMINI_API_KEY, ak = process.env.ANTHROPIC_API_KEY; let txt = '', via = '';
+  if (gk) for (const m of [process.env.GEMINI_MODEL_FLASH || 'gemini-3.5-flash', 'gemini-flash-latest']) {
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${gk}`, { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ inlineData: { mimeType: mime, data } }, { text: RPROMPT }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0 } }) });
+      if (!r.ok) continue; const j = await r.json(); txt = (j.candidates?.[0]?.content?.parts || []).map(x => x.text || '').join(''); if (txt) { via = 'Gemini'; break; }
+    } catch {}
+  }
+  if (!txt && ak && mime !== 'image/heic') {
+    try {
+      const blk = mime === 'application/pdf' ? { type: 'document', source: { type: 'base64', media_type: mime, data } } : { type: 'image', source: { type: 'base64', media_type: mime, data } };
+      const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'x-api-key': ak, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+        body: JSON.stringify({ model: process.env.CLAUDE_MODEL || 'claude-sonnet-5-5', max_tokens: 800, messages: [{ role: 'user', content: [blk, { type: 'text', text: RPROMPT + '\nJSON만 답한다.' }] }] }) });
+      if (r.ok) { const j = await r.json(); txt = (j.content || []).map(x => x.text || '').join(''); via = 'Claude'; }
+    } catch {}
+  }
+  if (!txt) E(502, 'AI가 증빙을 읽지 못했습니다. 직접 입력해 주세요');
+  let o = {}; try { o = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1)); } catch { E(502, 'AI 답을 해석하지 못했습니다. 직접 입력해 주세요'); }
+  const n = v => Math.max(0, Math.round(+String(v || 0).replace(/[^\d.-]/g, '') || 0));
+  let supply = n(o.supply), vat = n(o.vat); const tot = n(o.total), tax = o.tax === '면세' ? '면세' : '과세';
+  if (!supply && tot) { if (tax === '과세') { supply = Math.round(tot / 1.1); vat = tot - supply; } else supply = tot; }
+  return { via, doc: SLIP.DOCS.includes(o.doc) ? o.doc : '', date: /^\d{4}-\d{2}-\d{2}$/.test(o.date) ? o.date : '', time: /^\d{1,2}:\d{2}$/.test(o.time || '') ? o.time : '',
+    vendor: String(o.vendor || '').slice(0, 60), bizno: String(o.bizno || '').replace(/\D/g, '').slice(0, 10), supply, vat, tax, item: String(o.item || '').slice(0, 120), approval: String(o.approval || '').replace(/[^\dA-Za-z]/g, '').slice(0, 20) };
+}
+
 // ---- 라우터 ----
 async function route(req, res, p, q) {
   const M = req.method;
@@ -167,6 +198,7 @@ async function route(req, res, p, q) {
     if (b.srole !== undefined) t.srole = ['rep', 'mgr', 'mkt', 'dealer', ''].includes(b.srole) ? b.srole : '';
     if (b.srep !== undefined) t.srep = String(b.srep).slice(0, 20);
     if (b.sdealer !== undefined) t.sdealer = String(b.sdealer).slice(0, 20);
+    if (b.slip !== undefined) t.slip = b.slip === 'acct' ? 'acct' : '';
     await putJSON('users', users); return send(res, 200, { ...pub(t), active: t.active !== false });
   }
 
@@ -275,6 +307,43 @@ async function route(req, res, p, q) {
       await putJSON('sales', doc);
     }
     return send(res, 200, { ...SALES.view(doc, w), admin: u.role === 'admin' });
+  }
+
+  // 전표 (경비·출장·매입·매출) — 규칙은 slip-core.js
+  if (p === '/slip' || p.startsWith('/slip/')) {
+    const u = await need(req), today = kstDay();
+    let doc = await getJSON('slip', null); if (!doc) { doc = SLIP.seed(today); await putJSON('slip', doc); }
+    doc.files = doc.files || {};
+    let w = { role: u.slip === 'acct' || u.role === 'admin' ? 'acct' : 'me', email: u.email, name: u.name || u.email.split('@')[0], team: u.team || '' };
+    const as = q.get('as');   // 시범 데이터일 때(또는 관리자) 역할 미리보기: me / acct
+    if (doc.sample && (as === 'me' || as === 'acct')) w = as === 'me' ? { role: 'me', email: 'sample:a', name: '영업 A', team: '영업부' } : { ...w, role: 'acct' };
+    else if (doc.sample && !as && w.role === 'me') w = { role: 'me', email: 'sample:a', name: '영업 A', team: '영업부' };
+    const fid = p.match(/^\/slip\/file\/([\w-]+)$/);
+    if (fid && M === 'GET') {
+      const f = doc.files[fid[1]]; if (!f) E(404, '파일이 없습니다');
+      if (!(w.role === 'acct' || f.by === w.email || f.by === u.email || doc.slips.some(s => s.file && s.file.id === fid[1] && SLIP.can.see(w, s)))) E(403, '볼 수 없는 증빙입니다');
+      const buf = await getFile(fid[1]); if (!buf) E(404, '파일이 없습니다'); return sendFile(res, buf, f.name);
+    }
+    if (p === '/slip/file' && M === 'POST') {
+      const f = await multipart(req); if (!f || !f.data.length) E(400, '파일이 없습니다');
+      const ext = (f.name.split('.').pop() || '').toLowerCase(), MIME = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', heic: 'image/heic', pdf: 'application/pdf' };
+      if (!MIME[ext]) E(400, '사진(JPG·PNG·WEBP)이나 PDF만 올릴 수 있습니다'); if (f.data.length > MAXF) E(413, '파일이 4MB를 넘습니다');
+      const id = uid('r'); await putFile(id, f.data);
+      doc.files[id] = { by: w.email, name: f.name.slice(0, 80), mime: MIME[ext], at: today, size: f.data.length }; await putJSON('slip', doc);
+      return send(res, 200, { id, name: doc.files[id].name, mime: MIME[ext] });
+    }
+    if (p === '/slip/read' && M === 'POST') {   // 증빙을 AI가 읽어 칸을 채웁니다 (사람이 확인 후 저장)
+      const b = await json(req), f = doc.files[b.id]; if (!f) E(404, '먼저 증빙을 올려 주세요');
+      const buf = await getFile(b.id); if (!buf) E(404, '파일이 없습니다');
+      return send(res, 200, await readReceipt(buf, f.mime));
+    }
+    if (p === '/slip' && M === 'POST') {
+      const b = await json(req); let r;
+      try { r = SLIP.apply(doc, w, b.op || {}, today); } catch (e) { E(400, e.message); }
+      await putJSON('slip', doc);
+      return send(res, 200, { ...SLIP.view(doc, w, today), admin: u.role === 'admin', res: r && r.id ? r.id : r });
+    }
+    if (p === '/slip') return send(res, 200, { ...SLIP.view(doc, w, today), admin: u.role === 'admin' });
   }
 
   // 툴 허브

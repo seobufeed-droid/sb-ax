@@ -1158,6 +1158,63 @@ body.kb .tabbar{display:none}
 .sgr{display:grid;grid-template-columns:minmax(120px,1.2fr) minmax(80px,2fr) 120px 52px minmax(120px,1fr);gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:none;border:0;font:inherit;color:inherit;text-align:left;width:100%}
 .sgr.l0{background:var(--pan);font-size:15px}.sgr.l1{background:color-mix(in srgb,var(--pan) 55%,transparent);font-weight:700}.sgr.l2 .sgn{padding-left:18px;font-weight:600}.sgr.l3 .sgn{padding-left:36px;color:var(--mut)}button.sgr{cursor:pointer}button.sgr:hover{background:var(--pan)}
 .sgr .sbar{width:100%}.sgv{font-size:13px;color:var(--mut);white-space:nowrap}.sgv b{color:var(--ink)}.sgp{font-weight:800;font-size:13.5px;text-align:right}.sgp.ok{color:#0a7a2f}.sgt{font-size:12.5px;color:var(--mut)}.sgt small{display:block}.sgt .neg{color:#c62828}
+/* 전표 */
+.jbdg{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:#c62828;color:#fff;font-size:11.5px;font-weight:800;padding:0 5px;margin-left:2px}
+.jwrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+.jform{display:grid;gap:14px;min-width:0}
+.jedit{margin:0;font-size:13.5px;background:#fff4e0;color:#7a4a00;border-radius:10px;padding:8px 12px}
+.jtype{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.jtype button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:64px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font:inherit;color:inherit;cursor:pointer}
+.jtype button b{font-size:14.5px}.jtype button small{font-size:11.5px;color:var(--mut);line-height:1.35}
+.jtype button.on{border-color:var(--g);background:color-mix(in srgb,var(--g) 6%,var(--bg));box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 12%,transparent)}.jtype button.on b{color:var(--g)}
+.jdrop{display:flex;align-items:center;gap:14px;min-height:88px;padding:12px 16px;border:2px dashed #b7c2d8;border-radius:14px;background:var(--pan);cursor:pointer;transition:border-color .12s,background .12s}
+.jdrop:hover,.jdrop.over{border-color:var(--g);background:color-mix(in srgb,var(--g) 6%,var(--pan))}.jdrop:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.jdrop.busy{border-style:solid;border-color:var(--g)}.jdrop.busy .jdropt small{color:var(--g);font-weight:700}
+.jdropt{display:flex;flex-direction:column;gap:2px;min-width:0}.jdropt b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.jdropt small{font-size:12.5px;color:var(--mut)}.jdropb{display:flex;gap:6px;margin-top:6px}
+.jthumb{flex:none;width:64px;height:64px;border-radius:10px;overflow:hidden;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center}.jthumb img{width:100%;height:100%;object-fit:cover}
+.jthumb.lg{width:180px;height:auto;max-height:260px;aspect-ratio:3/4}.jthumb.lg img{object-fit:contain}
+.jpdf{font-size:12px;font-weight:800;color:#c62828}
+.jgrid [hidden],.jform [hidden]{display:none!important}.jgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px}.jgrid .fld{margin:0}.jspan{grid-column:span 2}.jspan2{grid-column:1/-1}
+.jgrid label small{font-weight:400;color:var(--mut)}
+.jwon{position:relative;display:flex;align-items:center}.jwon .inp{text-align:right;padding-right:40px;width:100%}.jwon span{position:absolute;right:12px;font-size:13px;color:var(--mut);pointer-events:none}
+.jac{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.jac select{flex:1 1 220px;max-width:340px}.jsug{font-size:12.5px;color:var(--mut)}
+.jai{display:inline-block;font-size:11px;font-weight:800;background:#eaf0ff;color:#1f4fd8;border-radius:6px;padding:1px 6px;margin-right:6px}
+.jtwo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.jtrip{display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;padding:12px}.jtrh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.jtrh small{font-size:12px;color:var(--mut)}
+.jln{display:grid;grid-template-columns:150px minmax(0,1fr) 140px 40px;gap:8px;align-items:center}
+.jx{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:18px;color:var(--mut);cursor:pointer}.jx:hover{color:#c62828;border-color:#f6cfc8}
+.jtrip .chips{display:flex;flex-wrap:wrap;gap:6px}.jtrip .chip{min-height:36px;font-size:13px}
+.jside{position:sticky;top:84px;display:grid;gap:10px;border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);box-shadow:0 8px 24px rgba(18,53,143,.06)}
+.jsum{display:flex;align-items:baseline;justify-content:space-between}.jsum small{font-size:13px;color:var(--mut);font-weight:600}.jsum b{font-size:24px}
+.jck{border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}.jck b{font-size:14.5px}.jck small{font-size:12px;color:var(--mut)}
+.jck{background:var(--pan)}.jck.good{background:#e7f6ec}.jck.good b{color:#0a7a2f}.jck.mid{background:#fff4e0}.jck.mid b{color:#9a5b00}.jck.bad{background:#fdecec}.jck.bad b{color:#c62828}
+.jci{display:flex;gap:8px;align-items:flex-start;margin:0;font-size:13px;line-height:1.45}.jci span{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;margin-top:1px}
+.jci.err span{background:#c62828;color:#fff}.jci.warn span{background:#f5b83d;color:#4a3000}
+.jh3{font-size:13.5px;margin:6px 0 0;display:flex;justify-content:space-between}.jh3 small{font-weight:400;color:var(--mut);font-size:11.5px}
+.jjt{width:100%;border-collapse:collapse;font-size:13px}.jjt th{font-size:11.5px;color:var(--mut);text-align:left;font-weight:600;padding:4px 6px;border-bottom:1px solid var(--line)}.jjt td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top}.jjt td b{display:block;font-size:13px}.jjt td small{font-size:11.5px;color:var(--mut)}.jjt .r,.tbl .r{text-align:right;white-space:nowrap}
+.jdc{font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px}.jdc.d{background:#eaf0ff;color:#1f4fd8}.jdc.c{background:#f1ecfe;color:#6b3fd1}
+.jbtns{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:4px}.jbtns .btn{min-height:46px}.jbtns .btn:disabled{opacity:.45;cursor:not-allowed}
+.jbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}.jbar .chips{display:flex;gap:6px;flex-wrap:wrap}.jbar .chip small{color:inherit;opacity:.7}.jbar>select{width:auto}.jbar .note{margin:0}.jbtnr{display:flex;gap:8px;flex-wrap:wrap}
+.jlist{display:grid;gap:6px}.jrow{display:flex;align-items:stretch;gap:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}.jrow.sel{border-color:var(--g);box-shadow:0 0 0 2px color-mix(in srgb,var(--g) 15%,transparent)}
+.jcb{display:grid;place-items:center;padding:0 4px 0 14px}.jcb input{width:20px;height:20px}
+.jrb{flex:1;display:flex;align-items:center;gap:14px;padding:10px 14px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:60px;min-width:0}.jrb:hover{background:var(--pan)}
+.jrd{flex:none;width:44px;display:flex;flex-direction:column;font-weight:800;font-size:14px}.jrd small{font-size:11px;color:var(--mut);font-weight:600}
+.jrm{flex:1;min-width:0;display:flex;flex-direction:column}.jrm b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.jrm small{font-size:12px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jrr{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}.jrr b{font-size:15px}.jrf{display:flex;gap:4px;align-items:center}
+.jrf i{font-style:normal;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:10px;display:inline-grid;place-items:center;padding:0 6px}.jrf i.e{background:#c62828;color:#fff}.jrf i.w{background:#f5b83d;color:#4a3000}.jrf i.f{background:var(--pan);color:var(--mut);font-weight:600}
+.jst{font-size:11.5px;font-weight:800;border-radius:7px;padding:2px 8px;white-space:nowrap}.jst.s-draft{background:var(--pan);color:var(--mut)}.jst.s-sub{background:#eaf0ff;color:#1f4fd8}.jst.s-ok{background:#e7f6ec;color:#0a7a2f}.jst.s-rej{background:#fdecec;color:#c62828}.jst.s-post{background:#efe9fd;color:#5b33c4}
+.jdg{display:flex;gap:16px;align-items:flex-start;margin-bottom:10px}.jdl{flex:1;margin:0;display:grid;gap:6px}.jdl>div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px;font-size:14px}.jdl dt{color:var(--mut);font-size:12.5px;font-weight:600;padding-top:1px}.jdl dd{margin:0}.jdl small{color:var(--mut)}
+.jrej{margin:4px 0 0;background:#fdecec;color:#9b1c1c;border-radius:8px;padding:6px 10px;font-size:13px}
+.jcks{display:grid;gap:4px;margin:0 0 10px;padding:10px 12px;background:var(--pan);border-radius:12px}
+.jdday{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;background:var(--pan);border-radius:14px;padding:12px 16px;margin-bottom:12px}.jdday b{font-size:18px}.jdday span{font-size:13px;color:var(--mut)}.jdday.hot{background:#fff4f2}.jdday.hot b{color:#c62828}
+.jcls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}.jcl{display:grid;gap:6px;min-width:0}.jcl h3{font-size:14.5px;margin:0;display:flex;align-items:center;gap:6px}
+.jcl .jrb{gap:10px;padding:8px 10px}.jcl .jrd{width:38px;font-size:13px}
+.jxt td{font-size:12.5px;white-space:nowrap}.jxt td small{white-space:normal}.jtot td{font-weight:800;background:var(--pan)}.neg{color:#c62828}
+.jsta{min-height:150px;font-family:ui-monospace,monospace;font-size:13px}
+.jset{grid-template-columns:repeat(5,minmax(0,1fr))}
+.jcodes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.jcodes label{display:flex;align-items:center;gap:8px;font-size:13px}.jcodes span{flex:1;min-width:0}.jcodes .inp{width:110px;min-height:38px}
+@media (max-width:1100px){.jwrap{grid-template-columns:minmax(0,1fr)}.jside{position:static}.jcls{grid-template-columns:minmax(0,1fr)}.jset{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.jtype{grid-template-columns:repeat(2,minmax(0,1fr))}.jtype button small{display:none}.jtype button{min-height:48px;justify-content:center}.jgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.jspan{grid-column:1/-1}.jln{grid-template-columns:minmax(0,1fr) 40px}.jln>*:nth-child(2){grid-column:1/-1;order:3}.jln>*:nth-child(3){grid-column:1/-1;order:4}.jln select{order:1}.jln .jx{order:2}.jtwo{grid-template-columns:minmax(0,1fr)}.jdg{flex-direction:column}.jthumb.lg{width:100%;max-height:220px}.jrd{width:38px}.jset{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.jside{padding:14px}}
 .spl-top{margin:0 0 14px}.spl-src{font-size:13px;color:var(--mut);margin:0 0 12px}
 .spl-step{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;counter-reset:s}
 .spl-step li{position:relative;display:flex;align-items:center;gap:10px;padding:0 12px 0 0}
@@ -1491,6 +1548,11 @@ body.kb .tabbar{display:none}
  </section>
 
  <!-- 추진현황 -->
+ <section class="view" id="v-slip">
+  <h1>전표</h1>
+  <p class="sub">경비·법인카드, 출장·차량, 매입, 매출 전표를 한 곳에서. 증빙을 올리면 AI가 읽고, 계정과목을 추천하고, 제출 전에 빠진 것을 알려 줍니다. 승인된 전표는 더존 업로드 파일로 받습니다.</p>
+  <div id="slipB"></div>
+ </section>
  <section class="view" id="v-sales">
   <h1>세일즈</h1>
   <p class="sub">거래처 농장을 중심으로 방문일지 → 업무 요청 → 목표가 이어집니다. 지금은 1차(기능 1~6) 시범 화면이고, 가상 농장 데이터로 동작합니다.</p>
@@ -1769,15 +1831,15 @@ body.kb .tabbar{display:none}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ic={sales:'<path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',challenge:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',tools:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',ai:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',progress:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',learn:'<path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v6c3 2.5 9 2.5 12 0v-6"/>',rules:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',voice:'<path d="M4 5h16v11H9l-5 4z"/>'};
+const ic={slip:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',sales:'<path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',challenge:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',tools:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',ai:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',progress:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',learn:'<path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v6c3 2.5 9 2.5 12 0v-6"/>',rules:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',voice:'<path d="M4 5h16v11H9l-5 4z"/>'};
 document.querySelectorAll('form.askbox').forEach(f=>{const i=f.dataset.i;f.innerHTML=`<div class="atts" data-atts="${i}"></div><div class="ar"><label for="${i}" class="sr">물어보세요</label><textarea id="${i}" rows="1" placeholder="${f.dataset.ph}"></textarea><button class="send" type="submit" aria-label="보내기"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 11.5L21 3l-6.5 18-3.2-7.3z"/></svg></button></div><div class="ab"><button type="button" class="ib" data-plus="${i}" aria-label="기능 더보기" aria-haspopup="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="ib" data-attach="${i}" aria-label="파일 첨부"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11.5l-8.3 8.3a5 5 0 01-7-7L13 4.5a3.3 3.3 0 014.7 4.7l-8.3 8.3a1.7 1.7 0 01-2.4-2.4l7.6-7.6"/></svg></button><button type="button" class="mac" data-mac="${i}"><kbd>Alt</kbd>매크로</button></div>`});
 ic.report='<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 16v-3M12 16V9M16 16v-5"/>';ic.spirit='<path d="M12 3l9 16H3z"/><path d="M12 9.5l3.6 6.5H8.4z"/>';ic.time='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';ic.box='<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>';ic.search='<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>';
-const menu=[['home','홈'],['spirit','서부 Core-Value'],['box','내 AX폴더'],['search','검색'],['challenge','AX 챌린지'],['time','시간 분석'],['tools','AX 툴 허브'],['ai','AI 업무도구'],['progress','AX 추진현황'],['learn','배움·사례'],['report','월간 리포트'],['sales','세일즈'],['rules','AX 원칙'],['voice','열린 제안']];
+const menu=[['home','홈'],['spirit','서부 Core-Value'],['box','내 AX폴더'],['search','검색'],['challenge','AX 챌린지'],['time','시간 분석'],['tools','AX 툴 허브'],['ai','AI 업무도구'],['progress','AX 추진현황'],['learn','배움·사례'],['report','월간 리포트'],['sales','세일즈'],['slip','전표'],['rules','AX 원칙'],['voice','열린 제안']];
 // 서부 가치관 기준 메뉴 구조: 기본 메뉴 + 5대 가치별 실천 메뉴
-const VG=[['정직','기본이다','#8cc0f5',0,['rules','progress']],['성실','자산이다','#5fd1ab',1,['report','learn']],['창의','미래이다','#f7b955',3,['challenge']],['도전','기회창출이다','#b0a8f5',4,['sales','tools','ai']],['섬김','존중이다','#f59b9b',2,['voice']]];
+const VG=[['정직','기본이다','#8cc0f5',0,['slip','rules','progress']],['성실','자산이다','#5fd1ab',1,['report','learn']],['창의','미래이다','#f7b955',3,['challenge']],['도전','기회창출이다','#b0a8f5',4,['sales','tools','ai']],['섬김','존중이다','#f59b9b',2,['voice']]];
 const VTOP=['home','spirit','box','search'];
-const VMAP={sales:[4,0],report:[1,0],rules:[0,1],progress:[0,0],time:[3,0],learn:[1,2],voice:[2,0],challenge:[3,0],tools:[4,1],ai:[4,1],onboard:[1,2]};
-const VWHY={sales:'방문일지 하나가 업무 요청·목표·보고로 이어져, 농장의 기회를 놓치지 않게 합니다.',report:'업무 결과를 매달 마감 리포트로 관련자 모두에게 투명하게 공유합니다.',rules:'AI를 쓸 때도 사실과 의견을 구분하고, 정보를 지키는 기준입니다.',progress:'정착률과 중단된 과제까지 숨기지 않고 공개합니다.',time:'내 시간을 정직하게 돌아보고, 더 좋은 방법을 찾을 곳을 고릅니다.',learn:'교육과 사례로 함께 배우고, 배운 것을 팀에 공유합니다.',voice:'직원의 목소리를 끝까지 듣고 응답합니다.',challenge:'더 좋은 방법을 고민해 문제로 정의하고 제안합니다.',tools:'AX 기반으로 일하는 방식을 바꾸는 도구를 함께 만듭니다.',ai:'반복업무는 AI 팀원에게 맡기고 더 가치 있는 일에 집중합니다.',onboard:'신입 직원이 교육에 적극 참여하고 빠르게 자리 잡도록 돕습니다.'};
+const VMAP={sales:[4,0],slip:[0,1],report:[1,0],rules:[0,1],progress:[0,0],time:[3,0],learn:[1,2],voice:[2,0],challenge:[3,0],tools:[4,1],ai:[4,1],onboard:[1,2]};
+const VWHY={slip:'증빙과 숫자를 있는 그대로 남겨, 누가 봐도 같은 전표가 되게 합니다.',sales:'방문일지 하나가 업무 요청·목표·보고로 이어져, 농장의 기회를 놓치지 않게 합니다.',report:'업무 결과를 매달 마감 리포트로 관련자 모두에게 투명하게 공유합니다.',rules:'AI를 쓸 때도 사실과 의견을 구분하고, 정보를 지키는 기준입니다.',progress:'정착률과 중단된 과제까지 숨기지 않고 공개합니다.',time:'내 시간을 정직하게 돌아보고, 더 좋은 방법을 찾을 곳을 고릅니다.',learn:'교육과 사례로 함께 배우고, 배운 것을 팀에 공유합니다.',voice:'직원의 목소리를 끝까지 듣고 응답합니다.',challenge:'더 좋은 방법을 고민해 문제로 정의하고 제안합니다.',tools:'AX 기반으로 일하는 방식을 바꾸는 도구를 함께 만듭니다.',ai:'반복업무는 AI 팀원에게 맡기고 더 가치 있는 일에 집중합니다.',onboard:'신입 직원이 교육에 적극 참여하고 빠르게 자리 잡도록 돕습니다.'};
 const mName=k=>(menu.find(m=>m[0]===k)||[,k])[1];
 const navA=(k,x='',g)=>`<a href="#${k}" data-k="${k}"${x}${g?` title="${g[0]}은 ${g[1]}"`:''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ic[k]}</svg>${mName(k)}${g?`<i class="vd" style="--c:${g[2]}" aria-hidden="true"></i>`:''}</a>`;
 const navHtml=x=>VTOP.map(k=>navA(k,x)).join('')+'<hr class="nsep">'+VG.map(g=>g[4].map(k=>navA(k,x,g)).join('')).join('');
@@ -2950,7 +3012,262 @@ document.addEventListener('click',async e=>{
 document.addEventListener('change',async e=>{if(e.target.id==='sAs'){const [r,id]=e.target.value.split(':');st.salesAs={role:r,rep:r==='rep'?id:'',dealer:r==='dealer'?id:''};save();sDoc=null;sAcc=null;await salesV()}});
 document.addEventListener('input',e=>{if(e.target.id==='sQ'){sQ=e.target.value;const b=$('#sBody');if(b){const pos=e.target.selectionStart;b.innerHTML=sAccs();const q=$('#sQ');q.focus();q.setSelectionRange(pos,pos)}}});
 
-const views={sales:salesV,home,report:reportV,spirit:spiritV,time:timeV,onboard:onboardV,box:boxV,search:searchV,tune:tuneV,chat:chatV,challenge:challengeV,tools:toolsV,ai:aiV,progress:progV,learn:learnV,rules:rulesV,voice:voiceV};
+// ===== 전표 (경비·출장·매입·매출) =====
+let JC=null,jDoc=null,jTab='new',jF=null,jTouch=false,jBusy=false,jFlt='',jMon='',jSel=new Set(),jSalesTxt='',jUrls={};
+const jCore=async()=>JC||(JC=await import('./slip-core.js'));
+const jToday=()=>ymd(day0());
+const jWon=n=>(Math.round(+n||0)).toLocaleString('ko-KR');
+const jAsK=()=>st.slipAs||'';
+function jNew(type){const t=jToday(),me=jDoc&&jDoc.who||{};return {type:type||'exp',date:t,time:'',doc:type==='buy'?'세금계산서':type==='sale'?'계산서':type==='trip'?'증빙 없음':'법인카드',tax:type==='sale'?'면세':type==='trip'?'면세':'과세',dept:JC.DEPTS.includes(me.team)?me.team:'',partner:{name:'',bizno:''},supply:0,vat:0,acct:type==='sale'?'sale':'',memo:'',item:'',people:'',purpose:'',why:'',approval:'',lines:type==='trip'?[{k:'km',km:0,route:''}]:undefined}}
+async function slipV(){
+ const el=$('#slipB');if(!el)return;await jCore();
+ if(AX.live()&&!(st.auth&&st.auth.token)){el.innerHTML='<div class="panel"><h2>로그인이 필요합니다</h2><p class="note">전표는 회사 메일로 로그인한 임직원만 쓸 수 있습니다. 내 전표는 나와 회계 담당만 봅니다.</p></div>';return}
+ if(!jDoc){el.innerHTML='<p class="note" style="padding:20px 0">불러오는 중…</p>';try{await jLoad()}catch(e){el.innerHTML=`<div class="panel"><h2>전표를 열 수 없습니다</h2><p class="note">${esc(e.message)}</p></div>`;return}}
+ if(!jF)jF=jNew('exp');jRender()}
+async function jLoad(){
+ if(AX.live()){jDoc=await AX.req('/slip'+(jAsK()?'?as='+jAsK():''));return}
+ if(!st.slip||!st.slip.v)st.slip=JC.seed(jToday());
+ const w=jAsK()==='acct'?{role:'acct',email:'local',name:'회계 담당',team:'사업지원팀'}:{role:'me',email:'sample:a',name:'영업 A',team:'영업부'};
+ jDoc={...JC.view(st.slip,w,jToday()),admin:true}}
+async function jOp(op){
+ if(jBusy)return null;jBusy=true;
+ try{let r;
+  if(AX.live()){const d=await AX.req('/slip'+(jAsK()?'?as='+jAsK():''),{method:'POST',body:{op}});r=d.res;jDoc=d}
+  else{r=JC.apply(st.slip,jDoc.who,op,jToday());if(r&&r.id)r=r.id;save();jDoc={...JC.view(st.slip,jDoc.who,jToday()),admin:true}}
+  return r??true}
+ catch(e){toast(e.message);return null}finally{jBusy=false}}
+function jTabs(){const a=jDoc.who.role==='acct',L=[['new','새 전표'],['list',a?'전표 목록':'내 전표'],...(a?[['inbox','결재함']]:[]),['close','마감 현황'],...(a?[['export','더존 내보내기'],['sales','매출 일괄'],['set','설정']]:[])];if(!L.some(t=>t[0]===jTab))jTab='new';return L}
+function jRender(){
+ const el=$('#slipB'),d=jDoc,w=d.who;if(!el)return;const L=jTabs(),canSw=!AX.live()||d.admin||d.sample,sub=d.slips.filter(s=>s.status==='sub').length;
+ el.innerHTML=`<div class="shd"><div class="srole">${canSw?`<label for="jAs">보는 사람</label><select id="jAs" class="inp"><option value="me" ${w.role==='me'?'selected':''}>작성자 (영업부 직원)</option><option value="acct" ${w.role==='acct'?'selected':''}>회계 담당</option></select>`:`<span class="spill">${esc(JC.ROLES[w.role])} · ${esc(w.name)}</span>`}${d.sample?'<span class="smp" title="가상 가맹점과 가상 금액입니다">시범 데이터</span>':''}</div>
+ <div class="sacts"><button class="btn pri" type="button" data-jnew="exp">+ 새 전표</button></div></div>
+ <p class="note sperm">${w.role==='acct'?'모든 부서의 전표를 보고 승인·반려하며, 승인된 전표를 더존 업로드 파일로 받습니다.':'내가 쓴 전표만 보입니다. 증빙을 올리면 AI가 칸을 채우고, 계정과목을 추천하고, 제출 전에 빠진 것을 알려 줍니다.'}</p>
+ <div class="stabs" role="tablist" aria-label="전표 화면">${L.map(t=>`<button type="button" role="tab" aria-selected="${t[0]===jTab}" class="${t[0]===jTab?'on':''}" data-jt="${t[0]}">${t[1]}${t[0]==='inbox'&&sub?` <span class="jbdg">${sub}</span>`:''}</button>`).join('')}</div>
+ <div id="jBody">${({new:jForm,list:jList,inbox:jInbox,close:jClose,export:jExport,sales:jSales,set:jSet})[jTab]()}</div>`;
+ if(jTab==='new')jLive();if(jTab==='new'&&jF.file)jThumb(jF.file)}
+
+// ---- 작성 ----
+const jSel2=(id,opts,cur,lab)=>`<select class="inp" id="${id}" aria-label="${lab||''}">${opts.map(o=>Array.isArray(o)?`<option value="${o[0]}" ${o[0]===cur?'selected':''}>${esc(o[1])}</option>`:`<option ${o===cur?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+function jForm(){
+ const f=jF,T=f.type,ac=T==='buy'?JC.BUY_ACCTS:T==='sale'?['sale','gsale']:JC.EXP_ACCTS,tot=(+f.supply||0)+(+f.vat||0);
+ return `<div class="jwrap"><form class="jform" id="jForm" onsubmit="return false">
+ ${f.id?`<p class="jedit">${esc(f.no)} 고치는 중 <button type="button" class="slink" data-jnew="${T}">새로 쓰기</button></p>`:''}
+ <div class="jtype" role="radiogroup" aria-label="전표 종류">${Object.entries(JC.TYPES).map(([k,v])=>`<button type="button" role="radio" aria-checked="${k===T}" class="${k===T?'on':''}" data-jtype="${k}"><b>${v[0]}</b><small>${v[1]}</small></button>`).join('')}</div>
+ ${T!=='sale'?`<input type="file" id="jFile" accept="image/*,application/pdf" hidden><div class="jdrop" id="jDrop" tabindex="0" role="button" aria-label="증빙 사진이나 PDF 올리기">
+  <div id="jThumb" class="jthumb" ${f.file?'':'hidden'}></div>
+  <div class="jdropt"><b>${f.file?esc(f.file.name):'증빙을 올리면 AI가 칸을 채웁니다'}</b><small>${f.file?'다른 파일로 바꾸려면 누르세요':'영수증·카드전표·세금계산서 사진 또는 PDF · 휴대폰은 바로 촬영'}</small>
+  ${f.file?`<span class="jdropb"><button type="button" class="btn sm pri" id="jRead">AI로 다시 읽기</button><button type="button" class="btn sm" id="jUnfile">증빙 빼기</button></span>`:''}</div></div>`:''}
+ <div class="jgrid">
+  <div class="fld"><label for="jDoc">증빙 종류</label>${jSel2('jDoc',JC.DOCS,f.doc)}</div>
+  ${T!=='trip'?`<div class="fld"><label for="jTax">과세 구분</label>${jSel2('jTax',JC.TAX.map(x=>[x,x==='불공제'?'불공제(부가세 비용 처리)':x]),f.tax)}</div>`:'<div></div>'}
+  <div class="fld"><label for="jDate">${T==='sale'?'출고일':'사용일'}</label><input class="inp" type="date" id="jDate" value="${f.date}"></div>
+  ${T==='exp'?`<div class="fld"><label for="jTime">시간 <small>(카드 전표)</small></label><input class="inp" type="time" id="jTime" value="${f.time||''}"></div>`:'<div></div>'}
+  ${T!=='trip'?`<div class="fld jspan"><label for="jPn">${T==='exp'?'가맹점':T==='sale'?'거래처(농장)':'공급자'}</label><input class="inp" id="jPn" value="${esc(f.partner.name)}" placeholder="${T==='exp'?'예: GS칼텍스 천안주유소':T==='sale'?'예: 하늘농장':'예: ○○곡물(주)'}" autocomplete="off"></div>
+  <div class="fld"><label for="jBz">사업자번호 <small>(선택)</small></label><input class="inp" id="jBz" inputmode="numeric" value="${esc(f.partner.bizno)}" placeholder="숫자 10자리"></div>
+  <div class="fld"><label for="jTot">합계 금액</label><div class="jwon"><input class="inp" id="jTot" inputmode="numeric" value="${tot?jWon(tot):''}" placeholder="0"><span>원</span></div></div>
+  <div class="fld"><label for="jSup">공급가액</label><div class="jwon"><input class="inp" id="jSup" inputmode="numeric" value="${f.supply?jWon(f.supply):''}"><span>원</span></div></div>
+  <div class="fld"><label for="jVat">부가세</label><div class="jwon"><input class="inp" id="jVat" inputmode="numeric" value="${f.vat?jWon(f.vat):''}"><span>원</span></div></div>`:''}
+  ${T==='trip'?`<div class="jspan2 jtrip"><div class="jtrh"><b>출장 내역</b><small>자가차량은 km × ${jWon(jDoc.settings.kmRate)}원으로 계산합니다</small></div><div id="jLines">${(f.lines||[]).map((l,i)=>jLine(l,i)).join('')}</div>
+   <div class="chips">${Object.entries(JC.TRIP_K).map(([k,v])=>`<button type="button" class="chip" data-jadd="${k}">+ ${v[0]}</button>`).join('')}</div></div>`:''}
+  ${T!=='trip'&&T!=='sale'?`<div class="fld jspan2"><label for="jAc">계정과목</label><div class="jac">${jSel2('jAc',[['','고르세요'],...ac.map(k=>[k,JC.aname(k)])],f.acct,'계정과목')}<span id="jSug" class="jsug"></span></div></div>`:''}
+  ${T==='sale'?`<div class="fld"><label for="jAc">매출 계정</label>${jSel2('jAc',ac.map(k=>[k,JC.aname(k)]),f.acct||'sale')}</div>`:''}
+  <div class="fld"><label for="jDept">부서</label>${jSel2('jDept',[['','고르세요'],...JC.DEPTS.map(x=>[x,x])],f.dept)}</div>
+  ${T==='buy'||T==='sale'?`<div class="fld jspan2"><label for="jItem">품목</label><input class="inp" id="jItem" value="${esc(f.item)}" placeholder="${T==='sale'?'예: 산란 배합사료 26톤':'예: 옥수수 180톤'}"></div>`:''}
+  <div class="fld jspan2"><label for="jMemo">적요 <small>(무엇에 썼는지)</small></label><input class="inp" id="jMemo" value="${esc(f.memo)}" placeholder="${T==='exp'?'예: 영업 차량 주유':T==='trip'?'예: 충남 거래처 순회':T==='sale'?'예: 12월 4주 출고':'예: 12월 옥수수 매입'}"></div>
+  <div class="fld jspan2" id="jEnt" ${['ent','meal'].includes(f.acct)?'':'hidden'}><label for="jPpl">동석자와 목적 <small>(외부 손님이 있으면 기업업무추진비 · 필수)</small></label><div class="jtwo"><input class="inp" id="jPpl" value="${esc(f.people)}" placeholder="예: 하늘농장 대표 외 1명"><input class="inp" id="jPur" value="${esc(f.purpose)}" placeholder="예: 산란 성적 상담" aria-label="목적"></div></div>
+  ${T==='exp'?`<div class="fld"><label for="jApv">카드 승인번호 <small>(중복 확인)</small></label><input class="inp" id="jApv" inputmode="numeric" value="${esc(f.approval)}"></div><div class="fld" id="jWhyF"><label for="jWhy">사용 사유 <small>(주말·심야)</small></label><input class="inp" id="jWhy" value="${esc(f.why)}"></div>`:''}
+ </div></form>
+ <aside class="jside" aria-live="polite"><div class="jsum"><small>합계</small><b id="jSum">0원</b></div><div id="jChk"></div><h3 class="jh3">분개 미리보기 <small>더존 계정 기준</small></h3><div id="jJr"></div>
+  <div class="jbtns"><button type="button" class="btn" id="jSave">임시 저장</button><button type="button" class="btn pri" id="jSub">제출</button></div></aside></div>`}
+const jLine=(l,i)=>`<div class="jln" data-li="${i}">${jSel2('jk'+i,Object.entries(JC.TRIP_K).map(([k,v])=>[k,v[0]]),l.k,'항목')}${l.k==='km'?`<input class="inp" data-lf="route" value="${esc(l.route||'')}" placeholder="출발 → 도착" aria-label="경로"><div class="jwon"><input class="inp" data-lf="km" inputmode="decimal" value="${l.km||''}" placeholder="0" aria-label="거리"><span>km</span></div>`:`<input class="inp" data-lf="memo" value="${esc(l.memo||'')}" placeholder="내용 (선택)" aria-label="내용"><div class="jwon"><input class="inp" data-lf="amt" inputmode="numeric" value="${l.amt?jWon(l.amt):''}" placeholder="0" aria-label="금액"><span>원</span></div>`}<button type="button" class="jx" data-jdel="${i}" aria-label="이 줄 빼기">×</button></div>`;
+const jNum=v=>Math.max(0,Math.round(+String(v||'').replace(/[^\d.]/g,'')||0));
+function jRead(){
+ const f=jF,g=id=>{const e=document.getElementById(id);return e?e.value:undefined};
+ if(g('jDoc')!=null)f.doc=g('jDoc');if(g('jTax')!=null)f.tax=g('jTax');f.date=g('jDate')||'';if(g('jTime')!=null)f.time=g('jTime');
+ if(g('jPn')!=null){f.partner={name:g('jPn').trim(),bizno:g('jBz').replace(/\D/g,'')};f.supply=jNum(g('jSup'));f.vat=jNum(g('jVat'))}
+ if(g('jAc')!=null)f.acct=g('jAc');f.dept=g('jDept')||'';if(g('jItem')!=null)f.item=g('jItem');f.memo=(g('jMemo')||'').trim();
+ if(g('jPpl')!=null){f.people=g('jPpl');f.purpose=g('jPur')}if(g('jApv')!=null){f.approval=g('jApv');f.why=g('jWhy')}
+ if(f.type==='trip')$('#jForm').querySelectorAll('.jln').forEach(r=>{const l=f.lines[+r.dataset.li];if(!l)return;r.querySelectorAll('[data-lf]').forEach(i=>{const k=i.dataset.lf;l[k]=k==='km'?(+i.value||0):k==='amt'?jNum(i.value):i.value})})}
+function jLive(){
+ const f=jF;jRead();
+ if(!jTouch&&f.type!=='trip'&&f.type!=='sale'){const g=JC.suggest(f);const s=$('#jSug'),a=$('#jAc');if(g&&a&&a.value!==g[0]){a.value=g[0];f.acct=g[0]}if(s)s.innerHTML=g?`<span class="jai">추천</span>${esc(g[1])}`:''}
+ else{const s=$('#jSug');if(s){const g=JC.suggest(f);s.innerHTML=g&&g[0]!==f.acct?`<button type="button" class="slink" data-jsug="${g[0]}">추천: ${esc(JC.aname(g[0]))}</button>`:''}}
+ const ent=$('#jEnt');if(ent)ent.hidden=!['ent','meal'].includes(f.acct);
+ const c=JC.checks({...f,status:f.status||'draft'},jDoc,jToday()),J=JC.journal(f,jDoc);
+ const wf=$('#jWhyF');if(wf)wf.hidden=!c.some(r=>r[1]==='odd')&&!f.why;
+ $('#jSum').textContent=jWon(JC.total({...f,_set:jDoc.settings}))+'원';
+ const er=c.filter(r=>r[0]==='err'),wn=c.filter(r=>r[0]==='warn'),fresh=!f.id&&!JC.total({...f,_set:jDoc.settings})&&!(f.partner&&f.partner.name)&&!f.memo&&!f.file;
+ if(fresh){$('#jChk').innerHTML='<div class="jck"><b>칸을 채우면 바로 점검합니다</b><small>필수 칸 · 증빙 · 부가세 · 사업자번호 · 중복 · 제출 기한</small></div>';$('#jJr').innerHTML='<p class="note">금액을 넣으면 분개가 보입니다</p>';$('#jSub').disabled=true;return}
+ $('#jChk').innerHTML=`<div class="jck ${er.length?'bad':wn.length?'mid':'good'}"><b>${er.length?`고칠 것 ${er.length}`:wn.length?`확인할 것 ${wn.length}`:'제출할 수 있습니다'}</b>${er.length||wn.length?'':'<small>필수 칸·증빙·부가세·중복을 모두 확인했습니다</small>'}</div>${[...er,...wn].map(r=>`<p class="jci ${r[0]}"><span aria-hidden="true">${r[0]==='err'?'!':'?'}</span>${esc(r[2])}</p>`).join('')}`;
+ $('#jJr').innerHTML=J.length?`<table class="jjt"><thead><tr><th>구분</th><th>계정</th><th class="r">금액</th></tr></thead><tbody>${J.map(l=>`<tr><td><span class="jdc ${l.dc==='차'?'d':'c'}">${l.dc}변</span></td><td><b>${esc(l.name)}</b><small>${esc(l.code)}${l.partner?' · '+esc(l.partner):''}</small></td><td class="r">${jWon(l.amt)}</td></tr>`).join('')}</tbody></table>`:'<p class="note">금액을 넣으면 분개가 보입니다</p>';
+ $('#jSub').disabled=!!er.length}
+function jTotSplit(){const t=jNum($('#jTot').value),tax=$('#jTax')?$('#jTax').value:'과세';let s=t,v=0;if(tax!=='면세'){s=Math.round(t/1.1);v=t-s}$('#jSup').value=s?jWon(s):'';$('#jVat').value=v?jWon(v):''}
+async function jShrink(file){
+ if(!/^image\/(jpeg|png|webp)/.test(file.type))return file;
+ try{const bmp=await createImageBitmap(file),k=Math.min(1,1800/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));return b&&b.size<file.size?new File([b],file.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):file}catch(e){return file}}
+async function jUpload(file){
+ if(!file)return;if(file.size>15e6){toast('파일이 너무 큽니다');return}
+ file=await jShrink(file);if(file.size>4.3e6){toast('4MB 이하로 올려 주세요');return}
+ jRead();
+ if(!AX.live()){const u=URL.createObjectURL(file),id='loc'+Date.now();jUrls[id]=u;jF.file={id,name:file.name,mime:file.type};jRender();toast('시연 화면에서는 AI 읽기 없이 증빙만 붙습니다. 실제 사이트에서는 AI가 칸을 채웁니다');return}
+ const t=$('.jdropt b');if(t)t.textContent='올리는 중…';
+ try{const fd=new FormData();fd.append('file',file,file.name);const r=await fetch(CFG.apiBase.replace(/\/$/,'')+'/slip/file'+(jAsK()?'?as='+jAsK():''),{method:'POST',headers:{Authorization:'Bearer '+st.auth.token},body:fd});
+  if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error(m||'올리지 못했습니다')}
+  const m=await r.json();jUrls[m.id]=URL.createObjectURL(file);jF.file={id:m.id,name:m.name,mime:m.mime};jRender();jAI()}catch(e){toast(e.message);jRender()}}
+async function jAI(){
+ if(!jF.file)return;if(!AX.live()){toast('AI 읽기는 실제 사이트(로그인 후)에서 됩니다');return}
+ const b=$('#jRead'),t=$('.jdropt small');if(b)b.disabled=true;if(t)t.textContent='AI가 증빙을 읽는 중…';$('#jDrop')&&$('#jDrop').classList.add('busy');
+ try{const o=await AX.req('/slip/read'+(jAsK()?'?as='+jAsK():''),{method:'POST',body:{id:jF.file.id}});jRead();const f=jF,set=(k,v)=>{if(v)f[k]=v};
+  set('doc',o.doc);set('date',o.date);set('time',o.time);if(o.vendor)f.partner.name=o.vendor;if(o.bizno)f.partner.bizno=o.bizno;if(o.supply||o.vat){f.supply=o.supply;f.vat=o.vat}set('tax',o.tax);if(o.item&&(f.type==='buy'))f.item=o.item;set('approval',o.approval);f.ocr=true;jTouch=false;
+  if(!f.memo&&o.item&&f.type==='exp')f.memo=o.item.slice(0,40);
+  jRender();toast(`${o.via}가 읽었습니다. 칸을 확인하고 제출하세요`)}catch(e){toast(e.message);jRender()}}
+async function jThumb(file){const box=$('#jThumb');if(!box)return;let u=jUrls[file.id];
+ if(!u&&AX.live()&&file.id&&file.id!=='demo'){try{const b=await (await AX.raw('/slip/file/'+file.id+(jAsK()?'?as='+jAsK():''))).blob();u=jUrls[file.id]=URL.createObjectURL(new Blob([b],{type:file.mime||b.type}))}catch(e){}}
+ box.innerHTML=u?(/pdf/.test(file.mime||'')?`<span class="jpdf">PDF</span>`:`<img src="${u}" alt="증빙 미리보기">`):'<span class="jpdf">증빙</span>'}
+async function jSaveF(submit){
+ jRead();const f=jF,payload={...f};delete payload._c;
+ const r=await jOp({type:'save',id:f.id||undefined,slip:payload,submit});if(!r)return;
+ toast(submit?'제출했습니다. 회계 담당이 확인합니다':'임시 저장했습니다');jF=jNew(f.type);jTouch=false;jTab=submit?'list':'list';jRender()}
+
+// ---- 목록·상세 ----
+const jStB=s=>`<span class="jst s-${s}">${JC.ST[s]}</span>`;
+const jMons=()=>[...new Set(jDoc.slips.map(s=>s.date.slice(0,7)))].sort().reverse();
+function jRow(s,sel){const e=s._c.filter(r=>r[0]==='err').length,w=s._c.filter(r=>r[0]==='warn').length;
+ return `<div class="jrow ${sel?'sel':''}">${sel!=null?`<label class="jcb"><input type="checkbox" data-jpick="${s.id}" ${jSel.has(s.id)?'checked':''} aria-label="${esc(s.no)} 선택"></label>`:''}<button type="button" class="jrb" data-jopen="${s.id}">
+ <span class="jrd">${s.date.slice(5).replace('-','.')}<small>${esc(s.no.slice(-4))}</small></span><span class="jrm"><b>${esc(s.type==='trip'?s.memo||'출장':s.partner.name||'(거래처 없음)')}</b><small>${JC.TYPES[s.type][0]} · ${esc(s.acct?JC.aname(s.acct):'출장 정산')} · ${esc(s.byName)}${s.dept?' · '+esc(s.dept):''}</small></span>
+ <span class="jrr"><b>${jWon(JC.total({...s,_set:jDoc.settings}))}원</b><span class="jrf">${e?`<i class="e" title="고칠 것">${e}</i>`:''}${w?`<i class="w" title="확인할 것">${w}</i>`:''}${s.file?'<i class="f" title="증빙 있음">증빙</i>':''}${jStB(s.status)}</span></span></button></div>`}
+function jList(){
+ const ms=jMons();if(!jMon)jMon=ms[0]||jToday().slice(0,7);
+ const L=jDoc.slips.filter(s=>s.date.startsWith(jMon)&&(!jFlt||s.status===jFlt)).sort((a,b)=>b.date.localeCompare(a.date)||b.no.localeCompare(a.no));
+ const cnt=k=>jDoc.slips.filter(s=>s.date.startsWith(jMon)&&s.status===k).length;
+ return `<div class="jbar"><select class="inp" id="jMon" aria-label="월">${(ms.length?ms:[jMon]).map(m=>`<option ${m===jMon?'selected':''}>${m}</option>`).join('')}</select><div class="chips" role="group" aria-label="상태">${[['','전체'],...Object.entries(JC.ST)].map(([k,v])=>`<button type="button" class="chip ${k===jFlt?'on':''}" data-jflt="${k}">${v}${k?` <small>${cnt(k)}</small>`:''}</button>`).join('')}</div></div>
+ <div class="jlist">${L.length?L.map(s=>jRow(s)).join(''):'<p class="sempty">전표가 없습니다</p>'}</div>`}
+function jDetail(id){
+ const s=jDoc.slips.find(x=>x.id===id);if(!s)return;const w=jDoc.who,J=JC.journal(s,jDoc),own=s.by===w.email&&['draft','rej'].includes(s.status);
+ dlg(`<div class="spdlgh"><h2>${esc(s.no)} ${jStB(s.status)}</h2><button class="btn sm" value="x">닫기</button></div>
+ <div class="jdg">${s.file?`<div class="jthumb lg" id="jThumb"></div>`:''}<dl class="jdl">
+  <div><dt>종류</dt><dd>${JC.TYPES[s.type][0]} · ${esc(s.doc)}${s.type!=='trip'?' · '+esc(s.tax):''}</dd></div><div><dt>날짜</dt><dd>${s.date}${s.time?' '+s.time:''}</dd></div>
+  ${s.type!=='trip'?`<div><dt>거래처</dt><dd>${esc(s.partner.name)}${s.partner.bizno?` <small>${esc(s.partner.bizno.replace(/(\d{3})(\d{2})(\d{5})/,'$1-$2-$3'))}</small>`:''}</dd></div>`:''}
+  <div><dt>금액</dt><dd><b>${jWon(JC.total({...s,_set:jDoc.settings}))}원</b>${s.type!=='trip'?` <small>공급가 ${jWon(s.supply)} · 부가세 ${jWon(s.vat)}</small>`:''}</dd></div>
+  <div><dt>적요</dt><dd>${esc(s.memo||'—')}${s.item?` · ${esc(s.item)}`:''}</dd></div>${s.people?`<div><dt>동석자·목적</dt><dd>${esc(s.people)} · ${esc(s.purpose)}</dd></div>`:''}
+  <div><dt>작성</dt><dd>${esc(s.byName)}${s.dept?' · '+esc(s.dept):''}${s.ocr?' · <span class="jai">AI 읽음</span>':''}</dd></div>
+  ${s.appr?`<div><dt>${s.status==='rej'?'반려':'승인'}</dt><dd>${esc(s.appr.by)} · ${esc(s.appr.at)}${s.appr.why?`<p class="jrej">${esc(s.appr.why)}</p>`:''}</dd></div>`:''}</dl></div>
+ ${s._c.length?`<div class="jcks">${[...s._c].sort((a,b)=>a[0]===b[0]?0:a[0]==='err'?-1:1).map(r=>`<p class="jci ${r[0]}"><span aria-hidden="true">${r[0]==='err'?'!':'?'}</span>${esc(r[2])}</p>`).join('')}</div>`:''}
+ <table class="jjt"><thead><tr><th>구분</th><th>계정</th><th>적요</th><th class="r">금액</th></tr></thead><tbody>${J.map(l=>`<tr><td><span class="jdc ${l.dc==='차'?'d':'c'}">${l.dc}변</span></td><td><b>${esc(l.name)}</b><small>${esc(l.code)}${l.partner?' · '+esc(l.partner):''}</small></td><td><small>${esc(l.memo)}</small></td><td class="r">${jWon(l.amt)}</td></tr>`).join('')}</tbody></table>
+ <div class="acts2">${own?`<button type="button" class="btn" data-jdelslip="${s.id}">삭제</button><button type="button" class="btn" data-jedit="${s.id}">고치기</button>${s._c.some(r=>r[0]==='err')?'':`<button type="button" class="btn pri" data-jsubmit="${s.id}">제출</button>`}`:''}
+ ${w.role==='acct'&&s.status==='sub'?`<button type="button" class="btn" data-jrej="${s.id}">반려</button><button type="button" class="btn pri" data-jok="${s.id}" ${s._c.some(r=>r[0]==='err')?'disabled title="고칠 것이 있어 승인할 수 없습니다"':''}>승인</button>`:''}</div>`);
+ $('#dlg').classList.add('swide');if(s.file)jThumb(s.file)}
+function jRejDlg(ids){
+ dlg(`<h2>반려 ${ids.length>1?ids.length+'건':''}</h2><p class="note">작성자에게 고칠 내용이 그대로 보입니다.</p><div class="chips">${['증빙을 첨부해 주세요','계정과목을 확인해 주세요','부가세 금액을 확인해 주세요','적요를 구체적으로 적어 주세요','동석자·목적을 적어 주세요','개인 비용으로 보입니다'].map(x=>`<button type="button" class="chip" data-jwhy="${esc(x)}">${x}</button>`).join('')}</div>
+ <div class="fld"><label for="jRw">반려 사유</label><textarea class="inp" id="jRw"></textarea></div><div class="acts2"><button class="btn" value="x">취소</button><button type="button" class="btn pri" id="jRgo">반려</button></div>`);
+ $('#dlg').querySelectorAll('[data-jwhy]').forEach(b=>b.onclick=()=>{const t=$('#jRw');t.value=(t.value?t.value+' / ':'')+b.dataset.jwhy});$('#jRw').focus();
+ $('#jRgo').onclick=async()=>{if(await jOp({type:'judge',ids,ok:false,why:$('#jRw').value})){$('#dlg').close();jSel.clear();toast('반려했습니다');jRender()}}}
+
+// ---- 결재함 ----
+function jInbox(){
+ const L=jDoc.slips.filter(s=>s.status==='sub').sort((a,b)=>a.date.localeCompare(b.date)),clean=L.filter(s=>!s._c.length);
+ for(const id of [...jSel])if(!L.some(s=>s.id===id))jSel.delete(id);
+ return `<div class="jbar"><p class="note">제출된 전표 ${L.length}건 · 점검에 걸린 것이 없는 전표 ${clean.length}건</p><div class="jbtnr">${clean.length?`<button type="button" class="btn" data-jokclean>문제없는 ${clean.length}건 한꺼번에 승인</button>`:''}${jSel.size?`<button type="button" class="btn" data-jrejsel>선택 반려</button><button type="button" class="btn pri" data-joksel>선택 ${jSel.size}건 승인</button>`:''}</div></div>
+ <div class="jlist">${L.length?L.map(s=>jRow(s,jSel.has(s.id))).join(''):'<p class="sempty">결재할 전표가 없습니다</p>'}</div>`}
+
+// ---- 마감 현황 ----
+function jClose(){
+ const t=jToday(),m=t.slice(0,7),set=jDoc.settings,a=jDoc.who.role==='acct';
+ const cd=new Date(t+'T00:00:00');cd.setMonth(cd.getMonth()+1);cd.setDate(set.close);const dd=Math.round((cd-day0())/864e5);
+ const prev=m,M=jDoc.slips.filter(s=>s.date.startsWith(prev)),c=k=>M.filter(s=>s.status===k);
+ const noFile=M.filter(s=>['exp','trip'].includes(s.type)&&s._c.some(r=>r[1]==='file')&&s.status!=='post'),late=M.filter(s=>s._c.some(r=>r[1]==='late')),errs=M.filter(s=>['draft','rej'].includes(s.status));
+ const k=(l,v,sub,cls='')=>`<div class="slk ${cls}"><small>${l}</small><b>${v}</b><em>${sub}</em></div>`;
+ const D={};for(const s of M){const x=D[s.dept||'미지정']=D[s.dept||'미지정']||{n:0,amt:0,open:0,miss:0};x.n++;x.amt+=JC.total({...s,_set:set});if(['draft','rej','sub'].includes(s.status))x.open++;if(noFile.includes(s))x.miss++}
+ const lst=(h,L,empty)=>`<section class="jcl"><h3>${h} <span class="spcc">${L.length}</span></h3>${L.length?L.slice(0,8).map(s=>jRow(s)).join(''):`<p class="sempty">${empty}</p>`}</section>`;
+ return `<div class="jdday ${dd<=3?'hot':''}"><b>${m.slice(5)}월 마감까지 D-${Math.max(0,dd)}</b><span>${cd.getMonth()+1}월 ${set.close}일 마감 · 사용일로부터 ${set.due}일 안에 제출</span></div>
+ <div class="slead">${k(a?'전체 전표':'내 전표',M.length,`${m} 사용분`)}${k('작성 중·반려',errs.length,'아직 제출 전',errs.length?'warn':'')}${k('결재 대기',c('sub').length,'회계 확인 전')}${k('증빙 확인',noFile.length,'사진 없음·3만원 초과',noFile.length?'warn':'')}</div>
+ <div class="jcls">${lst(a?'반려·작성 중 (작성자 조치)':'제출하지 않은 내 전표',errs,'모두 제출했습니다')}${lst('증빙이 없는 전표',noFile,'증빙이 모두 있습니다')}${lst('제출 기한을 넘긴 전표',late,'기한을 넘긴 전표가 없습니다')}</div>
+ ${a?`<h3 class="sh3">부서별</h3><div class="tbl"><table><thead><tr><th>부서</th><th class="r">건수</th><th class="r">금액</th><th class="r">미처리</th><th class="r">증빙 없음</th></tr></thead><tbody>${Object.entries(D).sort((x,y)=>y[1].open-x[1].open).map(([d,x])=>`<tr><td>${esc(d)}</td><td class="r">${x.n}</td><td class="r">${jWon(x.amt)}</td><td class="r ${x.open?'neg':''}">${x.open}</td><td class="r ${x.miss?'neg':''}">${x.miss}</td></tr>`).join('')}</tbody></table></div>`:''}`}
+
+// ---- 더존 내보내기 ----
+function jExport(){
+ const L=jDoc.slips.filter(s=>s.status==='ok').sort((a,b)=>a.date.localeCompare(b.date)),J=L.flatMap(s=>JC.journal(s,jDoc).map(l=>({...l,s})));
+ const dr=J.filter(l=>l.dc==='차').reduce((a,l)=>a+l.amt,0),cr=J.filter(l=>l.dc==='대').reduce((a,l)=>a+l.amt,0);
+ return `<div class="jbar"><p class="note">승인된 전표 ${L.length}건 → 분개 ${J.length}줄. 받은 파일을 더존 일반전표 엑셀 업로드에 올린 뒤 <b>더존 반영 완료</b>를 누르면 다시 나오지 않습니다.</p><div class="jbtnr">${L.length?`<button type="button" class="btn" data-jcsv>CSV 받기</button><button type="button" class="btn pri" data-jposted>더존 반영 완료로 표시</button>`:''}</div></div>
+ ${L.length?`<div class="tbl"><table class="jxt"><thead><tr><th>전표일자</th><th>번호</th><th>구분</th><th>코드</th><th>계정과목</th><th>거래처</th><th>적요</th><th class="r">차변</th><th class="r">대변</th></tr></thead><tbody>${J.map(l=>`<tr><td>${l.s.date}</td><td>${esc(l.s.no.slice(-4))}</td><td>${l.dc==='차'?'3 차변':'4 대변'}</td><td>${esc(l.code)}</td><td>${esc(l.name)}</td><td>${esc(l.partner)}</td><td><small>${esc(l.memo)}</small></td><td class="r">${l.dc==='차'?jWon(l.amt):''}</td><td class="r">${l.dc==='대'?jWon(l.amt):''}</td></tr>`).join('')}<tr class="jtot"><td colspan="7">합계 ${dr===cr?'· 차대 일치':'· <b class="neg">차대 불일치</b>'}</td><td class="r">${jWon(dr)}</td><td class="r">${jWon(cr)}</td></tr></tbody></table></div>`:'<p class="sempty">내보낼 승인 전표가 없습니다</p>'}
+ <p class="note">열: ${JC.CSV_HEAD.join(' · ')}. 회사 더존 업로드 양식과 열 순서·계정코드가 다르면 [설정]에서 코드를 바꾸고, 열 순서는 AX 전략본부에 알려 주세요.</p>`}
+function jCsvDl(){const L=jDoc.slips.filter(s=>s.status==='ok');const b=new Blob([JC.csv(L,jDoc)],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=`더존_일반전표_${jToday()}.csv`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast(`${L.length}건 파일을 받았습니다`)}
+
+// ---- 매출 일괄 ----
+function jSales(){
+ const P=JC.parseSales(jSalesTxt);
+ return `<p class="note">출고 프로그램이나 매출 back data에서 줄을 복사해 붙여 넣으면 <b>거래처·출고일별로 매출 전표</b>를 만듭니다. 배합사료는 부가세 면세라 기본값을 면세(계산서)로 둡니다.</p>
+ <div class="fld"><label for="jSt">출고 내역 붙여넣기 <small>출고일 · 거래처 · 사업자번호 · 품목 · 수량(kg) · 단가 · 금액 (탭 또는 쉼표)</small></label><textarea class="inp jsta" id="jSt" placeholder="2026-12-30	푸른들농장		산란 배합사료	12000	708	8496000">${esc(jSalesTxt)}</textarea></div>
+ ${P.groups.length?`<div class="tbl"><table><thead><tr><th>출고일</th><th>거래처</th><th>품목</th><th class="r">줄</th><th class="r">금액</th></tr></thead><tbody>${P.groups.map(g=>`<tr><td>${g.date}</td><td>${esc(g.name)}</td><td><small>${esc(g.items.map(x=>x.item).join(', '))}</small></td><td class="r">${g.items.length}</td><td class="r">${jWon(g.amt)}</td></tr>`).join('')}</tbody></table></div>`:''}
+ ${P.bad.length?`<p class="jci warn"><span>?</span>${P.bad.join(', ')}번째 줄은 날짜·거래처·금액을 읽지 못해 뺐습니다</p>`:''}
+ <div class="acts2"><button type="button" class="btn pri" data-jmksales ${P.groups.length?'':'disabled'}>매출 전표 ${P.groups.length}건 만들기</button></div>`}
+
+// ---- 설정 ----
+function jSet(){const s=jDoc.settings,cd=s.codes||{};
+ return `<div class="jgrid jset"><div class="fld"><label for="sClose">월 마감일</label><div class="jwon"><input class="inp" id="sClose" type="number" min="1" max="28" value="${s.close}"><span>일</span></div></div>
+ <div class="fld"><label for="sDue">제출 기한 <small>(사용일로부터)</small></label><div class="jwon"><input class="inp" id="sDue" type="number" min="1" value="${s.due}"><span>일</span></div></div>
+ <div class="fld"><label for="sKm">자가차량 km 단가</label><div class="jwon"><input class="inp" id="sKm" type="number" min="0" value="${s.kmRate}"><span>원</span></div></div>
+ <div class="fld"><label for="sPf">적격증빙 기준</label><div class="jwon"><input class="inp" id="sPf" type="number" min="0" value="${s.proofLimit}"><span>원 초과</span></div></div>
+ <div class="fld"><label for="sEl">기업업무추진비 카드 기준</label><div class="jwon"><input class="inp" id="sEl" type="number" min="0" value="${s.entLimit}"><span>원 초과</span></div></div></div>
+ <h3 class="sh3">계정코드 <small class="note">비워 두면 더존 기본 계정표 예시를 씁니다. 생산·품질 부서는 제조원가(5xx) 코드가 자동으로 붙습니다.</small></h3>
+ <div class="jcodes">${Object.entries(JC.ACCTS).map(([k,a])=>`<label><span>${esc(a[0])}</span><input class="inp" data-jcode="${k}" inputmode="numeric" value="${esc(cd[k]||'')}" placeholder="${a[1]}${a[2]&&a[2]!==a[1]?' / '+a[2]:''}"></label>`).join('')}</div>
+ <div class="acts2">${jDoc.sample?'<button type="button" class="btn" data-jreset>시범 데이터 지우고 실제 사용 시작</button>':''}<button type="button" class="btn pri" data-jsetsave>설정 저장</button></div>`}
+
+// ---- 이벤트 ----
+document.addEventListener('click',async e=>{
+ const v=e.target.closest('#v-slip,#dlg');if(!v||!jDoc)return;
+ const t=e.target.closest('[data-jt],[data-jnew],[data-jtype],[data-jadd],[data-jdel],[data-jsug],[data-jopen],[data-jflt],[data-jedit],[data-jsubmit],[data-jdelslip],[data-jok],[data-jrej],[data-jokclean],[data-joksel],[data-jrejsel],[data-jcsv],[data-jposted],[data-jmksales],[data-jsetsave],[data-jreset],#jSave,#jSub,#jRead,#jUnfile,#jDrop');if(!t)return;const d=t.dataset;
+ if(d.jt){jTab=d.jt;jRender();return}
+ if(d.jnew){jF=jNew(d.jnew);jTouch=false;jTab='new';jRender();return}
+ if(d.jtype){jRead();const o=jF;jF={...jNew(d.jtype),date:o.date,dept:o.dept,memo:o.memo,file:d.jtype==='sale'?undefined:o.file,partner:o.partner,supply:o.supply,vat:o.vat,id:o.id,no:o.no};jTouch=false;jRender();return}
+ if(d.jadd){jRead();jF.lines.push({k:d.jadd,km:0,amt:0,route:'',memo:''});jRender();return}
+ if(d.jdel){jRead();jF.lines.splice(+d.jdel,1);jRender();return}
+ if(d.jsug){$('#jAc').value=d.jsug;jTouch=false;jLive();return}
+ if(t.id==='jSave'){jSaveF(false);return}if(t.id==='jSub'){jSaveF(true);return}
+ if(t.id==='jRead'){e.stopPropagation();jAI();return}
+ if(t.id==='jUnfile'){e.stopPropagation();jRead();delete jF.file;jRender();return}
+ if(t.id==='jDrop'){$('#jFile').click();return}
+ if(d.jopen){jDetail(d.jopen);return}
+ if(d.jflt!==undefined){jFlt=d.jflt;jRender();return}
+ if(d.jedit){const s=jDoc.slips.find(x=>x.id===d.jedit);$('#dlg').close();jF=JSON.parse(JSON.stringify(s));delete jF._c;jTouch=true;jTab='new';jRender();return}
+ if(d.jsubmit){if(await jOp({type:'submit',id:d.jsubmit})){$('#dlg').close();toast('제출했습니다');jRender()}return}
+ if(d.jdelslip){if(!confirm('이 전표를 지울까요?'))return;if(await jOp({type:'del',id:d.jdelslip})){$('#dlg').close();toast('지웠습니다');jRender()}return}
+ if(d.jok){if(await jOp({type:'judge',ids:[d.jok],ok:true})){$('#dlg').close();toast('승인했습니다');jRender()}return}
+ if(d.jrej){jRejDlg([d.jrej]);return}
+ if(d.jokclean!==undefined){const ids=jDoc.slips.filter(s=>s.status==='sub'&&!s._c.length).map(s=>s.id);if(await jOp({type:'judge',ids,ok:true})){toast(`${ids.length}건 승인했습니다`);jRender()}return}
+ if(d.joksel!==undefined){const ids=[...jSel],n=jDoc.slips.filter(s=>ids.includes(s.id)&&s._c.some(r=>r[0]==='err')).length;if(await jOp({type:'judge',ids,ok:true})){jSel.clear();toast(n?`승인했습니다 (고칠 것이 있는 ${n}건은 남겼습니다)`:'승인했습니다');jRender()}return}
+ if(d.jrejsel!==undefined){jRejDlg([...jSel]);return}
+ if(d.jcsv!==undefined){jCsvDl();return}
+ if(d.jposted!==undefined){const ids=jDoc.slips.filter(s=>s.status==='ok').map(s=>s.id);if(!confirm(`${ids.length}건을 더존 반영 완료로 표시할까요? 먼저 CSV를 받아 업로드했는지 확인해 주세요.`))return;if(await jOp({type:'post',ids})){toast('더존 반영 완료로 표시했습니다');jRender()}return}
+ if(d.jmksales!==undefined){const n=await jOp({type:'sales',text:jSalesTxt});if(n){jSalesTxt='';toast(`매출 전표 ${n}건을 만들어 결재함에 올렸습니다`);jTab='inbox';jRender()}return}
+ if(d.jsetsave!==undefined){const g=id=>+$('#'+id).value,codes={};document.querySelectorAll('[data-jcode]').forEach(i=>{if(i.value.trim())codes[i.dataset.jcode]=i.value.trim()});if(await jOp({type:'settings',settings:{close:g('sClose'),due:g('sDue'),kmRate:g('sKm'),proofLimit:g('sPf'),entLimit:g('sEl'),codes}})){toast('설정을 저장했습니다');jRender()}return}
+ if(d.jreset!==undefined){if(!confirm('시범 전표를 모두 지우고 실제 사용을 시작할까요? 되돌릴 수 없습니다.'))return;if(await jOp({type:'reset'})){toast('시범 데이터를 지웠습니다');jRender()}return}
+});
+document.addEventListener('input',e=>{
+ if(!jDoc||!e.target.closest)return;
+ if(e.target.id==='jSt'){jSalesTxt=e.target.value;const p=e.target.selectionStart;$('#jBody').innerHTML=jSales();const n=$('#jSt');n.focus();n.setSelectionRange(p,p);return}
+ if(!e.target.closest('#jForm'))return;
+ if(e.target.id==='jTot')jTotSplit();
+ if(['jSup','jVat','jTot'].includes(e.target.id)||e.target.dataset.lf==='amt'){const i=e.target,v=jNum(i.value);i.value=v?jWon(v):''}
+ if(e.target.id==='jAc')jTouch=true;
+ jLive()});
+document.addEventListener('change',e=>{
+ if(!jDoc||!e.target.closest)return;
+ if(e.target.id==='jAs'){st.slipAs=e.target.value;save();jDoc=null;jF=null;jSel.clear();slipV();return}
+ if(e.target.id==='jMon'){jMon=e.target.value;jRender();return}
+ if(e.target.dataset&&e.target.dataset.jpick){const id=e.target.dataset.jpick;e.target.checked?jSel.add(id):jSel.delete(id);const b=$('#jBody');if(b&&jTab==='inbox')b.innerHTML=jInbox();return}
+ if(e.target.id==='jFile'){jUpload(e.target.files[0]);return}
+ if(e.target.id==='jTax'){jTotSplit();jLive();return}
+ if(/^jk\d+$/.test(e.target.id)){jRead();jF.lines[+e.target.id.slice(2)].k=e.target.value;jRender();return}
+ if(e.target.closest('#jForm'))jLive()});
+document.addEventListener('dragover',e=>{const z=e.target.closest&&e.target.closest('#jDrop');if(z){e.preventDefault();z.classList.add('over')}});
+document.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.closest('#jDrop');if(z)z.classList.remove('over')});
+document.addEventListener('drop',e=>{const z=e.target.closest&&e.target.closest('#jDrop');if(z){e.preventDefault();z.classList.remove('over');jUpload(e.dataTransfer.files[0])}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.id==='jDrop'){e.preventDefault();$('#jFile').click()}});
+document.addEventListener('paste',e=>{if(!$('#jDrop')||e.target.closest&&e.target.closest('input,textarea'))return;const f=[...(e.clipboardData||{}).files||[]][0];if(f)jUpload(f)});
+
+const views={sales:salesV,slip:slipV,home,report:reportV,spirit:spiritV,time:timeV,onboard:onboardV,box:boxV,search:searchV,tune:tuneV,chat:chatV,challenge:challengeV,tools:toolsV,ai:aiV,progress:progV,learn:learnV,rules:rulesV,voice:voiceV};
 function vBadge(k){const m=VMAP[k],sec=$('#v-'+k);if(!sec)return;let b=sec.querySelector('.vbadge');if(!m){b&&b.remove();return}
  const v=SPV[m[0]],q=v.p[m[1]];if(!b){b=document.createElement('a');b.className='vbadge';const h1=sec.querySelector('h1');h1.parentNode.insertBefore(b,h1)}
  b.href='#spirit';b.dataset.vgo=m[0];b.style.cssText=`--a:${v.c[0]};--b:${v.c[3]};--s:${v.c[2]}`;
