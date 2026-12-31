@@ -107,32 +107,38 @@ async function addLog(entry) { const L = await getJSON('toollog', []); L.push(en
 
 // ---- 전표 증빙 읽기 (Gemini → 실패 시 Claude) ----
 const kstDay = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
-const RPROMPT = `이 이미지는 한국의 영수증·카드전표·세금계산서·계산서·현금영수증 중 하나다. 보이는 값만 읽어 JSON 하나로 답한다. 추측하지 말고 안 보이면 빈 문자열이나 0.
-{"doc":"법인카드|세금계산서|계산서|현금영수증|간이영수증 중 하나(카드 매출전표는 법인카드)","date":"YYYY-MM-DD","time":"HH:MM","vendor":"가맹점·공급자 상호","bizno":"공급자 사업자번호 숫자 10자리","supply":공급가액 숫자,"vat":부가세 숫자,"total":합계 숫자,"item":"주요 품목 한 줄","approval":"카드 승인번호","tax":"과세|면세"}`;
-async function readReceipt(buf, mime) {
+const RPROMPT = `이 이미지는 한국의 영수증·카드전표·(전자)세금계산서·계산서·현금영수증 중 하나다. 우리 회사는 서부사료(주식회사)다. 보이는 값만 읽어 JSON 하나로 답한다. 추측하지 말고 안 보이면 빈 문자열이나 0.
+세금계산서·계산서는 왼쪽(공급자)과 오른쪽(공급받는자)을 구분한다. 서부사료가 공급받는자면 side는 "매입"이고 vendor·bizno는 공급자 값, 서부사료가 공급자면 side는 "매출"이고 vendor·bizno는 공급받는자 값이다. 영수증·카드전표는 side "매입".
+date는 작성일자, item은 품목들을 "첫 품목 외 N건"처럼 한 줄로, approval은 카드 승인번호나 국세청 승인번호(하이픈 유지).
+{"doc":"법인카드|세금계산서|계산서|현금영수증|간이영수증 중 하나(카드 매출전표는 법인카드)","side":"매입|매출","date":"YYYY-MM-DD","time":"HH:MM","vendor":"상대방 상호","bizno":"상대방 사업자번호 숫자 10자리","supply":공급가액 숫자,"vat":부가세(세액) 숫자,"total":합계 숫자,"item":"품목 한 줄","approval":"승인번호","tax":"과세|면세"}`;
+async function readReceipt(buf, mime, prefer = 'claude') {
   const data = buf.toString('base64'), gk = process.env.GEMINI_API_KEY, ak = process.env.ANTHROPIC_API_KEY; let txt = '', via = '';
-  if (gk) for (const m of [process.env.GEMINI_MODEL_FLASH || 'gemini-3.5-flash', 'gemini-flash-latest']) {
-    try {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${gk}`, { method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ inlineData: { mimeType: mime, data } }, { text: RPROMPT }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0 } }) });
-      if (!r.ok) continue; const j = await r.json(); txt = (j.candidates?.[0]?.content?.parts || []).map(x => x.text || '').join(''); if (txt) { via = 'Gemini'; break; }
-    } catch {}
-  }
-  if (!txt && ak && mime !== 'image/heic') {
+  const gem = async () => {
+    if (!gk) return; for (const m of [process.env.GEMINI_MODEL_FLASH || 'gemini-3.5-flash', 'gemini-flash-latest']) {
+      try {
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${gk}`, { method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ contents: [{ role: 'user', parts: [{ inlineData: { mimeType: mime, data } }, { text: RPROMPT }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0 } }) });
+        if (!r.ok) continue; const j = await r.json(); txt = (j.candidates?.[0]?.content?.parts || []).map(x => x.text || '').join(''); if (txt) { via = 'Gemini'; return; }
+      } catch {}
+    }
+  };
+  const cla = async () => {
+    if (!ak || mime === 'image/heic') return;
     try {
       const blk = mime === 'application/pdf' ? { type: 'document', source: { type: 'base64', media_type: mime, data } } : { type: 'image', source: { type: 'base64', media_type: mime, data } };
       const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'x-api-key': ak, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
         body: JSON.stringify({ model: process.env.CLAUDE_MODEL || 'claude-sonnet-5-5', max_tokens: 800, messages: [{ role: 'user', content: [blk, { type: 'text', text: RPROMPT + '\nJSON만 답한다.' }] }] }) });
-      if (r.ok) { const j = await r.json(); txt = (j.content || []).map(x => x.text || '').join(''); via = 'Claude'; }
+      if (r.ok) { const j = await r.json(); txt = (j.content || []).map(x => x.text || '').join(''); if (txt) via = 'Claude'; }
     } catch {}
-  }
+  };
+  if (prefer === 'claude') { await cla(); if (!txt) await gem(); } else { await gem(); if (!txt) await cla(); }
   if (!txt) E(502, 'AI가 증빙을 읽지 못했습니다. 직접 입력해 주세요');
   let o = {}; try { o = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1)); } catch { E(502, 'AI 답을 해석하지 못했습니다. 직접 입력해 주세요'); }
   const n = v => Math.max(0, Math.round(+String(v || 0).replace(/[^\d.-]/g, '') || 0));
   let supply = n(o.supply), vat = n(o.vat); const tot = n(o.total), tax = o.tax === '면세' ? '면세' : '과세';
   if (!supply && tot) { if (tax === '과세') { supply = Math.round(tot / 1.1); vat = tot - supply; } else supply = tot; }
   return { via, doc: SLIP.DOCS.includes(o.doc) ? o.doc : '', date: /^\d{4}-\d{2}-\d{2}$/.test(o.date) ? o.date : '', time: /^\d{1,2}:\d{2}$/.test(o.time || '') ? o.time : '',
-    vendor: String(o.vendor || '').slice(0, 60), bizno: String(o.bizno || '').replace(/\D/g, '').slice(0, 10), supply, vat, tax, item: String(o.item || '').slice(0, 120), approval: String(o.approval || '').replace(/[^\dA-Za-z]/g, '').slice(0, 20) };
+    vendor: String(o.vendor || '').slice(0, 60), bizno: String(o.bizno || '').replace(/\D/g, '').slice(0, 10), supply, vat, tax, item: String(o.item || '').slice(0, 120), approval: String(o.approval || '').replace(/[^\dA-Za-z-]/g, '').slice(0, 30), side: o.side === '매출' ? '매출' : '매입' };
 }
 
 // ---- 라우터 ----
@@ -309,13 +315,30 @@ async function route(req, res, p, q) {
     return send(res, 200, { ...SALES.view(doc, w), admin: u.role === 'admin' });
   }
 
+  // 전표 서식 회사 공통 설정 (계정코드·계정명·사업장·거래처별 처리 방식) — 비공개 저장소, 로그인한 임직원만
+  if (p === '/slip/conf') {
+    const u = await need(req); const cur = await getJSON('slipconf', { codes: {}, names: {}, site: '', tpl: [] });
+    if (M === 'GET') return send(res, 200, cur);
+    if (M === 'PUT') {
+      const b = await json(req), S = v => String(v == null ? '' : v).trim();
+      if (b.codes && typeof b.codes === 'object') { cur.codes = {}; for (const k in b.codes) if (SLIP.ACCTS[k] && /^\d{3,6}$/.test(S(b.codes[k]))) cur.codes[k] = S(b.codes[k]); }
+      if (b.names && typeof b.names === 'object') { cur.names = {}; for (const k in b.names) if (SLIP.ACCTS[k] && S(b.names[k])) cur.names[k] = S(b.names[k]).slice(0, 30); }
+      if (b.site !== undefined) cur.site = S(b.site).slice(0, 30);
+      if (b.tpl && typeof b.tpl === 'object') {
+        const t = b.tpl, x = { name: S(t.name).slice(0, 60), bizno: S(t.bizno).replace(/\D/g, '').slice(0, 10), code: S(t.code).slice(0, 20), type: SLIP.TYPES[t.type] ? t.type : 'exp', doc: SLIP.DOCS.includes(t.doc) ? t.doc : '세금계산서', tax: SLIP.TAX.includes(t.tax) ? t.tax : '과세', acct: SLIP.ACCTS[t.acct] ? t.acct : '', memo: S(t.memo).slice(0, 120), dept: SLIP.DEPTS.includes(t.dept) ? t.dept : '', by: u.email, at: kstDay() };
+        if (x.name && x.acct) { const sn = SLIP.short(x.name); cur.tpl = [x, ...(cur.tpl || []).filter(o => !(x.bizno && o.bizno === x.bizno) && SLIP.short(o.name) !== sn)].slice(0, 300); }
+      }
+      await putJSON('slipconf', cur); return send(res, 200, cur);
+    }
+  }
+
   // 전표 서식: 증빙을 AI가 읽어 칸을 채웁니다. 증빙은 저장하지 않고 읽기만 합니다.
   if (p === '/slip/ocr' && M === 'POST') {
     await need(req);
     const b = await json(req), MIME = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'application/pdf'];
     if (!MIME.includes(b.mime)) E(400, '사진(JPG·PNG·WEBP)이나 PDF만 읽을 수 있습니다');
     const buf = Buffer.from(String(b.data || ''), 'base64'); if (!buf.length) E(400, '증빙이 비었습니다'); if (buf.length > 3.1e6) E(413, '3MB 이하로 올려 주세요');
-    return send(res, 200, await readReceipt(buf, b.mime));
+    return send(res, 200, await readReceipt(buf, b.mime, b.prefer === 'gemini' ? 'gemini' : 'claude'));
   }
 
   // 툴 허브

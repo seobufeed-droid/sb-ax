@@ -29,19 +29,24 @@ export const EXP_ACCTS = ['meal', 'ent', 'trav', 'car', 'tel', 'supp', 'fee', 's
 export const BUY_ACCTS = ['raw', 'sub', 'goods', 'ship', 'supp', 'repair', 'fee'];
 export const TRIP_K = { km: ['자가차량 유류비', 'car'], toll: ['통행료', 'trav'], park: ['주차비', 'trav'], hotel: ['숙박비', 'trav'], daily: ['일비', 'trav'], fare: ['대중교통·택시', 'trav'] };
 
-export const DEF_SET = { close: 5, due: 7, kmRate: 250, entLimit: 30000, proofLimit: 30000, codes: {}, unit: '', deptCode: '', empNo: '', car: '' };
-export const code = (doc, k, dept) => { const a = ACCTS[k]; if (!a) return ''; const c = (doc.settings && doc.settings.codes || {})[k]; if (c) return c; return MFG.includes(dept) && a[2] ? a[2] : a[1]; };
-export const aname = k => (ACCTS[k] || [k])[0];
+export const DEF_SET = { close: 5, due: 7, kmRate: 250, entLimit: 30000, proofLimit: 30000, codes: {}, names: {}, unit: '', deptCode: '', empNo: '', car: '', site: '', memoFmt: true };
+// 회사 계정표(코드·이름)와 거래처별 처리 방식은 공개 저장소에 두지 않습니다.
+// 로그인 후 서버(비공개 저장소)의 회사 공통 설정(doc.settings.co)에서 불러옵니다. 없으면 더존 기본 계정표 예시.
+const CO = doc => (doc && doc.settings && doc.settings.co) || {};
+export const known = (k, doc) => !!((CO(doc).codes || {})[k] || (doc && doc.settings && doc.settings.codes || {})[k]);
+export const code = (doc, k, dept) => { const a = ACCTS[k]; if (!a) return ''; const c = (doc && doc.settings && doc.settings.codes || {})[k] || (CO(doc).codes || {})[k]; if (c) return c; return MFG.includes(dept) && a[2] ? a[2] : a[1]; };
+export const aname = (k, doc) => (doc && doc.settings && doc.settings.names || {})[k] || (CO(doc).names || {})[k] || (ACCTS[k] || [k])[0];
 
 // ---- 계정 추천 (가맹점명·품목·적요로) ----
 const RULES = [
+  [/시세\s?문자|시세\s?정보|시세정보료|수신거부|문자\s?발송|SMS|LMS/i, 'ad', '거래처 시세 문자 → 광고선전비(홍보)'],
   [/주유|오일|에너지|칼텍스|S-?OIL|충전소|세차|정비|타이어|카센터|자동차|엔진오일/i, 'car', '주유·차량 정비'],
   [/하이패스|통행료|도로공사|톨게이트|주차|파킹|KTX|코레일|SRT|고속버스|시외버스|항공|택시|카카오\s?T|호텔|모텔|숙박|리조트|펜션/i, 'trav', '교통·숙박'],
   [/택배|퀵|화물|대한통운|로젠|한진|우체국택배|용차|운송/i, 'ship', '운반·택배'],
   [/우편|통신|KT|SKT|LG\s?U|인터넷|휴대폰/i, 'tel', '통신'],
   [/교육|세미나|연수|학회|강의|워크숍/i, 'edu', '교육'],
   [/서점|도서|문고|인쇄|출력|교보|영풍/i, 'print', '도서·인쇄'],
-  [/수수료|등기|공증|법무|세무|노무|협회비|회비/i, 'fee', '수수료'],
+  [/수수료|등기|공증|법무|세무|노무|협회비|회비|정보이용|구독|이용료|플랫폼|솔루션/i, 'fee', '수수료'],
   [/옥수수|대두박|소맥|밀기울|단백피|곡물|원료|어분|채종박|DDGS/i, 'raw', '사료 원료'],
   [/첨가제|비타민|미네랄|프리믹스|효소|생균제|포장지|PP\s?백|톤백|라벨/i, 'sub', '부재료·포장재'],
   [/광고|현수막|판촉|기념품|달력|홍보|전단/i, 'ad', '홍보·판촉'],
@@ -92,7 +97,7 @@ export function checks(s, doc, today) {
   if (['exp', 'trip'].includes(s.type)) {
     const proofAmt = s.type === 'trip' ? (s.lines || []).filter(l => l.k !== 'km').reduce((a, l) => a + (+l.amt || 0), 0) : tot;
     if (s.type === 'trip' && !proofAmt) { /* 자가차량 거리 정산만 있으면 증빙 대신 운행 기록 */ }
-    else if (!s.file && proofAmt > set.proofLimit && s.doc !== '법인카드') err('file', `${set.proofLimit.toLocaleString('ko-KR')}원이 넘으면 적격증빙(카드·세금계산서·현금영수증)을 첨부해야 합니다`);
+    else if (!s.file && proofAmt > set.proofLimit && !['법인카드', '세금계산서', '계산서', '현금영수증'].includes(s.doc)) err('file', `${set.proofLimit.toLocaleString('ko-KR')}원이 넘으면 적격증빙(카드·세금계산서·현금영수증)을 첨부해야 합니다`);
     else if (!s.file) warn('file', '증빙 사진을 첨부하지 않았습니다');
     if (s.doc === '간이영수증' && tot > set.proofLimit) err('doc', `간이영수증은 ${set.proofLimit.toLocaleString('ko-KR')}원 이하만 인정됩니다`);
   }
@@ -118,10 +123,28 @@ export function checks(s, doc, today) {
   return R;
 }
 
+// ---- 거래처별 처리 방식 (지난 전표와 같게 자동 세팅) ----
+// 저장한 전표에서 거래처마다 계정·적요·부서·거래처코드를 기억합니다 (내 브라우저 + 회사 공통 설정).
+export function tplFind(list, p) {
+  if (!p) return null; const bz = String(p.bizno || '').replace(/\D/g, ''), sn = short(p.name);
+  return (list || []).find(t => bz && t.bizno === bz) || (sn.length >= 3 && (list || []).find(t => short(t.name) === sn)) || null;
+}
+export const tplOf = s => ({ name: s.partner.name, bizno: s.partner.bizno || '', code: s.partner.code || '', type: s.type, doc: s.doc, tax: s.tax, acct: s.acct, memo: s.memo, dept: s.dept });
+
+// ---- 적요: 작성자)내용(거래처)_월  (예: 홍길동)시세문자(○○연구소)_11월) ----
+export const short = n => String(n || '').replace(/\(주\)|㈜|주식회사|\(유\)|유한회사|\s+/g, '').trim();
+export function memoText(s, doc) {
+  const m = String(s.memo || '').trim(), set = { ...DEF_SET, ...(doc && doc.settings || {}) }; if (!m || !set.memoFmt) return m;
+  if (/^[^)]{1,10}\).+_\d{1,2}월$/.test(m)) return m;
+  const who = String(s.byName || '').trim(), pn = short(s.partner && s.partner.name), mo = s.date ? +s.date.slice(5, 7) + '월' : '';
+  return `${who ? who + ')' : ''}${m}${pn && !m.includes(pn) ? `(${pn})` : ''}${mo ? '_' + mo : ''}`;
+}
+
 // ---- 분개 ----
 export function journal(s, doc) {
   const set = { ...DEF_SET, ...(doc.settings || {}) }, dept = s.dept || '', L = [];
-  const add = (dc, k, amt, partner, memo) => { if (amt) L.push({ dc, k, code: code(doc, k, dept), name: aname(k), amt: Math.round(amt), partner: partner || '', memo: memo || s.memo || '' }); };
+  const mt = memoText(s, doc);
+  const add = (dc, k, amt, partner, memo) => { if (amt) L.push({ dc, k, code: code(doc, k, dept), name: aname(k, doc), amt: Math.round(amt), partner: partner || '', memo: memo || mt || '' }); };
   const pn = s.partner && s.partner.name || '', who = s.byName || '';
   if (s.type === 'trip') {
     let t = 0; for (const l of s.lines || []) { const a = lineAmt(s, l, set); t += a; add('차', TRIP_K[l.k] ? TRIP_K[l.k][1] : 'trav', a, '', `${TRIP_K[l.k] ? TRIP_K[l.k][0] : '출장'}${l.k === 'km' ? ` ${l.km}km ${l.route || ''}` : l.memo ? ' ' + l.memo : ''} · ${s.memo || ''}`.trim()); }
@@ -133,7 +156,7 @@ export function journal(s, doc) {
   const ded = s.tax === '과세' && s.acct !== 'ent' && ['법인카드', '세금계산서', '현금영수증'].includes(s.doc);
   add('차', s.acct || (s.type === 'buy' ? 'raw' : 'supp'), ded ? sup : tot, pn);
   if (ded) add('차', 'vatin', vat, pn);
-  add('대', s.type === 'buy' ? 'ap' : 'pay', tot, s.type === 'buy' ? pn : s.doc === '법인카드' ? '법인카드' : `임직원 ${who}`);
+  add('대', s.type === 'buy' ? 'ap' : 'pay', tot, s.type === 'buy' || ['세금계산서', '계산서'].includes(s.doc) ? pn : s.doc === '법인카드' ? '법인카드' : `임직원 ${who}`);
   return L;
 }
 
@@ -159,15 +182,23 @@ export function taxKind(s) {   // 부가세 줄 관리항목 '세무구분' 예�
   return (s.type === 'sale' ? { '11': '과세매출', '13': '면세매출', '17': '카드과세매출', '18': '카드면세매출', '22': '현금과세매출', '23': '현금면세매출' } : { '51': '과세매입', '53': '면세매입', '54': '불공제매입', '57': '카드과세매입', '58': '카드면세매입', '61': '현금과세매입', '62': '현금면세매입' })[d[0]] || '';
 }
 export function iuLines(s, doc) {
-  const J = journal(s, doc), ev = EVID[s.doc] || '', bz = (s.partner && s.partner.bizno || '').replace(/(\d{3})(\d{2})(\d{5})/, '$1-$2-$3'), tk = taxKind(s), car = (doc.settings && doc.settings.car) || '';
+  const set = { ...DEF_SET, ...(doc && doc.settings || {}) }, J = journal(s, doc), ev = EVID[s.doc] || '', car = set.car || '';
+  const pc = s.partner && s.partner.code, pname = s.partner && s.partner.name || '', pfull = pname ? `${pname}${pc ? `(${pc})` : ''}` : '';
+  const taxL = `${s.tax === '면세' ? '면세' : s.tax === '불공제' ? '불공' : '과세'}(${ev || s.doc})`, ymdN = (s.date || '').replace(/-/g, '');
+  const won = n => Math.round(+n || 0).toLocaleString('ko-KR');
   return J.map((l, i) => {
+    const isVat = l.k === 'vatin' || l.k === 'vatout', isPay = ['pay', 'ap', 'ar'].includes(l.k), isExp = !isVat && !isPay && l.dc === (s.type === 'sale' ? '대' : '차');
+    const who = l.partner === pname ? pfull : l.partner;
+    // 관리내역: ERP iU 관리항목을 * 로 이은 모양 (지난 처리 전표와 같은 순서)
+    const mg = isVat ? [set.site || (CO(doc).site || ''), taxL, ymdN, won(s.supply), who] : isPay ? [who] : s.type === 'trip' ? [s.dept || '', who] : [s.dept || '', who, taxL];
     const m = [];
-    if (l.partner) m.push(['거래처', l.partner]);
-    if (bz && l.partner && s.partner && l.partner === s.partner.name) m.push(['사업자번호', bz]);
-    if (l.k === 'vatin' || l.k === 'vatout') { if (tk) m.push(['세무구분', tk]); m.push(['공급가액', String(s.supply || 0)]); }
-    if (s.approval && (l.k === 'pay' || l.k === 'vatin')) m.push(['카드 승인번호', s.approval]);
+    if (who) m.push(['거래처', who]);
+    if (s.partner && s.partner.bizno && l.partner === pname) m.push(['사업자번호', s.partner.bizno.replace(/(\d{3})(\d{2})(\d{5})/, '$1-$2-$3')]);
+    if (isVat) { m.push(['사업장', set.site || (CO(doc).site || '')]); m.push(['세무구분', taxL]); m.push(['일자', ymdN]); m.push(['공급가액', String(s.supply || 0)]); }
+    if (s.approval && isPay) m.push([s.doc === '법인카드' ? '카드 승인번호' : s.doc === '현금영수증' ? '현금영수증 승인번호' : '국세청 승인번호', s.approval]);
     if (s.people && l.k === 'ent') m.push(['동석자·목적', `${s.people}${s.purpose ? ' · ' + s.purpose : ''}`]);
-    return { no: i + 1, dc: l.dc + '변', code: l.code, name: l.name, memo: l.memo, amt: l.amt, link: l.k === 'vatin' || l.k === 'vatout' ? '부가세' : '일반', car: l.k === 'car' ? car || '(차량 선택)' : '', ev: l.dc === '차' ? ev : '', mg: m, k: l.k };
+    return { no: i + 1, dc: l.dc + '변', code: l.code, name: l.name, memo: l.memo, amt: l.amt, mgText: mg.filter(x => x !== '' && x != null).join('*'),
+      bud: isExp ? (s.dept || '') : '', budAcct: isExp ? l.name : '', link: isVat ? '부가세대급금' : '일반', car: l.k === 'car' ? car || '(차량 선택)' : '', ev: isExp ? ev : '', mg: m, k: l.k, known: known(l.k) };
   });
 }
 export const FORM = { exp: '지출결의서', trip: '출장여비 정산서', buy: '매입 전표', sale: '매출 전표' };
@@ -234,9 +265,9 @@ function clean(o, w) {
   const t = TYPES[o.type] ? o.type : 'exp';
   const s = { type: t, date: /^\d{4}-\d{2}-\d{2}$/.test(o.date) ? o.date : '', time: /^\d{1,2}:\d{2}$/.test(o.time || '') ? o.time : '',
     dept: DEPTS.includes(o.dept) ? o.dept : (w.team && DEPTS.includes(w.team) ? w.team : ''), doc: DOCS.includes(o.doc) ? o.doc : '법인카드', tax: TAX.includes(o.tax) ? o.tax : '과세',
-    partner: { name: S(o.partner && o.partner.name).slice(0, 60), bizno: S(o.partner && o.partner.bizno).replace(/[^\d]/g, '').slice(0, 10) },
+    partner: { name: S(o.partner && o.partner.name).slice(0, 60), bizno: S(o.partner && o.partner.bizno).replace(/[^\d]/g, '').slice(0, 10), code: S(o.partner && o.partner.code).slice(0, 20) },
     supply: N(o.supply), vat: N(o.vat), acct: ACCTS[o.acct] ? o.acct : '', memo: S(o.memo).slice(0, 120), item: S(o.item).slice(0, 120),
-    people: S(o.people).slice(0, 120), purpose: S(o.purpose).slice(0, 120), why: S(o.why).slice(0, 120), approval: S(o.approval).replace(/[^\dA-Za-z]/g, '').slice(0, 20),
+    people: S(o.people).slice(0, 120), purpose: S(o.purpose).slice(0, 120), why: S(o.why).slice(0, 120), approval: S(o.approval).replace(/[^\dA-Za-z-]/g, '').slice(0, 30),
     ocr: !!o.ocr };
   if (t === 'trip') s.lines = (Array.isArray(o.lines) ? o.lines : []).slice(0, 20).map(l => ({ k: TRIP_K[l.k] ? l.k : 'fare', km: Math.min(5000, +l.km || 0), amt: N(l.amt), route: S(l.route).slice(0, 80), memo: S(l.memo).slice(0, 60) }));
   if (o.file && o.file.id) s.file = { id: S(o.file.id).slice(0, 80), name: S(o.file.name).slice(0, 80), mime: S(o.file.mime).slice(0, 60) };
