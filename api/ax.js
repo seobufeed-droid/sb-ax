@@ -309,41 +309,13 @@ async function route(req, res, p, q) {
     return send(res, 200, { ...SALES.view(doc, w), admin: u.role === 'admin' });
   }
 
-  // 전표 (경비·출장·매입·매출) — 규칙은 slip-core.js
-  if (p === '/slip' || p.startsWith('/slip/')) {
-    const u = await need(req), today = kstDay();
-    let doc = await getJSON('slip', null); if (!doc) { doc = SLIP.seed(today); await putJSON('slip', doc); }
-    doc.files = doc.files || {};
-    let w = { role: u.slip === 'acct' || u.role === 'admin' ? 'acct' : 'me', email: u.email, name: u.name || u.email.split('@')[0], team: u.team || '' };
-    const as = q.get('as');   // 시범 데이터일 때(또는 관리자) 역할 미리보기: me / acct
-    if (doc.sample && (as === 'me' || as === 'acct')) w = as === 'me' ? { role: 'me', email: 'sample:a', name: '영업 A', team: '영업부' } : { ...w, role: 'acct' };
-    else if (doc.sample && !as && w.role === 'me') w = { role: 'me', email: 'sample:a', name: '영업 A', team: '영업부' };
-    const fid = p.match(/^\/slip\/file\/([\w-]+)$/);
-    if (fid && M === 'GET') {
-      const f = doc.files[fid[1]]; if (!f) E(404, '파일이 없습니다');
-      if (!(w.role === 'acct' || f.by === w.email || f.by === u.email || doc.slips.some(s => s.file && s.file.id === fid[1] && SLIP.can.see(w, s)))) E(403, '볼 수 없는 증빙입니다');
-      const buf = await getFile(fid[1]); if (!buf) E(404, '파일이 없습니다'); return sendFile(res, buf, f.name);
-    }
-    if (p === '/slip/file' && M === 'POST') {
-      const f = await multipart(req); if (!f || !f.data.length) E(400, '파일이 없습니다');
-      const ext = (f.name.split('.').pop() || '').toLowerCase(), MIME = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', heic: 'image/heic', pdf: 'application/pdf' };
-      if (!MIME[ext]) E(400, '사진(JPG·PNG·WEBP)이나 PDF만 올릴 수 있습니다'); if (f.data.length > MAXF) E(413, '파일이 4MB를 넘습니다');
-      const id = uid('r'); await putFile(id, f.data);
-      doc.files[id] = { by: w.email, name: f.name.slice(0, 80), mime: MIME[ext], at: today, size: f.data.length }; await putJSON('slip', doc);
-      return send(res, 200, { id, name: doc.files[id].name, mime: MIME[ext] });
-    }
-    if (p === '/slip/read' && M === 'POST') {   // 증빙을 AI가 읽어 칸을 채웁니다 (사람이 확인 후 저장)
-      const b = await json(req), f = doc.files[b.id]; if (!f) E(404, '먼저 증빙을 올려 주세요');
-      const buf = await getFile(b.id); if (!buf) E(404, '파일이 없습니다');
-      return send(res, 200, await readReceipt(buf, f.mime));
-    }
-    if (p === '/slip' && M === 'POST') {
-      const b = await json(req); let r;
-      try { r = SLIP.apply(doc, w, b.op || {}, today); } catch (e) { E(400, e.message); }
-      await putJSON('slip', doc);
-      return send(res, 200, { ...SLIP.view(doc, w, today), admin: u.role === 'admin', res: r && r.id ? r.id : r });
-    }
-    if (p === '/slip') return send(res, 200, { ...SLIP.view(doc, w, today), admin: u.role === 'admin' });
+  // 전표 서식: 증빙을 AI가 읽어 칸을 채웁니다. 증빙은 저장하지 않고 읽기만 합니다.
+  if (p === '/slip/ocr' && M === 'POST') {
+    await need(req);
+    const b = await json(req), MIME = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'application/pdf'];
+    if (!MIME.includes(b.mime)) E(400, '사진(JPG·PNG·WEBP)이나 PDF만 읽을 수 있습니다');
+    const buf = Buffer.from(String(b.data || ''), 'base64'); if (!buf.length) E(400, '증빙이 비었습니다'); if (buf.length > 3.1e6) E(413, '3MB 이하로 올려 주세요');
+    return send(res, 200, await readReceipt(buf, b.mime));
   }
 
   // 툴 허브

@@ -137,6 +137,21 @@ export function journal(s, doc) {
   return L;
 }
 
+// ---- 더존 입력 안내: 매입매출전표 유형 (iCUBE 기준) ----
+// 매출 11 과세 · 13 면세 · 17 카드과세 · 18 카드면세 · 22 현금과세 · 23 현금면세
+// 매입 51 과세 · 53 면세 · 54 불공 · 57 카드과세 · 58 카드면세 · 61 현금과세 · 62 현금면세
+export function dzType(s) {
+  if (s.type === 'trip' || ['간이영수증', '증빙 없음'].includes(s.doc)) return null;   // 일반전표로 입력
+  const free = s.tax === '면세', D = s.doc;
+  if (s.acct === 'ent' && D === '법인카드' && !free) return null;   // 카드 접대비: 부가세 불공제 → 일반전표
+  if (s.type === 'sale') return D === '법인카드' ? (free ? ['18', '카드면세'] : ['17', '카드과세']) : D === '현금영수증' ? (free ? ['23', '현금면세'] : ['22', '현금과세']) : free ? ['13', '면세'] : ['11', '과세'];
+  if (s.tax === '불공제' || (s.acct === 'ent' && !free && ['세금계산서'].includes(D))) return ['54', '불공'];
+  if (D === '법인카드') return free ? ['58', '카드면세'] : ['57', '카드과세'];
+  if (D === '현금영수증') return free ? ['62', '현금면세'] : ['61', '현금과세'];
+  return free || D === '계산서' ? ['53', '면세'] : ['51', '과세'];
+}
+export const FORM = { exp: '지출결의서', trip: '출장여비 정산서', buy: '매입 전표', sale: '매출 전표' };
+
 // ---- 더존 업로드용 CSV (회계팀 업로드 양식과 열 순서를 맞춰 쓰세요) ----
 export const CSV_HEAD = ['전표일자', '전표번호', '구분', '계정코드', '계정과목', '거래처명', '사업자번호', '적요', '차변금액', '대변금액', '부서', '작성자'];
 export function csv(slips, doc) {
