@@ -1160,13 +1160,19 @@ body.kb .tabbar{display:none}
 .sgr .sbar{width:100%}.sgv{font-size:13px;color:var(--mut);white-space:nowrap}.sgv b{color:var(--ink)}.sgp{font-weight:800;font-size:13.5px;text-align:right}.sgp.ok{color:#0a7a2f}.sgt{font-size:12.5px;color:var(--mut)}.sgt small{display:block}.sgt .neg{color:#c62828}
 /* 전표 */
 .jintro{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--pan);border-radius:14px;padding:12px 16px;margin-bottom:10px}.jintro .btn{flex:none;white-space:nowrap}.jintro p{margin:0;font-size:13.5px;line-height:1.55}
+.jdsec{display:flex;align-items:center;gap:6px;margin:4px 0 0;font-size:12.5px;font-weight:800}.jdsec small{font-weight:400;color:var(--mut);flex:1}
+.jiu{list-style:none;margin:0;padding:0;display:grid;gap:6px}.jiu>li{border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:grid;gap:6px}
+.jiuh{display:flex;align-items:center;gap:6px}.jiun{flex:none;width:20px;height:20px;border-radius:50%;background:var(--pan);display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--mut)}.jiuh b{font-size:13.5px}.jiunm{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.jiua{flex:none}
+.jiuc{display:flex;align-items:center;gap:6px}.jiul{font-size:11.5px;color:var(--mut)}.jium{flex:1;min-width:0;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jiut{display:flex;flex-wrap:wrap;gap:4px}.jiut:empty{display:none}.jiut i{font-style:normal;font-size:11px;background:var(--pan);color:var(--mut);border-radius:6px;padding:1px 7px}
+.jiumg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;background:color-mix(in srgb,#1f4fd8 5%,transparent);border-radius:8px;padding:6px 8px}.jiumg small{font-size:11px;font-weight:800;color:#1f4fd8;width:100%}.jiumg span{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--mut)}.jiumg b{color:var(--ink);font-weight:600}.jiumg .jcp{min-height:26px;padding:0 7px}
 .jdzh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:4px}.jdzh .jh3{margin:0}.jdzt{font-size:12px;color:var(--mut)}.jdzt b{color:var(--g);font-size:13px}
 .jdz{margin:0;display:grid;gap:2px;border:1px solid var(--line);border-radius:12px;padding:4px 8px}.jdz>div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:center;min-height:36px;border-bottom:1px solid var(--line)}.jdz>div:last-child{border-bottom:0}
 .jdz dt{font-size:12px;color:var(--mut);font-weight:600}.jdz dd{margin:0;display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}.jdz dd span{font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .jcp{flex:none;min-height:30px;padding:0 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font:600 11.5px inherit;color:var(--g);cursor:pointer}.jcp:hover{border-color:var(--g)}.jcp:active{transform:scale(.96)}
 .jkeep{width:100%;min-height:42px}.jxd{align-self:center;margin-right:10px}.jset2{grid-template-columns:repeat(3,minmax(0,1fr))}.jbtns .btn:disabled{opacity:.45}
 .jbdg{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:#c62828;color:#fff;font-size:11.5px;font-weight:800;padding:0 5px;margin-left:2px}
-.jwrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+.jwrap{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:18px;align-items:start}
 .jform{display:grid;gap:14px;min-width:0}
 .jedit{margin:0;font-size:13.5px;background:#fff4e0;color:#7a4a00;border-radius:10px;padding:8px 12px}
 .jtype{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -3031,7 +3037,7 @@ async function slipV(){
  const el=$('#slipB');if(!el)return;await jCore();if(!jF)jF=jNew('exp');jRender()}
 function jRender(){
  const el=$('#slipB');if(!el)return;const H=st.slipHist||[];
- el.innerHTML=`<div class="jintro"><p><b>ERP에 바로 넣지 않습니다.</b> 증빙을 올리면 AI가 읽고, 계정과목과 더존 입력값을 만들어 줍니다. <b>복사해서 더존에 붙여 넣거나, 서식을 인쇄</b>해 결재를 받으세요.</p><button type="button" class="btn sm" data-jset>기준 설정</button></div>
+ el.innerHTML=`<div class="jintro"><p><b>더존 ERP iU 전표입력 화면 순서</b>대로 값을 만들어 줍니다. 증빙을 올리면 AI가 읽고 계정과목을 추천합니다. <b>칸별로 복사해 붙여 넣거나, 서식을 인쇄</b>해 결재를 받으세요.</p><button type="button" class="btn sm" data-jset>기준 설정</button></div>
  <div class="stabs" role="tablist" aria-label="전표 화면">${[['new','서식 작성'],['hist',`최근 작성 ${H.length?H.length:''}`]].map(t=>`<button type="button" role="tab" aria-selected="${t[0]===jTab}" class="${t[0]===jTab?'on':''}" data-jt="${t[0]}">${t[1]}</button>`).join('')}</div>
  <div id="jBody">${jTab==='new'?jForm():jHist()}</div>`;
  if(jTab==='new'){jLive();jThumb()}}
@@ -3081,16 +3087,11 @@ function jRead(){
  if(g('jAc')!=null)f.acct=g('jAc');f.dept=g('jDept')||'';f.byName=(g('jBy')||'').trim();if(g('jItem')!=null)f.item=g('jItem');f.memo=(g('jMemo')||'').trim();
  if(g('jPpl')!=null){f.people=g('jPpl');f.purpose=g('jPur')}if(g('jApv')!=null){f.approval=g('jApv');f.why=g('jWhy')}
  if(f.type==='trip')$('#jForm').querySelectorAll('.jln').forEach(r=>{const l=f.lines[+r.dataset.li];if(!l)return;r.querySelectorAll('[data-lf]').forEach(i=>{const k=i.dataset.lf;l[k]=k==='km'?(+i.value||0):k==='amt'?jNum(i.value):i.value})})}
-const jCp=(v,lab)=>`<button type="button" class="jcp" data-jcp="${esc(String(v))}" aria-label="${esc(lab)} 복사" title="복사">복사</button>`;
+const jCp=(v,lab,tx)=>`<button type="button" class="jcp" data-jcp="${esc(String(v))}" aria-label="${esc(lab)} 복사" title="${esc(lab)} 복사">${tx||'복사'}</button>`;
 function jRows(f){
- const set=jSetv(),doc=jDocv(),dz=JC.dzType(f),J=JC.journal(f,doc),R=[];
- const r=(k,v,raw)=>{if(v!==''&&v!=null)R.push([k,v,raw==null?v:raw])};
- r('일자',f.date);
- if(dz){r('유형',`${dz[0]} ${dz[1]}`,dz[0]);r('품목',f.item||f.memo);r('공급가액',jWon(f.supply),f.supply);r('부가세',jWon(f.vat),f.vat);r('거래처',f.partner.name);r('사업자번호',(f.partner.bizno||'').replace(/(\d{3})(\d{2})(\d{5})/,'$1-$2-$3'),f.partner.bizno);if(f.approval)r('카드 승인번호',f.approval)}
- else{if(f.partner&&f.partner.name)r('거래처',f.partner.name)}
- r('적요',[f.memo,f.people?`(${f.people}${f.purpose?' · '+f.purpose:''})`:''].filter(Boolean).join(' '));
- if(f.dept)r('부서',f.dept);
- return {dz,J,R}}
+ const set=jSetv(),doc=jDocv(),L=JC.iuLines(f,doc);
+ const H=[['회계단위',set.unit||'(설정)',set.unit],['작성부서',[set.deptCode,f.dept].filter(Boolean).join(' ')||'(설정)',set.deptCode],['작성사원',[set.empNo,f.byName].filter(Boolean).join(' ')||'—',set.empNo],['회계일자',f.date.replace(/-/g,'/'),f.date.replace(/-/g,'/')],['전표구분','대체','대체'],['전표유형','일반','일반'],['품의내역',[JC.FORM[f.type],f.partner&&f.partner.name,f.memo].filter(Boolean).join(' · '),[JC.FORM[f.type],f.partner&&f.partner.name,f.memo].filter(Boolean).join(' · ')]];
+ return {H,L}}
 function jLive(){
  const f=jF;jRead();if(!$('#jSum'))return;
  if(!jTouch&&f.type!=='trip'&&f.type!=='sale'){const g=JC.suggest(f);const s=$('#jSug'),a=$('#jAc');if(g&&a&&a.value!==g[0]){a.value=g[0];f.acct=g[0]}if(s)s.innerHTML=g?`<span class="jai">추천</span>${esc(g[1])}`:''}
@@ -3101,12 +3102,16 @@ function jLive(){
  $('#jSum').textContent=jWon(tot)+'원';
  const fresh=!tot&&!(f.partner&&f.partner.name)&&!f.memo&&!jImg,er=c.filter(r=>r[0]==='err'),wn=c.filter(r=>r[0]==='warn');
  $('#jChk').innerHTML=fresh?'<div class="jck"><b>칸을 채우면 바로 점검합니다</b><small>필수 칸 · 증빙 · 부가세 · 사업자번호 · 중복</small></div>':`<div class="jck ${er.length?'bad':wn.length?'mid':'good'}"><b>${er.length?`고칠 것 ${er.length}`:wn.length?`확인할 것 ${wn.length}`:'더존에 넣을 준비가 됐습니다'}</b>${er.length||wn.length?'':'<small>필수 칸·증빙·부가세·중복을 모두 확인했습니다</small>'}</div>${[...er,...wn].map(r=>`<p class="jci ${r[0]}"><span aria-hidden="true">${r[0]==='err'?'!':'?'}</span>${esc(r[2])}</p>`).join('')}`;
- const {dz,J,R}=jRows(f);
- $('#jDzT').innerHTML=fresh?'':dz?`매입매출전표 · <b>${dz[0]}</b> ${dz[1]}`:'일반전표';
- $('#jOut').innerHTML=fresh||!tot?'<p class="note">금액을 넣으면 더존에 입력할 값이 순서대로 보입니다</p>':
-  `<dl class="jdz">${R.map(([k,v,raw])=>`<div><dt>${k}</dt><dd><span>${esc(v)}</span>${jCp(raw,k)}</dd></div>`).join('')}</dl>
-  <table class="jjt"><thead><tr><th>구분</th><th>계정</th><th class="r">금액</th><th></th></tr></thead><tbody>${J.map(l=>`<tr><td><span class="jdc ${l.dc==='차'?'d':'c'}">${l.dc}변</span></td><td><b>${esc(l.code)} ${esc(l.name)}</b><small>${esc(l.partner)}</small></td><td class="r">${jWon(l.amt)}</td><td>${jCp(l.code,l.name+' 코드')}</td></tr>`).join('')}</tbody></table>
-  ${dz?'<p class="note">매입매출전표는 유형·공급가·부가세를 넣으면 부가세 줄이 자동으로 생깁니다. 비용 계정만 위 코드로 바꾸세요.</p>':''}`;
+ const {H,L}=jRows(f);
+ $('#jDzT').innerHTML=fresh?'':`ERP iU 전표입력 · ${L.length}줄`;
+ $('#jOut').innerHTML=fresh||!tot?'<p class="note">금액을 넣으면 더존 ERP iU 전표입력 화면 순서대로 값이 보입니다</p>':
+  `<p class="jdsec">① 머리 <small>화면 위쪽 칸</small></p><dl class="jdz">${H.map(([k,v,raw])=>`<div><dt>${k}</dt><dd><span>${esc(v)}</span>${raw?jCp(raw,k):''}</dd></div>`).join('')}</dl>
+  <p class="jdsec">② 전표 줄 <small>순번 · 차대 · 계정코드 · 적요 · 금액 · 증빙</small><button type="button" class="jcp" id="jCopyGrid">줄 전체 복사</button></p>
+  <ol class="jiu">${L.map(l=>`<li><div class="jiuh"><span class="jiun">${l.no}</span><span class="jdc ${l.dc==='차변'?'d':'c'}">${l.dc}</span><b>${esc(l.code)}</b><span class="jiunm">${esc(l.name)}</span><b class="jiua">${jWon(l.amt)}</b></div>
+   <div class="jiuc"><span class="jium">${esc(l.memo)}</span>${jCp(l.code,'계정코드','코드')}${jCp(l.memo,'적요','적요')}${jCp(l.amt,'금액','금액')}</div>
+   <div class="jiut">${l.link!=='일반'?`<i>연동과목 ${l.link}</i>`:''}${l.ev?`<i>증빙 ${l.ev}</i>`:''}${l.car?`<i>업무용차량 ${esc(l.car)}</i>`:''}</div>
+   ${l.mg.length?`<div class="jiumg"><small>관리항목</small>${l.mg.map(([k,v])=>`<span>${k} <b>${esc(v)}</b>${jCp(v,k)}</span>`).join('')}</div>`:''}</li>`).join('')}</ol>
+  <p class="note">줄을 다 넣은 뒤 화면 아래 차변·대변 합계가 같고 차액이 0인지 확인하세요. 계정코드는 회사 계정표 기준으로 [기준 설정]에서 맞춥니다.</p>`;
  $('#jCopyAll').disabled=$('#jPrint').disabled=fresh||!tot}
 function jTotSplit(){const t=jNum($('#jTot').value),tax=$('#jTax')?$('#jTax').value:'과세';let s=t,v=0;if(tax!=='면세'){s=Math.round(t/1.1);v=t-s}$('#jSup').value=s?jWon(s):'';$('#jVat').value=v?jWon(v):''}
 async function jShrink(file){
@@ -3128,23 +3133,24 @@ async function jAI(){
   jRender();toast(`${o.via}가 읽었습니다. 칸을 확인해 주세요`)}catch(e){toast(e.message);jRender()}}
 function jThumb(){const box=$('#jThumb');if(!box||!jImg)return;box.innerHTML=/pdf/.test(jImg.mime)?'<span class="jpdf">PDF</span>':`<img src="${jImg.url}" alt="증빙 미리보기">`}
 async function jCopy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'복사했습니다')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg||'복사했습니다')}catch(x){toast('복사하지 못했습니다')}a.remove()}}
-function jCopyAll(){jRead();const f=jF,{dz,J,R}=jRows(f);
- const txt=[`[${JC.FORM[f.type]}] ${dz?'매입매출전표 '+dz.join(' '):'일반전표'}`,...R.map(([k,v])=>`${k}\t${v}`),'— 분개',...J.map(l=>`${l.dc}변\t${l.code}\t${l.name}\t${l.amt}\t${l.partner}`)].join('\n');jCopy(txt,'입력값을 복사했습니다. 메모장·엑셀·메신저에 붙여 넣을 수 있습니다')}
+function jCopyAll(){jRead();const f=jF,{H,L}=jRows(f);
+ const txt=[`[${JC.FORM[f.type]}] 더존 ERP iU 전표입력`,...H.map(([k,v])=>`${k}\t${v}`),'— 전표 줄 (순번 차대 계정코드 계정명 적요 금액 연동과목 증빙)',...L.map(l=>[l.no,l.dc,l.code,l.name,l.memo,l.amt,l.link,l.ev].join('\t')+(l.mg.length?'\n  관리항목 '+l.mg.map(m=>m.join(': ')).join(' / '):''))].join('\n');jCopy(txt,'입력값을 복사했습니다. 메모장·엑셀·메신저에 붙여 넣을 수 있습니다')}
+function jCopyGrid(){jRead();const {L}=jRows(jF);jCopy(L.map(l=>[l.dc,l.code,l.name,l.memo,l.amt].join('\t')).join('\n'),'전표 줄을 복사했습니다 (차대·계정코드·계정명·적요·금액, 탭 구분). 붙여넣기가 안 되면 칸별 복사를 쓰세요')}
 function jKeep(){jRead();const f=JSON.parse(JSON.stringify(jF)),H=st.slipHist=st.slipHist||[];f.hid=f.hid||'h'+Date.now().toString(36);f.saved=new Date().toISOString().slice(0,16).replace('T',' ');f.no=f.date;f.status='ok';
  const i=H.findIndex(x=>x.hid===f.hid);if(i>=0)H.splice(i,1);H.unshift(f);st.slipHist=H.slice(0,40);save();jF.hid=f.hid;toast('최근 작성에 저장했습니다 (이 브라우저에만, 증빙 사진은 빼고)')}
 function jPrint(){
- jRead();const f=jF,set=jSetv(),{dz,J}=jRows(f),tot=JC.total({...f,_set:set}),c=JC.checks({...f,file:jImg?{id:'x'}:null,status:'draft',id:f.hid},jDocv(),jToday()).filter(r=>r[1]!=='late'&&r[0]==='err');
+ jRead();const f=jF,set=jSetv(),J=JC.journal(f,jDocv()),IU=JC.iuLines(f,jDocv()),tot=JC.total({...f,_set:set}),c=JC.checks({...f,file:jImg?{id:'x'}:null,status:'draft',id:f.hid},jDocv(),jToday()).filter(r=>r[1]!=='late'&&r[0]==='err');
  if(c.length&&!confirm(`고칠 것이 ${c.length}개 남았습니다. 그래도 인쇄할까요?`))return;
  const row=(k,v)=>`<tr><th>${k}</th><td>${v}</td></tr>`,ln=f.type==='trip'?`<table class="t"><thead><tr><th>항목</th><th>내용</th><th>금액</th></tr></thead><tbody>${(f.lines||[]).map(l=>`<tr><td>${JC.TRIP_K[l.k][0]}</td><td>${esc(l.k==='km'?`${l.route||''} · ${l.km}km × ${jWon(set.kmRate)}원`:l.memo||'')}</td><td class="r">${jWon(JC.lineAmt(f,l,set))}</td></tr>`).join('')}</tbody></table>`:'';
  const html=`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>${JC.FORM[f.type]}</title><style>
  @page{size:A4;margin:16mm}body{font-family:'Pretendard','Malgun Gothic',sans-serif;color:#111;font-size:11pt}h1{font-size:20pt;text-align:center;letter-spacing:8px;margin:0 0 4mm}
  .top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:5mm}.co{font-size:10pt;color:#444}.ap{border-collapse:collapse}.ap td,.ap th{border:1px solid #333;width:20mm;text-align:center;font-size:9pt}.ap th{background:#f2f2f2;height:6mm}.ap td{height:16mm}
- table.i,table.t{width:100%;border-collapse:collapse;margin-bottom:5mm}.i th,.i td,.t th,.t td{border:1px solid #333;padding:2.4mm 3mm;font-size:10.5pt;text-align:left}.i th,.t thead th{background:#f2f2f2;width:32mm;font-weight:600}.r{text-align:right!important}
+ table.i,table.t{width:100%;border-collapse:collapse;margin-bottom:5mm}.i th,.i td,.t th,.t td{border:1px solid #333;padding:2.4mm 3mm;font-size:10.5pt;text-align:left}.i th,.t thead th{background:#f2f2f2;font-weight:600}.i th{width:32mm}.t td small{color:#555;font-size:8.5pt}.r{text-align:right!important}
  .sum{font-size:14pt;font-weight:800}.ev{border:1px solid #333;padding:3mm;text-align:center;min-height:60mm}.ev img{max-width:100%;max-height:110mm}.f{font-size:9pt;color:#555;margin-top:4mm}</style></head><body>
  <h1>${JC.FORM[f.type]}</h1><div class="top"><div class="co">서부사료(주)${f.dept?' · '+esc(f.dept):''}<br>작성일 ${jToday()} · 작성자 ${esc(f.byName||'')}</div><table class="ap"><tr><th>작성</th><th>팀장</th><th>회계</th><th>임원</th></tr><tr><td></td><td></td><td></td><td></td></tr></table></div>
  <table class="i">${row('합계 금액',`<span class="sum">${jWon(tot)}원</span>${f.type!=='trip'?` (공급가 ${jWon(f.supply)} · 부가세 ${jWon(f.vat)})`:''}`)}${row(f.type==='sale'?'출고일':'사용일',`${f.date}${f.time?' '+f.time:''}`)}${f.type!=='trip'?row(f.type==='sale'?'거래처':'거래처(가맹점)',`${esc(f.partner.name)}${f.partner.bizno?' · '+esc(f.partner.bizno.replace(/(\d{3})(\d{2})(\d{5})/,'$1-$2-$3')):''}`):''}
- ${row('증빙',`${esc(f.doc)}${f.type!=='trip'?' · '+esc(f.tax):''}${f.approval?' · 승인번호 '+esc(f.approval):''}`)}${row('계정과목',J.filter(l=>l.dc==='차'&&l.k!=='vatin').map(l=>`${esc(l.name)}(${esc(l.code)})`).filter((x,i,a)=>a.indexOf(x)===i).join(', '))}${f.item?row('품목',esc(f.item)):''}${row('적요',esc(f.memo))}${f.people?row('동석자·목적',`${esc(f.people)} · ${esc(f.purpose)}`):''}${f.why?row('사용 사유',esc(f.why)):''}${row('더존 입력',dz?`매입매출전표 ${dz[0]} ${dz[1]}`:'일반전표')}</table>
- ${ln}<table class="t"><thead><tr><th>구분</th><th>계정</th><th>거래처</th><th>금액</th></tr></thead><tbody>${J.map(l=>`<tr><td>${l.dc}변</td><td>${esc(l.code)} ${esc(l.name)}</td><td>${esc(l.partner)}</td><td class="r">${jWon(l.amt)}</td></tr>`).join('')}</tbody></table>
+ ${row('증빙',`${esc(f.doc)}${f.type!=='trip'?' · '+esc(f.tax):''}${f.approval?' · 승인번호 '+esc(f.approval):''}`)}${row('계정과목',J.filter(l=>l.dc==='차'&&l.k!=='vatin').map(l=>`${esc(l.name)}(${esc(l.code)})`).filter((x,i,a)=>a.indexOf(x)===i).join(', '))}${f.item?row('품목',esc(f.item)):''}${row('적요',esc(f.memo))}${f.people?row('동석자·목적',`${esc(f.people)} · ${esc(f.purpose)}`):''}${f.why?row('사용 사유',esc(f.why)):''}${row('더존 ERP iU',`전표구분 대체 · 전표유형 일반 · 회계일자 ${f.date.replace(/-/g,'/')}`)}</table>
+ ${ln}<table class="t"><thead><tr><th>순번</th><th>차대</th><th>계정코드</th><th>계정명</th><th>적요</th><th>금액</th><th>증빙</th></tr></thead><tbody>${IU.map(l=>`<tr><td>${l.no}</td><td>${l.dc}</td><td>${esc(l.code)}</td><td>${esc(l.name)}</td><td>${esc(l.memo)}${l.mg.length?`<br><small>${esc(l.mg.map(m=>m.join(' ')).join(' · '))}</small>`:''}</td><td class="r">${jWon(l.amt)}</td><td>${esc(l.ev)}</td></tr>`).join('')}</tbody></table>
  ${f.type!=='sale'?`<div class="ev">${jImg&&!/pdf/.test(jImg.mime)?`<img src="${jImg.url}" alt="증빙">`:jImg?'증빙 PDF 별도 첨부':'증빙 부착란'}</div>`:''}<p class="f">서부AX 전표 서식 자동 완성으로 작성 · 계정코드는 회사 계정표 기준으로 확인</p></body></html>`;
  const fr=document.createElement('iframe');fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(fr);fr.srcdoc=html;
  fr.onload=()=>{setTimeout(()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){toast('이 화면에서는 인쇄할 수 없습니다. 실제 사이트에서 인쇄해 주세요')}setTimeout(()=>fr.remove(),1500)},200)}}
@@ -3152,10 +3158,15 @@ function jSetDlg(){const s=jSetv(),cd=s.codes||{};
  dlg(`<h2>기준 설정 <small class="note">이 브라우저에 저장</small></h2><div class="jgrid jset2"><div class="fld"><label for="sKm">자가차량 km 단가</label><div class="jwon"><input class="inp" id="sKm" type="number" min="0" value="${s.kmRate}"><span>원</span></div></div>
  <div class="fld"><label for="sPf">적격증빙 기준</label><div class="jwon"><input class="inp" id="sPf" type="number" min="0" value="${s.proofLimit}"><span>원 초과</span></div></div>
  <div class="fld"><label for="sEl">기업업무추진비 카드 기준</label><div class="jwon"><input class="inp" id="sEl" type="number" min="0" value="${s.entLimit}"><span>원 초과</span></div></div></div>
+ <h3 class="sh3">더존 ERP iU 머리 칸 <small class="note">내 전표입력 화면에 보이는 코드를 넣어 두면 복사할 때 함께 나옵니다</small></h3>
+ <div class="jgrid jset2"><div class="fld"><label for="sUnit">회계단위 코드</label><input class="inp" id="sUnit" value="${esc(s.unit||'')}" placeholder="예: 3000"></div>
+ <div class="fld"><label for="sDept">작성부서 코드</label><input class="inp" id="sDept" value="${esc(s.deptCode||'')}" placeholder="예: D1006"></div>
+ <div class="fld"><label for="sEmp">작성사원(사번)</label><input class="inp" id="sEmp" value="${esc(s.empNo||'')}" placeholder="사번"></div>
+ <div class="fld"><label for="sCar">업무용 차량번호</label><input class="inp" id="sCar" value="${esc(s.car||'')}" placeholder="예: 12가3456"></div></div>
  <h3 class="sh3">계정코드 <small class="note">비워 두면 더존 기본 계정표 예시를 씁니다 · 생산·품질 부서는 제조원가(5xx) 코드 자동</small></h3>
  <div class="jcodes">${Object.entries(JC.ACCTS).map(([k,a])=>`<label><span>${esc(a[0])}</span><input class="inp" data-jcode="${k}" inputmode="numeric" value="${esc(cd[k]||'')}" placeholder="${a[1]}${a[2]&&a[2]!==a[1]?' / '+a[2]:''}"></label>`).join('')}</div>
  <div class="acts2"><button class="btn" value="x">취소</button><button type="button" class="btn pri" id="jSetGo">저장</button></div>`);$('#dlg').classList.add('swide');
- $('#jSetGo').onclick=()=>{const g=id=>Math.max(0,Math.round(+$('#'+id).value||0)),codes={};document.querySelectorAll('[data-jcode]').forEach(i=>{const v=i.value.trim();if(/^\d{3,6}$/.test(v))codes[i.dataset.jcode]=v});st.slipSet={...JC.DEF_SET,kmRate:g('sKm'),proofLimit:g('sPf'),entLimit:g('sEl'),codes};save();$('#dlg').close();toast('기준을 저장했습니다');jRender()}}
+ $('#jSetGo').onclick=()=>{const g=id=>Math.max(0,Math.round(+$('#'+id).value||0)),codes={};document.querySelectorAll('[data-jcode]').forEach(i=>{const v=i.value.trim();if(/^\d{3,6}$/.test(v))codes[i.dataset.jcode]=v});const tx=id=>($('#'+id).value||'').trim().slice(0,20);st.slipSet={...JC.DEF_SET,kmRate:g('sKm'),proofLimit:g('sPf'),entLimit:g('sEl'),codes,unit:tx('sUnit'),deptCode:tx('sDept'),empNo:tx('sEmp'),car:tx('sCar')};save();$('#dlg').close();toast('기준을 저장했습니다');jRender()}}
 
 // ---- 최근 작성 (이 브라우저에만) ----
 function jHist(){const H=st.slipHist||[],L=H.filter(h=>!jFlt||h.type===jFlt);
@@ -3165,7 +3176,7 @@ function jHist(){const H=st.slipHist||[],L=H.filter(h=>!jFlt||h.type===jFlt);
 // ---- 이벤트 ----
 document.addEventListener('click',async e=>{
  const v=e.target.closest('#v-slip');if(!v||!JC)return;
- const t=e.target.closest('[data-jt],[data-jnew],[data-jtype],[data-jadd],[data-jdel],[data-jsug],[data-jflt],[data-jload],[data-jhdel],[data-jcp],[data-jset],#jRead,#jUnfile,#jDrop,#jCopyAll,#jPrint,#jKeep');if(!t)return;const d=t.dataset;
+ const t=e.target.closest('[data-jt],[data-jnew],[data-jtype],[data-jadd],[data-jdel],[data-jsug],[data-jflt],[data-jload],[data-jhdel],[data-jcp],[data-jset],#jRead,#jUnfile,#jDrop,#jCopyAll,#jCopyGrid,#jPrint,#jKeep');if(!t)return;const d=t.dataset;
  if(d.jt){jRead();jTab=d.jt;jRender();return}
  if(d.jnew){jF=jNew(d.jnew);jImg=null;jTouch=false;jTab='new';jRender();return}
  if(d.jtype){jRead();const o=jF;jF={...jNew(d.jtype),date:o.date,dept:o.dept,byName:o.byName,memo:o.memo,partner:o.partner,supply:o.supply,vat:o.vat};if(d.jtype==='sale')jImg=null;jTouch=false;jRender();return}
@@ -3177,7 +3188,7 @@ document.addEventListener('click',async e=>{
  if(t.id==='jRead'){e.stopPropagation();jAI();return}
  if(t.id==='jUnfile'){e.stopPropagation();jRead();jImg=null;jRender();return}
  if(t.id==='jDrop'){$('#jFile').click();return}
- if(t.id==='jCopyAll'){jCopyAll();return}if(t.id==='jPrint'){jPrint();return}if(t.id==='jKeep'){jKeep();jRender();return}
+ if(t.id==='jCopyAll'){jCopyAll();return}if(t.id==='jCopyGrid'){jCopyGrid();return}if(t.id==='jPrint'){jPrint();return}if(t.id==='jKeep'){jKeep();jRender();return}
  if(d.jflt!==undefined){jFlt=d.jflt;jRender();return}
  if(d.jload){const h=(st.slipHist||[]).find(x=>x.hid===d.jload);if(!h)return;jF=JSON.parse(JSON.stringify(h));jF.date=jToday();jImg=null;jTouch=true;jTab='new';jRender();toast('불러왔습니다. 날짜는 오늘로 바꿨습니다');return}
  if(d.jhdel){st.slipHist=(st.slipHist||[]).filter(x=>x.hid!==d.jhdel);save();jRender();return}

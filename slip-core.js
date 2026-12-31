@@ -29,7 +29,7 @@ export const EXP_ACCTS = ['meal', 'ent', 'trav', 'car', 'tel', 'supp', 'fee', 's
 export const BUY_ACCTS = ['raw', 'sub', 'goods', 'ship', 'supp', 'repair', 'fee'];
 export const TRIP_K = { km: ['자가차량 유류비', 'car'], toll: ['통행료', 'trav'], park: ['주차비', 'trav'], hotel: ['숙박비', 'trav'], daily: ['일비', 'trav'], fare: ['대중교통·택시', 'trav'] };
 
-export const DEF_SET = { close: 5, due: 7, kmRate: 250, entLimit: 30000, proofLimit: 30000, codes: {} };
+export const DEF_SET = { close: 5, due: 7, kmRate: 250, entLimit: 30000, proofLimit: 30000, codes: {}, unit: '', deptCode: '', empNo: '', car: '' };
 export const code = (doc, k, dept) => { const a = ACCTS[k]; if (!a) return ''; const c = (doc.settings && doc.settings.codes || {})[k]; if (c) return c; return MFG.includes(dept) && a[2] ? a[2] : a[1]; };
 export const aname = k => (ACCTS[k] || [k])[0];
 
@@ -149,6 +149,26 @@ export function dzType(s) {
   if (D === '법인카드') return free ? ['58', '카드면세'] : ['57', '카드과세'];
   if (D === '현금영수증') return free ? ['62', '현금면세'] : ['61', '현금과세'];
   return free || D === '계산서' ? ['53', '면세'] : ['51', '과세'];
+}
+// ---- 더존 ERP iU 전표입력 화면 기준 ----
+// 머리: 회계단위 · 작성부서 · 작성사원 · 회계일자 · 전표구분(대체) · 전표유형(일반) · 품의내역
+// 줄: 차대 · 계정코드 · 계정명 · 적요 · 금액 · 예산단위 · 자금과목 · 연동과목 · 업무용차량 · 증빙 / 줄마다 관리항목
+export const EVID = { '법인카드': '신용카드', '세금계산서': '세금계산서', '계산서': '계산서', '현금영수증': '현금영수증', '간이영수증': '영수증', '증빙 없음': '' };
+export function taxKind(s) {   // 부가세 줄 관리항목 '세무구분' 예시
+  const d = dzType(s); if (!d) return '';
+  return (s.type === 'sale' ? { '11': '과세매출', '13': '면세매출', '17': '카드과세매출', '18': '카드면세매출', '22': '현금과세매출', '23': '현금면세매출' } : { '51': '과세매입', '53': '면세매입', '54': '불공제매입', '57': '카드과세매입', '58': '카드면세매입', '61': '현금과세매입', '62': '현금면세매입' })[d[0]] || '';
+}
+export function iuLines(s, doc) {
+  const J = journal(s, doc), ev = EVID[s.doc] || '', bz = (s.partner && s.partner.bizno || '').replace(/(\d{3})(\d{2})(\d{5})/, '$1-$2-$3'), tk = taxKind(s), car = (doc.settings && doc.settings.car) || '';
+  return J.map((l, i) => {
+    const m = [];
+    if (l.partner) m.push(['거래처', l.partner]);
+    if (bz && l.partner && s.partner && l.partner === s.partner.name) m.push(['사업자번호', bz]);
+    if (l.k === 'vatin' || l.k === 'vatout') { if (tk) m.push(['세무구분', tk]); m.push(['공급가액', String(s.supply || 0)]); }
+    if (s.approval && (l.k === 'pay' || l.k === 'vatin')) m.push(['카드 승인번호', s.approval]);
+    if (s.people && l.k === 'ent') m.push(['동석자·목적', `${s.people}${s.purpose ? ' · ' + s.purpose : ''}`]);
+    return { no: i + 1, dc: l.dc + '변', code: l.code, name: l.name, memo: l.memo, amt: l.amt, link: l.k === 'vatin' || l.k === 'vatout' ? '부가세' : '일반', car: l.k === 'car' ? car || '(차량 선택)' : '', ev: l.dc === '차' ? ev : '', mg: m, k: l.k };
+  });
 }
 export const FORM = { exp: '지출결의서', trip: '출장여비 정산서', buy: '매입 전표', sale: '매출 전표' };
 
